@@ -1,6 +1,6 @@
 # Concepts
 
-Back to [home](wiki)
+Back to [home](/)
 
 Domain
 
