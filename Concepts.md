@@ -1,7 +1,5 @@
 # Concepts
 
-Back to [home](/)
-
 Domain
 
 Elementary Stencil
