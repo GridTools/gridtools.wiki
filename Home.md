@@ -1,6 +1,6 @@
 # The grid tools library
 
-For a reference on the concepts page: concepts
+For a reference on the concepts page: [Conceptessihs](Concepts)
 
 The main objective of the project is to design and develop a set of tools for PDE solvers on
 grids typically used in atmospheric and geo-sciences. We plan to extend the class of
