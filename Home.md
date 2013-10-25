@@ -1,4 +1,7 @@
 # The grid tools library
+
+For a reference on the concepts page: concepts
+
 The main objective of the project is to design and develop a set of tools for PDE solvers on
 grids typically used in atmospheric and geo-sciences. We plan to extend the class of
 applications for which SteLLa has been designed. This will require the development of a DESL
