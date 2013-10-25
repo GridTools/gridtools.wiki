@@ -45,4 +45,12 @@
 - `layout_map<2,0,1>` The 1st dimension in decreasing stride is `y`, the 2nd is z, the 3rd is x
 
 ## Splitters and Levels
-
+- A domain has axes, each axis could be partitioned with splitters
+- We partition (for now) only the last dimension (in user coordinates)
+- Splitters are integer ranges, each value specify a splitter relative to the others
+- No coordinates are associated to the splitters, only relative order
+- Splitters lie in between grid points
+- Levels indicate grid points around a splitter (..., -3, -2, -1, 1, 2, 3, ...)
+- An `axis` is a list of splitters
+- A region is a pair of `(<splitter, level>, <splitter, level>)
+- More details in [Splitters and Levels](Spitters)
