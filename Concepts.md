@@ -38,3 +38,11 @@
 - Application order of ESFs can be rearranged (maintaining topological ordering in DG)
 - There are no boundary condition operations nor communications needed to guarantee correctness of a MSS computation
 - MSSs can pass information using temporaries
+
+## Layout Maps
+- Specifies the layout of multidimensional array in decreasing stride order
+- Given a coordinates system `x,y,z`
+- `layout_map<2,0,1>` The 1st dimension in decreasing stride is `y`, the 2nd is z, the 3rd is x
+
+## Splitters and Levels
+
