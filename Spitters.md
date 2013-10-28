@@ -6,6 +6,8 @@ Given two levels we define closed intervals, which specify a loop direction inde
 
 [[images/image001.png]]
 
+_Figure 1 splitters, levels and intervals_
+
 Figure 1 shows an axis divided by three splitters and an interval spanning the range [5, 15]. Note that there are N * (N-1) / 2 intervals with N being the total number of levels. 
 In order to simplify the implementation the prototype internally represents all levels using a unique integer index. 
 Given a level (splitter and offset) we can compute an index as splitter times number of offsets per splitter plus offset index. The offset index is defined by a mapping of the offset values in a positive and continuous range, i.e. the offsets [-2, -1, 1, 2] are mapped to the offset indexes [0, 1, 2, 3]. 
@@ -59,7 +61,8 @@ The stencil library user will define its update functions using functor objects 
 
 [[images/image002.png]]
 
-Listing 1 functors with interval specific Do method overloads
+_Listing 1 functors with interval specific Do method overloads_
+
 Note that the functors in the listing define Do method overloads for boundary levels as well as for larger axis sub domains.
 In order to avoid inconsistencies we define the following rules:
 - The Do method intervals shall not overlap
