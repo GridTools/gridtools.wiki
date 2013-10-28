@@ -58,3 +58,5 @@ Note that the FunctorDoMethods.cpp for test purposes converts an integer range i
 ## Interval Specific Do Methods
 
 The stencil library user will define its update functions using functor objects with interval specific Do methods. The Do method overloads allow defining an interval specific update function for certain sub domains:
+
+[[images/images002.png]]
