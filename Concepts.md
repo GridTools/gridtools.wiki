@@ -18,7 +18,7 @@
 
 ## Elementary Stencil Function
 - A functor whose body uses the access interface for stencils (TBD)
-  - Currently it is an “improper” functor (“Do”)
+  - Currently it is an “improper” functor since it uses `Do` methods instead of `operator()`
   - Probably there’s no reason to change this
 - It is defined on elements of a domain
   - Context contains the list of references
@@ -52,5 +52,6 @@
 - Splitters lie in between grid points
 - Levels indicate grid points around a splitter (..., -3, -2, -1, 1, 2, 3, ...)
 - An `axis` is a list of splitters
-- A region is a pair of `(<splitter, level>, <splitter, level>)
+- A region is a pair of `(<splitter, level>, <splitter, level>)`
+- Elementary Stencil Functions can have methods to be executed on specific interval of iteration spaces
 - More details in [Splitters and Levels](Spitters)
