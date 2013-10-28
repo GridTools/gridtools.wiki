@@ -25,7 +25,6 @@ Note that the FunctorDoMethods.cpp for test purposes converts an integer range i
 
 `Index: 5        Level(0, 3)`
 
-
 `Index: 6        Level(1, -3)`
 
 `Index: 7        Level(1, -2)`
@@ -59,4 +58,4 @@ Note that the FunctorDoMethods.cpp for test purposes converts an integer range i
 
 The stencil library user will define its update functions using functor objects with interval specific Do methods. The Do method overloads allow defining an interval specific update function for certain sub domains:
 
-[[images/images002.png]]
+[[images/image002.png]]
