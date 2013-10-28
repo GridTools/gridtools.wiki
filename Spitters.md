@@ -74,3 +74,19 @@ As the Do method overloads are continuous we can use them in order to compute th
 Given one or more functors the loop interval computation prepares the stencil library loop execution. Figure 2 illustrates the loop interval computation algorithm, which computes a list of maximal size loop intervals such that there is a unique set of Do method overloads per loop interval. Using these loop intervals the actual loop execution is a simple iteration over all intervals, executing a nested loop over all functors for each interval. Thanks to the loop interval definition we can work with the same set of Do method overloads on the full loop interval.
 
 [[images/image003.png]]
+
+_Figure 2 loop interval computation algorithm (Do method overloads in black; computed loop intervals in red)_
+
+Note that the algorithm assumes that it is possible to query all Do method overloads of a functor.
+The loop interval computation performs the following steps:
+1. Compute a Do method overload list for each functor
+2. Compute a loop interval list using the functor Do method lists
+3. Compute a vector of functor Do method overload pairs for every loop interval
+
+## Do Method Overloads
+
+In order to compute a list of all functor Do method overloads, we iterate over all intervals and store the ones which have a corresponding functor Do method overload. Additionally we can check if the functor follows our rules, i.e. the intervals do not overlap.
+The Do method overload algorithm works on the following inputs:
+- Functor – Functor object
+- Axis – Maximal interval used for the Do method overload search
+The following pseudo code  implements the Do method overload algorithm:
