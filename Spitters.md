@@ -4,8 +4,57 @@ The prototype uses splitters in order to sub-divide an axis. Splitters are order
 Given the splitters we define levels, which specify a position at an offset relative to a splitter. The offset is a small positive or negative integral value limited by a predefined maximum, e.g. 3. The zero offset is undefined as the splitters are not placed in between two axis positions.
 Given two levels we define closed intervals, which specify a loop direction independent range on the axis. See Figure 1 for an example interval definition. Note that intervals are always defined in axis direction, meaning the “from level” is placed before the “to level” in axis direction.
 
+[[images/image001.png]]
 
 Figure 1 shows an axis divided by three splitters and an interval spanning the range [5, 15]. Note that there are N * (N-1) / 2 intervals with N being the total number of levels. 
 In order to simplify the implementation the prototype internally represents all levels using a unique integer index. 
 Given a level (splitter and offset) we can compute an index as splitter times number of offsets per splitter plus offset index. The offset index is defined by a mapping of the offset values in a positive and continuous range, i.e. the offsets [-2, -1, 1, 2] are mapped to the offset indexes [0, 1, 2, 3]. 
 Given an index we can compute a level by dividing the index by the number of offsets per splitter. The result corresponds to the level splitter while the remainder corresponds to the offset index which can be mapped back to a level offset.
+
+Note that the FunctorDoMethods.cpp for test purposes converts an integer range into levels and back into indexes resulting in the following output:
+
+`Index: 0        Level(0, -3)`
+
+`Index: 1        Level(0, -2)`
+
+`Index: 2        Level(0, -1)`
+
+`Index: 3        Level(0, 1)`
+
+`Index: 4        Level(0, 2)`
+
+`Index: 5        Level(0, 3)`
+
+
+`Index: 6        Level(1, -3)`
+
+`Index: 7        Level(1, -2)`
+
+`Index: 8        Level(1, -1)`
+
+`Index: 9        Level(1, 1)`
+
+
+`Index: 10       Level(1, 2)`
+
+`Index: 11       Level(1, 3)`
+
+`Index: 12       Level(2, -3)`
+
+`Index: 13       Level(2, -2)`
+
+`Index: 14       Level(2, -1)`
+
+`Index: 15       Level(2, 1)`
+
+`Index: 16       Level(2, 2)`
+
+`Index: 17       Level(2, 3)`
+
+`Index: 18       Level(3, -3)`
+
+`Index: 19       Level(3, -2)`
+
+## Interval Specific Do Methods
+
+The stencil library user will define its update functions using functor objects with interval specific Do methods. The Do method overloads allow defining an interval specific update function for certain sub domains:
