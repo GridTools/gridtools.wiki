@@ -33,7 +33,6 @@ Note that the FunctorDoMethods.cpp for test purposes converts an integer range i
 
 `Index: 9        Level(1, 1)`
 
-
 `Index: 10       Level(1, 2)`
 
 `Index: 11       Level(1, 3)`
@@ -59,3 +58,16 @@ Note that the FunctorDoMethods.cpp for test purposes converts an integer range i
 The stencil library user will define its update functions using functor objects with interval specific Do methods. The Do method overloads allow defining an interval specific update function for certain sub domains:
 
 [[images/image002.png]]
+
+Listing 1 functors with interval specific Do method overloads
+Note that the functors in the listing define Do method overloads for boundary levels as well as for larger axis sub domains.
+In order to avoid inconsistencies we define the following rules:
+- The Do method intervals shall not overlap
+- The Do method intervals shall be continuous, i.e. gaps are not allowed
+As the Do method overloads are continuous we can use them in order to compute the loop bounds. Essentially we want to loop from the first Do method interval “from level” to the last Do method interval “to level”.
+
+## Loop Interval Computation
+
+Given one or more functors the loop interval computation prepares the stencil library loop execution. Figure 2 illustrates the loop interval computation algorithm, which computes a list of maximal size loop intervals such that there is a unique set of Do method overloads per loop interval. Using these loop intervals the actual loop execution is a simple iteration over all intervals, executing a nested loop over all functors for each interval. Thanks to the loop interval definition we can work with the same set of Do method overloads on the full loop interval.
+
+[[images/image003.png]]
