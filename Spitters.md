@@ -4,9 +4,11 @@ The prototype uses splitters in order to sub-divide an axis. Splitters are order
 Given the splitters we define levels, which specify a position at an offset relative to a splitter. The offset is a small positive or negative integral value limited by a predefined maximum, e.g. 3. The zero offset is undefined as the splitters are not placed in between two axis positions.
 Given two levels we define closed intervals, which specify a loop direction independent range on the axis. See Figure 1 for an example interval definition. Note that intervals are always defined in axis direction, meaning the “from level” is placed before the “to level” in axis direction.
 
+***
 [[images/image001.png]]
 
 _Figure 1 splitters, levels and intervals_
+***
 
 Figure 1 shows an axis divided by three splitters and an interval spanning the range [5, 15]. Note that there are N * (N-1) / 2 intervals with N being the total number of levels. 
 In order to simplify the implementation the prototype internally represents all levels using a unique integer index. 
@@ -59,9 +61,11 @@ Note that the FunctorDoMethods.cpp for test purposes converts an integer range i
 
 The stencil library user will define its update functions using functor objects with interval specific Do methods. The Do method overloads allow defining an interval specific update function for certain sub domains:
 
+***
 [[images/image002.png]]
 
 _Listing 1 functors with interval specific Do method overloads_
+***
 
 Note that the functors in the listing define Do method overloads for boundary levels as well as for larger axis sub domains.
 In order to avoid inconsistencies we define the following rules:
@@ -73,9 +77,11 @@ As the Do method overloads are continuous we can use them in order to compute th
 
 Given one or more functors the loop interval computation prepares the stencil library loop execution. Figure 2 illustrates the loop interval computation algorithm, which computes a list of maximal size loop intervals such that there is a unique set of Do method overloads per loop interval. Using these loop intervals the actual loop execution is a simple iteration over all intervals, executing a nested loop over all functors for each interval. Thanks to the loop interval definition we can work with the same set of Do method overloads on the full loop interval.
 
+***
 [[images/image003.png]]
 
 _Figure 2 loop interval computation algorithm (Do method overloads in black; computed loop intervals in red)_
+***
 
 Note that the algorithm assumes that it is possible to query all Do method overloads of a functor.
 The loop interval computation performs the following steps:
@@ -90,3 +96,24 @@ The Do method overload algorithm works on the following inputs:
 - Functor – Functor object
 - Axis – Maximal interval used for the Do method overload search
 The following pseudo code  implements the Do method overload algorithm:
+
+
+***
+[[images/image004.png]]
+_Listing 2 functor Do method overload algorithm_
+***
+
+Searching all possible Do method intervals has complexity O(N2). Unfortunately we had to abandon this idea due to long compilation times. Therefore we introduced a hack which allows speeding up the search. It is based on the fact that the has_do implementation finds all Do methods of a functor which are callable taking overload resolution into account. Therefore we added a conversion constructor on the interval class which converts a from level into an interval. Due to this implicit conversion we can search for any interval starting at a given from level, using the existing has_do implementation. The only drawback is a nasty error message in case a functor defines multiple Do methods which start at the same from level. Currently we are not aware of a way to catch the error inside the library.
+In addition to the algorithm presented above the prototype introduces a number of checks. For instance Do methods are not allowed to start or end at the maximum or minimum offset values around a splitter. This boundary of unoccupied levels is used for the loop interval computation, i.e. the loop interval computation has to introduce new levels right before and after the Do methods.
+The other checks make sure the code complies with our rules that the Do method overloads shall be continuous. 
+The following input-output pairs illustrate the algorithm:
+- Functor1, `Axis([0,-3],[4,+3]) -> Interval([0,1],[2,-1])`
+- Functor2, `Axis([0,-3],[4,-2]) -> Interval([0,1],[1,-1]), Interval([1,1],[4,-2])`
+- Functor2, `Axis([4,-1],[ 4,-1]) -> Interval([4,-1],[ 4,-1])`
+
+## Loop Intervals
+The loop interval computation overlays all functor Do method intervals and splits them up into loop intervals. Every loop interval is a sub interval of exactly one functor Do method interval. For an illustration have a look at the red loop intervals in Figure 2.
+The loop interval computation works on the following inputs:
+- DoMethods – Vector containing a Do method vector for every functor
+- Axis – Maximal interval used for the Do method overload search
+The following pseudo code implements the loop interval computation algorithm:
