@@ -100,6 +100,7 @@ The following pseudo code  implements the Do method overload algorithm:
 
 ***
 [[images/image004.png]]
+
 _Listing 2 functor Do method overload algorithm_
 ***
 
@@ -117,3 +118,9 @@ The loop interval computation works on the following inputs:
 - DoMethods – Vector containing a Do method vector for every functor
 - Axis – Maximal interval used for the Do method overload search
 The following pseudo code implements the loop interval computation algorithm:
+
+***
+[[images/image005.png]]
+
+_Listing 3 loop interval algorithm_
+***
