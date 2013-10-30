@@ -159,10 +159,6 @@ The main logic is implemented by the following three files:
 - FunctorDoMethodLookupMaps.h – Chapter 3.3
 For every file there is a separate test program, while the `main.cpp` runs the full algorithm. Using boost for_each the test code iterates over all loop intervals and calls the matching functor do method overloads: 
  
-`Interval Prototype`
-
-`==================`
-
 `Run Functor0, Functor1 and Functor2:`
 
 `        -> Loop (0,1) - (1,-1)`
