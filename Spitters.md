@@ -124,3 +124,74 @@ The following pseudo code implements the loop interval computation algorithm:
 
 _Listing 3 loop interval algorithm_
 ***
+
+The above algorithm uses a set instead of a sorted collection in order to store the relevant levels. Once the set is complete we convert it to a sorted collection via ordered iteration over all levels of the axis. 
+Note that we work with the index level representation which allows us to easily go to the next or previous level using addition respectively subtraction. These operations are ok as we are sure our Do method from and to levels are not splitter boundary levels.
+It is important to introduce a sentinel level after the last Do method interval in order to properly compute the loop interval for the last Do method interval of a functor. Apart from that the loop interval computation is very smooth and there are no special cases to consider.
+
+***
+[[images/image006.png]]
+
+_Figure 3 loop interval computation 
+(note the read sentinel levels after the last functor do method)_
+***
+
+## Do Method Lookup Map
+The Do method lookup map computation creates a map which associates to every loop interval the matching Do method interval of a functor. We compute such a map for every functor, which later on helps us to compute on-the-fly the matching Do method overloads given a loop interval.
+The Do method lookup map computation works on the following inputs:
+- DoMethods – Do method vector containing all Do methods of a functor
+- LoopIntervals – List containing all loop intervals
+The following pseudo code implements the Do method lookup map computation:
+ 
+***
+[[images/image007.png]]
+
+_Listing 4 Do method lookup map algorithm_
+***
+
+The algorithm iterates over loop intervals and Do method intervals at the same time, creating a mapping between loop intervals and Do method intervals. Usually the Do method intervals span a larger domain than the loop intervals. Therefore the mapping is not 1:1. 
+
+## Prototype
+The interval prototype code implements the algorithms discussed in chapter 3. 
+The main logic is implemented by the following three files:
+- FunctorDoMethods.h – Chapter 3.1
+- LoopIntervals.h – Chapter 3.2
+- FunctorDoMethodLookupMaps.h – Chapter 3.3
+For every file there is a separate test program, while the `main.cpp` runs the full algorithm. Using boost for_each the test code iterates over all loop intervals and calls the matching functor do method overloads: 
+ 
+`Interval Prototype`
+
+`==================`
+
+`Run Functor0, Functor1 and Functor2:`
+
+`        -> Loop (0,1) - (1,-1)`
+
+`                -> Functor1:Do(Interval<Level<0,1>, Level<2,-1> >) called`
+
+`                -> Functor2:Do(Interval<Level<0,1>, Level<1,-1> >) called`
+
+`        -> Loop (1,1) - (2,-1)`
+
+`                -> Functor1:Do(Interval<Level<0,1>, Level<2,-1> >) called`
+
+`                -> Functor2:Do(Interval<Level<1,1>, Level<3,-1> >) called`
+
+`        -> Loop (2,1) - (3,-2)`
+
+`                -> Functor2:Do(Interval<Level<1,1>, Level<3,-1> >) called`
+
+`        -> Loop (3,-1) - (3,-1)`
+
+`                -> Functor0:Do(Interval<Level<3,-1>, Level<3,-1> >) called`
+
+`                -> Functor2:Do(Interval<Level<1,1>, Level<3,-1> >) called`
+
+`Done!`
+
+Note that the prototype works with vectors storing the main information:
+- `Functors` – Vector storing all functors
+- `FunctorDoMethods` – Vector storing a vector of Do methods for every functor
+- `FunctorDoMethodLookupMaps` – Vector storing a do method lookup map for every functor
+- LoopIntervals – Vector storing all loop intervals
+Note that the `Functors`, `FunctorDoMethods` and `FunctorDoMethodLookupMaps` vectors are ordered identically, i.e. if we want to combine all information for a specific functor we can do this by accessing the same vector indexes.
