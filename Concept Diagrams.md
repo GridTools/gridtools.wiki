@@ -8,3 +8,5 @@
 
 ![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide5.PNG)
 
+![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide6.PNG)
+
