@@ -22,3 +22,22 @@ In the figure above we can see two examples in which the nodes of the grap are s
         }
    };
 
+This is a 3D example, in which each node has 6 neighbors, and based on the neighbor index it will pick a proper offset to provide in the output (if the indices are provided in sequence as 0, 1, 2, 3, 4, 5 then the output will be 1, -1, a, -a, b, -b, where 'a' and 'b' are pre-computed values given to the class).
+
+In the case of triangular grid example, the problem is slightly more complex, since the neighbors of a node depend on the node index. We actually need only a parity bit of the node, and we pass it, for instance as a sign value in the following code:
+
+    struct triangular_offsets {
+        int m_offset[3];
+        static const int n_neighbors = 3;
+        triangular_offsets(int a) {
+            m_offset[0] = 1;
+            m_offset[1] = -1;
+            m_offset[2] = a;
+        }
+    
+        int offset(int neighbor_index, int sign) const {
+            return sign*m_offset[neighbor_index];
+        }
+    };
+
+This argument has to be passed from outside, and this seems to indicate that this function has an intrinsic higher complexity that the previous one. Now the question is: can we design a generic infrastructure to be able to specify pairs of storages and structures in order to have clean interface to run stencil applications on different structures?
