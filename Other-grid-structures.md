@@ -8,17 +8,17 @@ A _grid_ is the representation of the space where the dehinition of the problem 
 
 In the figure above we can see two examples in which the nodes of the grap are stored in a linear array even though we are storing a logica 2D array or a grid made of triangles. Given the index of a node in the 2D array case, we can access the neighbors using some offsets that depend only on the dimensions of the grid, like a function like
 
-  struct neighbor_offsets {
-    int m_offset[3];
-    static const int n_neighbors = 6;
-    neighbor_offsets(int a, int b) {
-        m_offset[0] = 1;
-        m_offset[1] = a;
-        m_offset[2] = b;
-    }
+    struct neighbor_offsets {
+        int m_offset[3];
+        static const int n_neighbors = 6;
+        neighbor_offsets(int a, int b) {
+            m_offset[0] = 1;
+            m_offset[1] = a;
+            m_offset[2] = b;
+        }
 
-    int offset(int neighbor_index) const {
-        return (neighbor_index&1)?m_offset[neighbor_index>>1]:-m_offset[neighbor_index>>1];
-    }
-  };
+        int offset(int neighbor_index) const {
+            return (neighbor_index&1)?m_offset[neighbor_index>>1]:-m_offset[neighbor_index>>1];
+        }
+   };
 
