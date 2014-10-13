@@ -8,7 +8,7 @@ In the worst case, the neighborhood of a node must be described with the full ad
 
 ![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/Structures/Slide1.PNG)
 
-In the figure above we can see two examples in which the nodes of the grap are stored in a linear array even though we are storing a logica 2D array or a grid made of triangles. Given the index of a node in the 2D array case, we can access the neighbors using some offsets that depend only on the dimensions of the grid, like a function like
+In the figure above we can see two examples in which the nodes of the graph are stored in a linear array even though we are storing a logical 2D array or a grid made of triangles. Given the index of a node in the 2D array case, we can access the neighbors using some offsets that depend only on the dimensions of the grid, as a function like
 
     struct neighbor_offsets {
         int m_offset[3];
