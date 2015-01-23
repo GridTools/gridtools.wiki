@@ -1,6 +1,6 @@
 # Concepts 
 
-[Concept Diagrams](Concept Diagrams)
+**Please refer to [Concept Diagrams](Concept Diagrams) since this page reflect the old wording**
 
 ## Field
 - A multidimensional array that has 
