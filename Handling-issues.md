@@ -21,7 +21,7 @@ On your local copy, *always* synchronize with the remote reference branch *befor
 ~gridtools> gir pull origin python
 ```
 
-### Development
+### Develop
 Changes and modifications related to the picked issue take place in a branch named after the issue itself.
 For example, if you chose issue #13, create a local branch named ``#13``:
 
@@ -33,6 +33,6 @@ This will minimize the possibility of clashing and conflicts with other develope
 
 During the development phase you are encouraged to commit your changes regularly and also to create other sub-branches if you decide so. , e.g., for testing some feature. You may a very good introduction to commiting, branching and Git in general on [this video] (https://www.youtube.com/watch?v=1ffBJ4sVUb4).
 
-### Delivery
+### Deliver
 Once the needed changes have been introduced and the corresponding test cases pass, it is time to deliver your modifications to the main repository. To do this, just issue a [pull request] (https://github.com/eth-cscs/gridtools/pulls) against the reference branch of the issue you have been working on, e.g., [python] (https://github.com/eth-cscs/gridtools/tree/python) if you picked a [Python-related] (https://github.com/eth-cscs/gridtools/labels/python) issue.
 The [pull request] (https://github.com/eth-cscs/gridtools/pulls) will start a code review process, making it easier to incorporate your changes to the main repository.
