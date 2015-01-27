@@ -10,10 +10,27 @@ To take ownership of the issue you picked, click on it and assign it to yourself
 To get a local copy of the repository, do:
 
 ```
-$> git clone git@github.com:eth-cscs/gridtools.git
+~> git clone git@github.com:eth-cscs/gridtools.git
 ```
 
-Always synchronize your local repository copy with the remote one *before* starting to work on a new issue. If you picked a [Python-related] (https://github.com/eth-cscs/gridtools/labels/python) issue, make sure to synchronize your local repository with the [python branch] (https://github.com/eth-cscs/gridtools/tree/python).
+On your local copy, *always* synchronize with the remote reference branch *before* starting to work on a new issue. If you picked a [Python-related] (https://github.com/eth-cscs/gridtools/labels/python) issue, make sure to synchronize your local repository with the [python branch] (https://github.com/eth-cscs/gridtools/tree/python), e.g.:
+
+```
+~> cd gridtools
+~gridtools> git checkout python
+~gridtools> gir pull origin python
+```
+
+### Development
+Changes and modifications related to the picked issue take place in a branch named after the issue itself.
+For example, if you chose issue #13, create a local branch named ``#13``:
+
+```
+~gridtools> git checkout -b #13
+```
+
+This will minimize the possibility of clashing and conflicts with other developers and their code.
+
 
 
 
