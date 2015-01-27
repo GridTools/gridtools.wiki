@@ -6,5 +6,14 @@ Go to the [Issues page] (https://github.com/eth-cscs/gridtools/issues) and selec
 Also, double check that nobody else is already working on that issue, i.e., check that the ``Assignee`` is ``nobody`` or empty.
 To take ownership of the issue you picked, click on it and assign it to yourself by clicking on the link on the right-hand side of the page.
 
+### Prepare your repository
+To get a local copy of the repository, do:
+
+```
+$> git clone git@github.com:eth-cscs/gridtools.git
+```
+
+Always synchronize your local repository copy with the remote one *before* starting to work on a new issue. If you picked a [Python-related] (https://github.com/eth-cscs/gridtools/labels/python) issue, make sure to synchronize your local repository with the [python branch] (https://github.com/eth-cscs/gridtools/tree/python).
+
 
 
