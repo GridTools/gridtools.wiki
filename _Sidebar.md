@@ -1,0 +1,3 @@
+[Building gridtools] (https://github.com/eth-cscs/gridtools/wiki/Building-gridtools)
+
+[Handling issues] (https://github.com/eth-cscs/gridtools/wiki/Handling-issues)
