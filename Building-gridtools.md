@@ -12,7 +12,7 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ~gridtools> cd build
 ~gridtools/build> ccmake ..
 ```
-* Enter the[CMake] (http://www.cmake.org/) configuration menu and adjust any values needed:
+* Enter the [CMake] (http://www.cmake.org/) configuration menu and adjust any values needed:
 ```
 ~gridtools/build> cmake .
 ```
