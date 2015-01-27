@@ -35,4 +35,5 @@ During the development phase you are encouraged to commit your changes regularly
 
 ### Deliver
 Once the needed changes have been introduced and the corresponding test cases pass, it is time to deliver your modifications to the main repository. To do this, just issue a [pull request] (https://github.com/eth-cscs/gridtools/pulls) against the reference branch of the issue you have been working on, e.g., [python] (https://github.com/eth-cscs/gridtools/tree/python) if you picked a [Python-related] (https://github.com/eth-cscs/gridtools/labels/python) issue.
+
 The [pull request] (https://github.com/eth-cscs/gridtools/pulls) will start a code review process, making it easier to incorporate your changes to the main repository.
