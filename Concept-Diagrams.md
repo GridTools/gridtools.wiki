@@ -1,36 +1,35 @@
 [[images/concept_diagrams/Slide1.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide1.PNG)
+[[images/concept_diagrams/Slide2.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide2.PNG)
+[[images/concept_diagrams/Slide3.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide3.PNG)
+[[images/concept_diagrams/Slide4.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide4.PNG)
+[[images/concept_diagrams/Slide5.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide5.PNG)
+[[images/concept_diagrams/Slide6.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide6.PNG)
+[[images/concept_diagrams/Slide7.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide7.PNG)
+[[images/concept_diagrams/Slide8.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide8.PNG)
+[[images/concept_diagrams/Slide9.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide9.PNG)
+[[images/concept_diagrams/Slide10.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide10.PNG)
+[[images/concept_diagrams/Slide11.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide11.PNG)
+[[images/concept_diagrams/Slide12.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide12.PNG)
+[[images/concept_diagrams/Slide13.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide13.PNG)
+[[images/concept_diagrams/Slide14.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide14.PNG)
+[[images/concept_diagrams/Slide15.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide15.PNG)
+[[images/concept_diagrams/Slide16.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide16.PNG)
+[[images/concept_diagrams/Slide17.PNG]]
 
-![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide17.PNG)
 
