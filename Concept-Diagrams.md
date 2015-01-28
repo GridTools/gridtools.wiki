@@ -1,3 +1,5 @@
+[[images/concept_diagrams/Slide1.PNG]]
+
 ![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide1.PNG)
 
 ![Conventions](https://github.com/eth-cscs/gridtools/blob/master/docs/diagrams/gridtoolsconcepts/Slide2.PNG)
