@@ -4,7 +4,7 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ```
 ~> git clone git@github.com:eth-cscs/gridtools.git
 ~> cd gridtools
-~gridtools> git checkout python
+~gridtools> git checkout --track origin/python
 ```
 * Create a ```build``` directory to contain the compiled code and configure [CMake] (http://www.cmake.org/):
 ```
