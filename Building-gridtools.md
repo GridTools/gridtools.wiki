@@ -10,11 +10,11 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ```
 ~gridtools> mkdir build
 ~gridtools> cd build
-~gridtools/build> ccmake ..
+~gridtools/build> cmake ..
 ```
 * Enter the [CMake] (http://www.cmake.org/) configuration menu and adjust any values needed:
 ```
-~gridtools/build> cmake .
+~gridtools/build> ccmake .
 ```
 * To create the corresponding Makefiles, hit [c], [e] and [g] from within the menu-based interface.
 * Then, just issue a plain ``make`` or add a specific target, e.g., ``make python``.
