@@ -18,7 +18,7 @@ On your local copy, *always* synchronize with the remote reference branch *befor
 ```
 ~> cd gridtools
 ~gridtools> git checkout python
-~gridtools> gir pull origin python
+~gridtools> git pull origin python
 ```
 
 ### Develop
