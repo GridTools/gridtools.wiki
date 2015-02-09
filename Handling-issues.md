@@ -21,6 +21,20 @@ On your local copy, *always* synchronize with the remote reference branch *befor
 ~gridtools> git pull origin python
 ```
 
+### Setup your Python environment
+Make sure your are using Python 3.3 or newer, e.g.:
+
+```
+~gridtools> python --version
+Python 3.3.2
+```
+
+Change into the ``python`` directory and create a virtual environment into which the required libraries will be installed, i.e.:
+
+```
+~gridtools> cd python
+~gridtools/python> virtualenv --no-site-packages venv
+```
 ### Develop
 Changes and modifications related to the picked issue take place in a branch named after the issue itself.
 For example, if you chose issue #13, create a local branch named ``#13``:
