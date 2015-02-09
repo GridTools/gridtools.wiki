@@ -29,13 +29,25 @@ Make sure your are using Python 3.3 or newer, e.g.:
 Python 3.3.2
 ```
 
-Change into the ``python`` directory and create a virtual environment into which the required libraries will be installed, i.e.:
+Change into the ``python`` directory, create a virtual environment into which the required libraries will be installed and activate it, i.e.:
 
 ```
 ~gridtools> cd python
 ~gridtools/python> virtualenv --no-site-packages venv
+~gridtools/python> source venv/bin/activate
+(venv)~gridtools/python> which pip
 ```
-### Develop
+
+Make sure the ``pip`` version you are using is _at most_ 1.2.1, because newer versions suffer from an (SSL bug)[http://bugs.python.org/issue21013]:
+
+```
+~/gridtools/python/venv/bin/pip
+(venv)~gridtools/python> pip --version
+1.2.1
+```
+
+
+### Start development
 Changes and modifications related to the picked issue take place in a branch named after the issue itself.
 For example, if you chose issue #13, create a local branch named ``#13``:
 
