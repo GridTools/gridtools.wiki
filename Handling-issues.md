@@ -38,7 +38,7 @@ Change into the ``python`` directory, create a virtual environment into which th
 (venv)~gridtools/python> 
 ```
 
-Make sure the ``pip`` version you are using is _at most_ 1.2.1, because newer versions suffer from an (SSL bug)[http://bugs.python.org/issue21013]:
+Make sure the ``pip`` version you are using is _at most_ 1.2.1, because newer versions suffer from an [SSL bug](http://bugs.python.org/issue21013):
 
 ```
 (venv)~gridtools/python> which pip
@@ -47,6 +47,25 @@ Make sure the ``pip`` version you are using is _at most_ 1.2.1, because newer ve
 1.2.1
 ```
 
+If that is not the case, downgrade it using ``easy_install``, i.e.:
+
+```
+(venv)~gridtools/python> easy_install pip==1.2.1
+(venv)~gridtools/python> pip --version
+1.2.1
+```
+
+Now you should be able to install all needed dependencies inside the ``virtualenv``:
+
+```
+(venv)~gridtools/python> pip install -r requirements.txt
+```
+
+You may test the environment installation by running the builtin test cases:
+
+```
+(venv)~gridtools/python> nosetests -v -s -x
+```
 
 ### Start development
 Changes and modifications related to the picked issue take place in a branch named after the issue itself.
