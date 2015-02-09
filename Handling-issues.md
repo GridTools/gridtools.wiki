@@ -35,12 +35,13 @@ Change into the ``python`` directory, create a virtual environment into which th
 ~gridtools> cd python
 ~gridtools/python> virtualenv --no-site-packages venv
 ~gridtools/python> source venv/bin/activate
-(venv)~gridtools/python> which pip
+(venv)~gridtools/python> 
 ```
 
 Make sure the ``pip`` version you are using is _at most_ 1.2.1, because newer versions suffer from an (SSL bug)[http://bugs.python.org/issue21013]:
 
 ```
+(venv)~gridtools/python> which pip
 ~/gridtools/python/venv/bin/pip
 (venv)~gridtools/python> pip --version
 1.2.1
