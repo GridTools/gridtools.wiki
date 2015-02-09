@@ -61,9 +61,11 @@ Now you should be able to install all needed dependencies inside the ``virtualen
 (venv)~gridtools/python> pip install -r requirements.txt
 ```
 
-You may test the environment installation by running the builtin test cases:
+After setting the GRIDTOOLS_HOME and BOOST_ROOT accordingly, you may test the environment installation by running the builtin test cases, e.g.:
 
 ```
+(venv)~gridtools/python> export GRIDTOOLS_HOME=~/gridtools
+(venv)~gridtools/python> export BOOST_ROOT=/usr/lib/boost-1.54
 (venv)~gridtools/python> nosetests -v -s -x
 ```
 
