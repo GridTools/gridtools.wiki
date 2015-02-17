@@ -1,3 +1,4 @@
+## Building on SANTIS with CUDA 6.5
 Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/).
 
 * Clone the repository and optionally change to another branch:
