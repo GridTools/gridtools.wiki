@@ -15,7 +15,6 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 * Setup the environment:
 ```
 module switch PrgEnv-cray PrgEnv-gnu
-module list
 module load cudatoolkit
 module load boost/1.54
 module load cmake
