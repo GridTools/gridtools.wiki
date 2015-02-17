@@ -12,7 +12,7 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ~gridtools> mkdir build
 ~gridtools> cd build 
 ```
-* Setup the module environment:
+* Setup the environment:
 ```
 module switch PrgEnv-cray PrgEnv-gnu
 module list
