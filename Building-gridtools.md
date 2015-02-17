@@ -33,6 +33,7 @@ USE_GPU:            ON
 ```
 * To create the corresponding Makefiles, hit [c], [e] and [g] from within the menu-based interface.
 * Then, just issue a plain ``make`` or add a specific target, e.g., ``make copy_stencil_cuda``.
+
 A list of the available targets may be retrieved with the ``help`` target, e.g.:
 ```
 ~gridtools/build> make help
