@@ -28,7 +28,7 @@ export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
 ```
 * Inside the [CMake] (http://www.cmake.org/) configuration menu, adjust these values:
 ```
-GPU_ENABLED_FUSION: /users/mbianco/fusion/include>
+GPU_ENABLED_FUSION: /users/mbianco/fusion/include
 USE_GPU:            ON
 ```
 * To create the corresponding Makefiles, hit [c], [e] and [g] from within the menu-based interface.
