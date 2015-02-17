@@ -1,5 +1,5 @@
-## Building on SANTIS with CUDA 6.5
-Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/).
+### Building on SANTIS with CUDA 6.5
+Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on SANTIS.
 
 * Clone the repository and optionally change to another branch:
 ```
@@ -7,18 +7,33 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ~> cd gridtools
 ~gridtools> git checkout --track origin/python
 ```
-* Create a ```build``` directory to contain the compiled code and configure [CMake] (http://www.cmake.org/):
+* Create a ```build``` directory to contain the compiled code:
 ```
 ~gridtools> mkdir build
-~gridtools> cd build
+~gridtools> cd build 
+```
+* Setup the module environment:
+```
+module switch PrgEnv-cray PrgEnv-gnu
+module list
+module load cudatoolkit
+module load boost/1.54
+module load cmake
+export GTEST_ROOT=/project/csstaff/mbianco/googletest
+export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
+```
+* Configure [CMake] (http://www.cmake.org/), making sure there are no warning/error messages:
+```
 ~gridtools/build> cmake ..
-```
-* Enter the [CMake] (http://www.cmake.org/) configuration menu and adjust any values needed:
-```
 ~gridtools/build> ccmake .
 ```
+* Inside the [CMake] (http://www.cmake.org/) configuration menu, adjust these values:
+```
+GPU_ENABLED_FUSION: /users/mbianco/fusion/include>
+USE_GPU:            ON
+```
 * To create the corresponding Makefiles, hit [c], [e] and [g] from within the menu-based interface.
-* Then, just issue a plain ``make`` or add a specific target, e.g., ``make python``.
+* Then, just issue a plain ``make`` or add a specific target, e.g., ``make copy_stencil_cuda``.
 A list of the available targets may be retrieved with the ``help`` target, e.g.:
 ```
 ~gridtools/build> make help
