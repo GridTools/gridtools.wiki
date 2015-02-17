@@ -21,7 +21,7 @@ module load cmake
 export GTEST_ROOT=/project/csstaff/mbianco/googletest
 export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
 ```
-* Configure [CMake] (http://www.cmake.org/), making sure there are no warning/error messages:
+* Configure [CMake] (http://www.cmake.org/), making sure there are no *warning* or *error* messages:
 ```
 ~gridtools/build> cmake ..
 ~gridtools/build> ccmake .
