@@ -85,7 +85,7 @@ that the final objective of the project is the development of a set of tools for
 and block-structured grids, which may result in multiple libraries, whose interfaces will be as
 uniform and interoperable as possible.
 
-The new grid tools library will be developed following strictly modern software engineering princi
-ples (unit testing, regression testing, defensive programming). Validation will be done both with
-synthetic benchmarks as well as real test cases from applications. The latter will be chosen fro
-m the current set of COSMO and ICON stencils and validated for functionality and performance.
+The new grid tools library will be developed following strictly modern software engineering principles
+(unit testing, regression testing, defensive programming). Validation will be done both with
+synthetic benchmarks as well as real test cases from applications. The latter will be chosen from
+the current set of COSMO and ICON stencils and validated for functionality and performance.
