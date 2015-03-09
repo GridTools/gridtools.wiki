@@ -32,15 +32,15 @@
 
 **AccessorPack**: (from the C++ standard use of "parameter pack") A list of data field accessors. The access to the elements of the AccessorPack happens using UserFunction decorators that describe the arguments. See next point.
 
-**UserFunction**: A decorated class, also referred to as functor (improperly so), which provides `Do` methods that accept one or two arguments: an AccessorPack and an optional, unique, tag.
+**OperatorFunction**: A decorated class, also referred to as functor (improperly so), which provides `Do` methods that accept one or two arguments: an AccessorPack and an optional, unique, tag.
 
 *Note*: The *tag* is used to discriminate between different operations performed in different regions of the IterationSpace.
 
-*Note*: The UserFunction is executed by calling a `static void void Do(...)` method. This was necessary in pre-C++11 versions, but now we can depart from requiring `static` (even though it may be useful to enforce it to prevent stateful classes), and for instance use `void operator()(...) const` (I think the `const` qualifier is needed to prevent statefulness).
+*Note*: The OperatorFunction is executed by calling a `static void void Do(...)` method. This was necessary in pre-C++11 versions, but now we can depart from requiring `static` (even though it may be useful to enforce it to prevent stateful classes), and for instance use `void operator()(...) const` (I think the `const` qualifier is needed to prevent statefulness).
 
 **DataFieldPack**: An sequence of references to DataField, all associated to a same LocationType, which is a compile time parameter.
 
-**BasicComputation**: Invocation of a user function on the data field points corresponding to an IterationSpace - according to an execution order: A basic computation takes a DataFieldPack. The IterationSpace is deduced by the LocationType the DataFields are associated with. Has attributes: tagged
+**BasicComputation**: Invocation of an OperatorFunction on the data field points corresponding to an IterationSpace - according to an execution order: A basic computation takes a DataFieldPack. The IterationSpace is deduced by the LocationType the DataFields are associated with. Has attributes: tagged
 
 *Note*: There must be a mechanism to map the field pack elements to the accessor pack needed by the functor, this is done by using placeholders. There is probably not the need to get those as concepts, since there may be other mechanisms to convey the same information.
 
