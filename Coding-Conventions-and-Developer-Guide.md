@@ -12,8 +12,14 @@ template<
 >
 struct mss_functor
 {
-    BOOST_STATIC_ASSERT((is_sequence_of<MssLocalDomainArray, is_mss_local_domain>::value));
-    BOOST_STATIC_ASSERT((is_meta_array_of<MssArray, is_mss_descriptor>::value));
+    BOOST_STATIC_ASSERT((
+        is_sequence_of<
+            MssLocalDomainArray, 
+            is_mss_local_domain
+        >::value));
+    BOOST_STATIC_ASSERT((
+        is_meta_array_of<MssArray, is_mss_descriptor>::value
+    ));
     BOOST_STATIC_ASSERT((is_coordinates<Coords>::value));
     ....
 }
