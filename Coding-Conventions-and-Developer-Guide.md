@@ -31,9 +31,12 @@ run_functor_traits is a blob anti-pattern
 template<typename run_functor_derived>
 class run_functor
 {
-   typedef typename run_functor_traits<run_functor_derived>::execute_policy execute_policy_t;
-   typedef typename run_functor_traits<run_functor_derived>::arguments arguments_t;
-   typedef typename run_functor_traits<run_functor_derived>::local_domain local_domain_t;
+   typedef typename run_functor_traits<run_functor_derived>::
+       execute_policy execute_policy_t;
+   typedef typename run_functor_traits<run_functor_derived>::
+       arguments arguments_t;
+   typedef typename run_functor_traits<run_functor_derived>::
+       local_domain local_domain_t;
 }
 ```
 Replace it by single output type patterns:
@@ -41,8 +44,10 @@ Replace it by single output type patterns:
 template<typename run_functor_derived>
 class run_functor
 {
-   typedef typename run_functor_arguments<run_functor_derived>::type arguments_t;
-   typedef typename run_functor_local_domain<run_functor_derived>::type local_domain_t;
+   typedef typename run_functor_arguments<run_functor_derived>::type 
+      arguments_t;
+   typedef typename run_functor_local_domain<run_functor_derived>::type 
+      local_domain_t;
 }
 ```
 # Developer's Guide
