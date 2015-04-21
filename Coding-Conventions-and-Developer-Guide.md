@@ -168,7 +168,7 @@ class run_functor
 
 * Different classes with different functionality go into different header files. Do not build .h files with a blob of classes.
 * Name of header files is after name of the class. For example local_domain.h contains the local_domain class
-* Put metafunctions associated to, or act on a type in a <type>_metafunctions.h file. For example the metafunction
+* Put metafunctions associated to, or act on a type in a \<type\>_metafunctions.h file. For example the metafunction
 ```C++
 template<...> struct make_interval{...};
 ``` 
