@@ -177,7 +177,7 @@ will be placed in interval_metafunctions.h
 ## Tests
 
 * Everything is tested: runtime functions, metdhos, functors but as well metafunctions. If you write new classes or method, provide the corresponding metafunctions before creating a pull request.
-* Write all tests of a class or functionality from  <type>.h into a file in the unit_tests folder, named test_<type>.h
+* Write all tests of a class or functionality from  \<type\>.h into a file in the unit_tests folder, named test_\<type\>.h
 
 ## Documentation
 
