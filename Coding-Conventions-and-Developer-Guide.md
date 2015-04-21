@@ -96,7 +96,7 @@ public:
     Foo(int f);
     ~Foo();
 ```
-* Destructor of an abstract class must be virtual
+* If a class has virtual methods, the destructor must be virtual
 * Pass primitive types (int, double, etc.) by value, unless it is an output parameter of the function.
 * Other input only arguments are passed by const reference, except the argument can be NULL, then a const pointer is used. 
 
