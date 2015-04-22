@@ -13,6 +13,10 @@
 * TODO class names?
 * enum types follow the convention of the object names, but are defined inside the enumtype namespace (enumtype::some_id)
 
+## Namespaces:
+
+Q: What conventions do we use? we have gridtools, and some _impl. Any type that is internal under _impl, the rest under gridtools? 
+
 ## Formatting
 * Always use spaces, never tabs.
 * Indent with exactly 4 spaces.
