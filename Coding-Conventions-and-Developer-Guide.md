@@ -15,7 +15,8 @@
 
 ## Namespaces:
 
-Q: What conventions do we use? we have gridtools, and some _impl. Any type that is internal under _impl, the rest under gridtools? 
+ <span style="background:green"> Q: What conventions do we use? we have gridtools, and some _impl. Any type that is internal under _impl, the rest under gridtools? </span>
+
 
 ## Formatting
 * Always use spaces, never tabs.
