@@ -70,6 +70,12 @@ After setting the GRIDTOOLS_ROOT and BOOST_ROOT accordingly, you may test the en
 ```
 
 ### Start development
+Double check that your base branch is in-sync with the remote repository, e.g.:
+
+```
+~gridtools> git pull origin python
+```
+
 Changes and modifications related to the picked issue take place in a branch named after the issue itself.
 For example, if you chose issue #13, create a local branch named ``#13``:
 
