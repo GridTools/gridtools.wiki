@@ -27,7 +27,9 @@
 ## C++
 ### Scoping
 * Never use `using` keyword from header files. 
+
 > PAOLO: 'using' in the headers of the examples folder is OK?
+
 * Do not use nested classes, except for metafunctions
 * Place a function's variables in the narrowest scope possible, and initialize at the declaration.
 ```C++
