@@ -71,6 +71,10 @@ Subclass* sub = new Subclass();
 sub->foo(); //prints sub
 static_cast<Base*>(sub)->foo(); //prints base
 ```
+> PAOLO: OK as general rule, but not too strict: I find it useful in certain occasions to 
+> rename things in the subclasses, see the arg_decorator implementation, or the std::tuple 
+> implementation as well
+
 ### Classes
 * You must define a default constructor if your class defines member variables and has no other constructors. Otherwise the compiler will do it for you, badly.
 For example
