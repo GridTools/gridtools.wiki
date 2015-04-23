@@ -74,8 +74,10 @@ Subclass* sub = new Subclass();
 sub->foo(); //prints sub
 static_cast<Base*>(sub)->foo(); //prints base
 ```
+
 > PAOLO: OK as general rule, but not too strict: I find it useful in certain occasions to 
 > override behaviours in the subclasses, see the arg_decorator implementation
+
 ### Classes
 * You must define a default constructor if your class defines member variables and has no other constructors. Otherwise the compiler will do it for you, badly.
 For example
@@ -226,3 +228,11 @@ will be placed in interval_metafunctions.h
 * Any branch candidate for merge into the trunk, for which we have created a pull request should have been compiled and tested for all the different cmake options (at least the ones that generate different compilations), like GPU=ON, OFF, CXX11=ON|OFF, DEBUG|Release, etc.
 * master should always be in a healthy state. It must not contain bug nor performance bugs. That means it compiles, and run for all backends and cmake options, and performance numbers for all backends are matching the reference values. 
 * Check the performance for all backends for the representative benchmarks. Verify that performance was not degraded with respect to reference.
+
+> PAOLO: I have the following considerations:
+> * If we plan having a master which is very stable I would create a 'release' and a 'testing' 
+> branches, so that we merge our topic branches in 'testing', while 'release' is only 
+> updated from 'testing'
+> * I would make a FIFO queue for the branches, first one in the FIFO => first to get merged 
+> (also so that one can rebase his branch with the previous one in the FIFO) 
+> * bugfixes (if they are small modifications) are placed in other branches and bypass the FIFO.
