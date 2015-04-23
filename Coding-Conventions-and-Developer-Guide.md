@@ -17,6 +17,7 @@
 
  <span style="background:green"> Q: What conventions do we use? we have gridtools, and some _impl. Any type that is internal under _impl, the rest under gridtools? </span>
 
+> PAOLO: we also have an "enumtype" namespace
 
 ## Formatting
 * Always use spaces, never tabs.
