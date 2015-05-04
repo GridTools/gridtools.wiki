@@ -1,3 +1,5 @@
+Shallow water benchmark, domain size 1024x124 on a single node of Piz-Daint. Benchmarking of three different versions.
+
 | CUDA |                 | time(us) | registers | shmem |
 |------+-----------------+----------+-----------+-------|
 |      | 1 storage i     |   668.35 |        33 | 80B   |
