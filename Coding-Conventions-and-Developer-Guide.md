@@ -7,7 +7,7 @@
 * The object names are lowercase and each word is split with an underscore (class_name)
 * The template arguments have the first letter of each word capitalized, no underscores (TemplateArgument)
 * The local variables are lowercase and the words are separated by underscores (same as for object names, well, it's not easy mistake them)
-* The typedef names are lowercase, words separated by underscores, and they end with _t (some_def_t)
+* The typedef names are lowercase, words separated by underscores, and they end with _t (some_def_t), except the case in which a value of that type is not used (apart from default constructing). 
 * The class methods and all the functions follow the same convention: lowercase, words separated by underscores
 * TODO Getter & Setters?
 * TODO class names?
