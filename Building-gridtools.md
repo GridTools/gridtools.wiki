@@ -18,6 +18,7 @@ module switch PrgEnv-cray PrgEnv-gnu
 module load cudatoolkit
 module load boost/1.54
 module load cmake
+module load python
 export GTEST_ROOT=/project/csstaff/mbianco/googletest
 export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
 ```
