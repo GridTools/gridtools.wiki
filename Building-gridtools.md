@@ -52,3 +52,13 @@ The following are some of the valid targets for this Makefile:
 ```
 
  
+### Building on GREINA with CUDA 7.0
+
+* Setup the environment:
+```
+module load cmake/2.8.9
+module load python/3.4.3
+module load qt/4.8.5
+export GTEST_ROOT=/project/csstaff/mbianco/googletest
+export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
+```
