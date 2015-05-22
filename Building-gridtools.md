@@ -56,8 +56,10 @@ The following are some of the valid targets for this Makefile:
 
 * Setup the environment:
 ```
+module load gcc/4.8.4
 module load cmake/2.8.9
 module load python/3.4.3
+module load boost/1.56_gcc4.8.4
 ```
 
 * Create a virtual environment:
