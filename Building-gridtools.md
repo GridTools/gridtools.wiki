@@ -58,7 +58,25 @@ The following are some of the valid targets for this Makefile:
 ```
 module load cmake/2.8.9
 module load python/3.4.3
-module load qt/4.8.5
-export GTEST_ROOT=/project/csstaff/mbianco/googletest
-export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
+```
+
+* Create a virtual environment:
+```
+~/gridtools/python> virtualenv --no-site-packages venv
+(venv)~/gridtools/python> which python
+~/venv/bin/python
+```
+
+* Install the Python dependency modules:
+```
+(venv)~/gridtools/python> cd venv
+(venv)~/gridtools/python/venv> wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
+(venv)~/gridtools/python/venv> tar -xvzf PySide-1.2.2.tar.gz
+(venv)~/gridtools/python/venv> cd PySide-1.2.2
+(venv)~/gridtools/python/venv/PySide-1.2.2> python setup.py bdist_wheel --qmake=$( which qmake-qt4 )
+(venv)~/gridtools/python/venv/PySide-1.2.2> pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
+(venv)~/gridtools/python/venv/PySide-1.2.2> cd ..
+(venv)~/gridtools/python/venv> python bin/pyside_postinstall.py -install
+(venv)~/gridtools/python/venv> cd ..
+(venv)~/gridtools/python/> python install -r requirements.txt
 ```
