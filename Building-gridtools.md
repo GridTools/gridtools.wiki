@@ -90,3 +90,10 @@ module load boost/1.56_gcc4.8.4
 (venv)~/gridtools/python> export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
 
+* Set up the backend used by 'matplotlib':
+```
+(venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
+backend     : Qt4Agg
+backend.qt4 : PySide
+```
+
