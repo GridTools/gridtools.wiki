@@ -54,12 +54,14 @@ The following are some of the valid targets for this Makefile:
  
 ### Building on GREINA with CUDA 7.0
 
-* Setup the environment:
+* Setup the environment, e.g.:
 ```
 module load gcc/4.8.4
 module load cmake/2.8.9
 module load python/3.4.3
 module load boost/1.56_gcc4.8.4
+export GRIDTOOLS_ROOT=${HOME}/gridtools
+export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
 
 * Create a virtual environment:
@@ -82,12 +84,6 @@ module load boost/1.56_gcc4.8.4
 (venv)~/gridtools/python/venv> python bin/pyside_postinstall.py -install
 (venv)~/gridtools/python/venv> cd ..
 (venv)~/gridtools/python/> python install -r requirements.txt
-```
-
-* Set up the environment variable, e.g.:
-```
-(venv)~/gridtools/python> export GRIDTOOLS_ROOT=${HOME}/gridtools
-(venv)~/gridtools/python> export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
 
 * Set up the backend used by 'matplotlib':
