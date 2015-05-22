@@ -69,6 +69,7 @@ module load python/3.4.3
 
 * Install the Python dependency modules:
 ```
+(venv)~/gridtools/python> pip install wheel
 (venv)~/gridtools/python> cd venv
 (venv)~/gridtools/python/venv> wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
 (venv)~/gridtools/python/venv> tar -xvzf PySide-1.2.2.tar.gz
