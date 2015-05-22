@@ -81,3 +81,10 @@ module load python/3.4.3
 (venv)~/gridtools/python/venv> cd ..
 (venv)~/gridtools/python/> python install -r requirements.txt
 ```
+
+* Set up the environment variable, e.g.:
+```
+(venv)~/gridtools/python> export GRIDTOOLS_ROOT=${HOME}/gridtools
+(venv)~/gridtools/python> export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
+```
+
