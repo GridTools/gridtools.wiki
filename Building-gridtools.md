@@ -25,14 +25,9 @@ export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
 * Configure [CMake] (http://www.cmake.org/), making sure there are no *warning* or *error* messages:
 ```
 ~gridtools/build> cmake ..
-~gridtools/build> ccmake .
+~gridtools/build> ccmake . -DGPU_ENABLED_FUSION=/users/mbianco/fusion/include -DUSE_GPU=ON
 ```
-* Inside the [CMake] (http://www.cmake.org/) configuration menu, adjust these values:
-```
-GPU_ENABLED_FUSION: /users/mbianco/fusion/include
-USE_GPU:            ON
-```
-* To create the corresponding Makefiles, hit [c], [e] and [g] from within the menu-based interface.
+* Inside the [CMake] (http://www.cmake.org/) configuration menu, review the values and create the corresponding Makefiles, by pressing [c], [e] and [g].
 * Then, just issue a plain ``make`` or add a specific target, e.g., ``make copy_stencil_cuda``.
 
 A list of the available targets may be retrieved with the ``help`` target, e.g.:
