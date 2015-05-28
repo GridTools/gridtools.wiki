@@ -16,7 +16,7 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ```
 module switch PrgEnv-cray PrgEnv-gnu
 module load cudatoolkit
-module load boost/1.54
+module load boost
 module load cmake
 module load python
 export GTEST_ROOT=/project/csstaff/mbianco/googletest
