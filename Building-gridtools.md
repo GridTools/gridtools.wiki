@@ -66,18 +66,22 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ~/venv/bin/python
 ```
 
-* Install the Python dependency modules:
+* Install the Python module PySide
 ```
-(venv)~/gridtools/python> pip install wheel
-(venv)~/gridtools/python> cd venv
-(venv)~/gridtools/python/venv> wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
-(venv)~/gridtools/python/venv> tar -xvzf PySide-1.2.2.tar.gz
-(venv)~/gridtools/python/venv> cd PySide-1.2.2
-(venv)~/gridtools/python/venv/PySide-1.2.2> python setup.py bdist_wheel --qmake=$( which qmake-qt4 )
-(venv)~/gridtools/python/venv/PySide-1.2.2> pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
-(venv)~/gridtools/python/venv/PySide-1.2.2> cd ..
-(venv)~/gridtools/python/venv> python bin/pyside_postinstall.py -install
-(venv)~/gridtools/python/venv> cd ..
+pip install wheel
+cd venv
+wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
+tar -xvzf PySide-1.2.2.tar.gz
+cd PySide-1.2.2
+python setup.py bdist_wheel --qmake=$( which qmake-qt4 )
+pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
+cd ..
+python bin/pyside_postinstall.py -install
+cd ..
+```
+
+* Install the rest of the Python dependency modules:
+```
 (venv)~/gridtools/python/> python install -r requirements.txt
 ```
 
