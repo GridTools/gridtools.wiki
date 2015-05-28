@@ -5,19 +5,27 @@
 * The object member names are lowercase, start with 'm_' and each word is split with an underscore (m_class_member)
 * The static object member names are lowercase, start with 's_' and each word is split with an underscore (s_static_member)
 * The object names are lowercase and each word is split with an underscore (class_name)
-* The template arguments have the first letter of each word capitalized, no underscores (TemplateArgument)
+* The template arguments have the first letter of each word capitalized (ProperCase), no underscores (TemplateArgument)
 * The local variables are lowercase and the words are separated by underscores (same as for object names, well, it's not easy mistake them)
-* The typedef names are lowercase, words separated by underscores, and they end with _t (some_def_t), except the case in which a value of that type is not used (apart from default constructing). 
+* The typedef names are lowercase, words separated by underscores, and they end with _t (some_def_t), except the case in which a value of that type is never used (apart from default constructing unnamed objects). 
 * The class methods and all the functions follow the same convention: lowercase, words separated by underscores
 * TODO Getter & Setters?
 * TODO class names?
 * enum types follow the convention of the object names, but are defined inside the enumtype namespace (enumtype::some_id)
 
 ## Namespaces:
+Namespaces uses the following synthax
 
- <span style="background:green"> Q: What conventions do we use? we have gridtools, and some _impl. Any type that is internal under _impl, the rest under gridtools? </span>
+    namespace the_name {
+        namespace nested_name {
+        } // namespace nested_name
+    } // namespace the_name
 
-> PAOLO: we also have an "enumtype" namespace
+At current time, the library main namespace is `gridtools`. All library components should be in this namespace except `gridtools::enumtype` that refers to enums.
+
+Namespace `_impl` contains the utilities that are not exposed to the user API.
+
+ <span style="background:green"> Q: Change `_impl` in `_detail` ? </span>
 
 ## Formatting
 * Always use spaces, never tabs.
@@ -27,11 +35,8 @@
 
 ## C++
 ### Scoping
-* Never use `using` keyword from header files. 
-
-> PAOLO: 'using' in the headers of the examples folder is OK?
-
-* Do not use nested classes, except for metafunctions
+* Never use `using` keyword in library header files. 
+* Do not use nested classes, except for metafunctions or classes without non-static data members and non-static  member functions
 * Place a function's variables in the narrowest scope possible, and initialize at the declaration.
 ```C++
 //not ok
@@ -80,6 +85,14 @@ static_cast<Base*>(sub)->foo(); //prints base
 > override behaviours in the subclasses, see the arg_decorator implementation
 
 ### Classes
+* When implementing a class the following structure should be used
+    * First declare typedefs/using statements
+    * Then declare static data members
+    * Followed by data members
+    * Then constructors
+    * And, at the end the rest of member functions
+
+
 * You must define a default constructor if your class defines member variables and has no other constructors. Otherwise the compiler will do it for you, badly.
 For example
 ```C++
@@ -186,7 +199,7 @@ class run_functor
 template<...> struct make_interval{...};
 ``` 
 will be placed in interval_metafunctions.h
-
+* Put implementation details in \<type\>_impl (or _detail if the internal namespace is turned into `_detail`)
 ## Tests
 
 * Everything is tested: runtime functions, metdhos, functors but as well metafunctions. If you write new classes or method, provide the corresponding metafunctions before creating a pull request.
@@ -216,7 +229,7 @@ will be placed in interval_metafunctions.h
          * @param block_idy this is a param
          * @return this is the return value
          */
-        static int DoSomething(MssLocalDomainArray& local_domain_lists, const Coords& coords, const int block_idx, const int block_idy) :
+        static int do_smething(MssLocalDomainArray& local_domain_lists, const Coords& coords, const int block_idx, const int block_idy) :
              {...}
 ```
 
