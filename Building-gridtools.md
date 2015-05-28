@@ -1,5 +1,5 @@
-### Building on SANTIS with CUDA 6.5
-Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on SANTIS.
+### Building on DAINT/SANTIS with CUDA 6.5
+Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on DAINT or SANTIS.
 
 * Clone the repository and optionally change to another branch:
 ```
@@ -18,7 +18,9 @@ module switch PrgEnv-cray PrgEnv-gnu
 module load cudatoolkit
 module load boost
 module load cmake
-module load python
+module unload ddt
+module use /apps/santis/easybuild/modules/all
+module load Python/3.4.3-CrayGNU-5.2.40
 export GTEST_ROOT=/project/csstaff/mbianco/googletest
 export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
 ```
@@ -46,7 +48,7 @@ The following are some of the valid targets for this Makefile:
 (...)
 ```
 
- 
+
 ### Building on GREINA with CUDA 7.0
 
 * Setup the environment, e.g.:
@@ -92,3 +94,4 @@ backend     : Qt4Agg
 backend.qt4 : PySide
 ```
 
+ 
