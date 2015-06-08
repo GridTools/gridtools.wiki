@@ -76,7 +76,7 @@ cd venv
 wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
 tar -xvzf PySide-1.2.2.tar.gz
 cd PySide-1.2.2
-python setup.py bdist_wheel --qmake=$( which qmake-qt4 )
+python setup.py bdist_wheel --qmake=$( which qmake-qt4 ) --jobs=4
 pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
 cd ..
 python bin/pyside_postinstall.py -install
