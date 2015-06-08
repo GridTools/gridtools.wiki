@@ -84,6 +84,17 @@ cd ..
 python bin/pyside_postinstall.py -install
 cd ..
 ```
+* Install the rest of the Python dependency modules:
+```
+(venv)~/gridtools/python> python install -r requirements.txt
+```
+
+* Set up the backend used by 'matplotlib':
+```
+(venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
+backend     : Qt4Agg
+backend.qt4 : PySide
+```
 
 
 ### Building on GREINA with CUDA 7.0
@@ -121,7 +132,7 @@ cd ..
 
 * Install the rest of the Python dependency modules:
 ```
-(venv)~/gridtools/python/> python install -r requirements.txt
+(venv)~/gridtools/python> python install -r requirements.txt
 ```
 
 * Set up the backend used by 'matplotlib':
@@ -130,5 +141,4 @@ cd ..
 backend     : Qt4Agg
 backend.qt4 : PySide
 ```
-
  
