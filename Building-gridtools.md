@@ -1,4 +1,4 @@
-### Building on DAINT/SANTIS with CUDA 6.5
+### Building the backend on DAINT/SANTIS with CUDA 6.5
 Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on DAINT or SANTIS.
 
 * Clone the repository and optionally change to another branch:
@@ -16,14 +16,10 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ```
 module switch PrgEnv-cray PrgEnv-gnu
 module load cudatoolkit
-module load boost
+module load boost/1.58.0
 module load cmake
-module load qt
-module unload ddt
-module use /apps/santis/easybuild/modules/all
-module load Python/3.4.3-CrayGNU-5.2.40
 export GTEST_ROOT=/project/csstaff/mbianco/googletest
-export BOOST_ROOT=/apps/santis/boost/1.54/gcc_481
+export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
 * Configure [CMake] (http://www.cmake.org/), making sure there are no *warning* or *error* messages:
 ```
@@ -47,6 +43,46 @@ The following are some of the valid targets for this Makefile:
 ... gcl
 ... test
 (...)
+```
+
+
+### Building the Python interface on DAINT/SANTIS with CUDA 6.5
+* After cloning the repository as showed above, change to the ``python`` branch:
+```
+~> git clone git@github.com:eth-cscs/gridtools.git
+~> cd gridtools
+~gridtools> git checkout --track origin/python
+```
+* Setup the environment:
+```
+module switch PrgEnv-cray PrgEnv-gnu
+module load cudatoolkit
+module load boost/1.58.0
+module load cmake
+module load qt
+module unload ddt
+module use /apps/santis/easybuild/modules/all
+module load Python/3.4.3-CrayGNU-5.2.40
+export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
+```
+* Create a virtual environment into which you will install all the dependencies:
+```
+~gridtools> cd python
+~gridtools/python> virtualenv --python=$( which python ) venv
+(venv)~/gridtools/python> which python
+```
+* Install PySide inside the virtual environment just created:
+```
+cd venv
+pip install wheel
+wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
+tar -xvzf PySide-1.2.2.tar.gz
+cd PySide-1.2.2
+python setup.py bdist_wheel --qmake=$( which qmake ) --jobs=4
+pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
+cd ..
+python bin/pyside_postinstall.py -install
+cd ..
 ```
 
 
