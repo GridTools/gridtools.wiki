@@ -18,6 +18,7 @@ module switch PrgEnv-cray PrgEnv-gnu
 module load cudatoolkit
 module load boost
 module load cmake
+module load qt
 module unload ddt
 module use /apps/santis/easybuild/modules/all
 module load Python/3.4.3-CrayGNU-5.2.40
