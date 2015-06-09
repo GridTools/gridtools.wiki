@@ -1,5 +1,5 @@
 [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#Building the backend on DAINT/SANTIS with CUDA 6.5)
-
+[Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
 
 ### Building the backend on DAINT/SANTIS with CUDA 6.5
 Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on DAINT or SANTIS.
