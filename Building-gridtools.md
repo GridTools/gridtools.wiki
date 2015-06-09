@@ -87,9 +87,8 @@ python bin/pyside_postinstall.py -install
 * Install the rest of the Python dependency modules:
 ```
 (venv)~VIRTUAL_ENV> cd ..
-(venv)~/gridtools/python> python install -r requirements.txt
+(venv)~/gridtools/python> pip install -r requirements.txt
 ```
-
 * Set up the backend used by 'matplotlib':
 ```
 (venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
@@ -133,7 +132,7 @@ cd ..
 
 * Install the rest of the Python dependency modules:
 ```
-(venv)~/gridtools/python> python install -r requirements.txt
+(venv)~/gridtools/python> pip install -r requirements.txt
 ```
 
 * Set up the backend used by 'matplotlib':
