@@ -112,6 +112,7 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 * Create a virtual environment:
 ```
 ~/gridtools/python> virtualenv --no-site-packages venv
+~gridtools/python> source venv/bin/activate
 (venv)~/gridtools/python> which python
 ~/venv/bin/python
 ```
@@ -127,18 +128,15 @@ python setup.py bdist_wheel --qmake=$( which qmake-qt4 ) --jobs=4
 pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
 cd ..
 python bin/pyside_postinstall.py -install
-cd ..
 ```
-
 * Install the rest of the Python dependency modules:
 ```
+(venv)~/gridtools/python/venv> cd .. 
 (venv)~/gridtools/python> pip install -r requirements.txt
 ```
-
 * Set up the backend used by 'matplotlib':
 ```
 (venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
 backend     : Qt4Agg
 backend.qt4 : PySide
 ```
- 
