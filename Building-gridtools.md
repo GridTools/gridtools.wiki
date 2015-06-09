@@ -112,7 +112,7 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 * Create a virtual environment:
 ```
 ~/gridtools/python> virtualenv --no-site-packages venv
-~gridtools/python> source venv/bin/activate
+~/gridtools/python> source venv/bin/activate
 (venv)~/gridtools/python> which python
 ~/venv/bin/python
 ```
