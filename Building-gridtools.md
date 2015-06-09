@@ -97,7 +97,7 @@ backend.qt4 : PySide
 ```
 
 
-### Building on GREINA with CUDA 7.0
+### Building the Python interface on GREINA with CUDA 7.0
 
 * Setup the environment, e.g.:
 ```
