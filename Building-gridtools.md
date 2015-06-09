@@ -69,6 +69,7 @@ export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
 ~gridtools> cd python
 ~gridtools/python> virtualenv --python=$( which python ) venv
+~gridtools/python> source venv/bin/activate
 (venv)~/gridtools/python> which python
 ```
 * Install PySide inside the virtual environment just created:
