@@ -61,7 +61,7 @@ module load boost/1.58.0
 module load cmake
 module load qt
 module unload ddt
-module use /apps/santis/easybuild/modules/all
+module use /apps/daint/5.2.UP02/easybuild/modules/all
 module load Python/3.4.3-CrayGNU-5.2.40
 export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
