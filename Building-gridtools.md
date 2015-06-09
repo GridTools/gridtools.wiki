@@ -1,4 +1,4 @@
-### Building the backend on DAINT/SANTIS with CUDA 6.5
+=== Building the backend on DAINT/SANTIS with CUDA 6.5 ===
 Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on DAINT or SANTIS.
 
 * Clone the repository and optionally change to another branch:
@@ -46,7 +46,7 @@ The following are some of the valid targets for this Makefile:
 ```
 
 
-### Building the Python interface on DAINT with CUDA 6.5
+=== Building the Python interface on DAINT with CUDA 6.5 ===
 * After cloning the repository as showed above, change to the ``python`` branch:
 ```
 ~> git clone git@github.com:eth-cscs/gridtools.git
@@ -97,7 +97,7 @@ backend.qt4 : PySide
 ```
 
 
-### Building the Python interface on GREINA with CUDA 7.0
+=== Building the Python interface on GREINA with CUDA 7.0 ===
 
 * Setup the environment, e.g.:
 ```
