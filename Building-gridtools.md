@@ -83,10 +83,10 @@ python setup.py bdist_wheel --qmake=$( which qmake ) --jobs=4
 pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
 cd ..
 python bin/pyside_postinstall.py -install
-cd ..
 ```
 * Install the rest of the Python dependency modules:
 ```
+(venv)~VIRTUAL_ENV> cd ..
 (venv)~/gridtools/python> python install -r requirements.txt
 ```
 
