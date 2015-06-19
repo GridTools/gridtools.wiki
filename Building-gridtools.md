@@ -2,7 +2,7 @@
 1. [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#building-the-backend-on-DAINT/SANTIS-with-CUDA-6.5)
 2. [Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
 3. [Building the Python interface on GREINA with CUDA 7.0](Building-gridtools#building-the-python-interface-on-greina-with-cuda-70)
-4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-10.10-yosemite)
+4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-1010-yosemite)
 
 
 
