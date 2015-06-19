@@ -150,4 +150,14 @@ backend.qt4 : PySide
 
 
 ### Building the Python interface on OSX 10.10 (Yosemite)
-* Install [HomeBrew](http://brew.sh).
+* Install [HomeBrew](http://brew.sh)
+
+``
+$> ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+``
+
+* Install Python 3
+
+``
+$> brew install python3
+``
