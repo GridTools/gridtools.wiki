@@ -132,11 +132,12 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ``
 
-* Install Python 3
+* Install CMake, Python 3
 
-``
+```
+$ brew install cmake
 $ brew install python3
-``
+```
 
 * Clone the [gridtools repository](https://github.com/eth-cscs/gridtools) and switch to the `python` branch:
 
