@@ -1,7 +1,7 @@
 ## Contents
 1. [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#building-the-backend-on-DAINT/SANTIS-with-CUDA-6.5)
 2. [Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
-2.1. [Installing dependencies inside a virtual environment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
+   2.1. [Installing dependencies inside a virtual environment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
 3. [Building the Python interface on GREINA with CUDA 7.0](Building-gridtools#building-the-python-interface-on-greina-with-cuda-70)
 4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-1010-yosemite)
 
@@ -132,10 +132,11 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ``
 
-* Install CMake, Python 3
+* Install CMake, Qt 4, and Python 3
 
 ```
 $ brew install cmake
+$ brew install qt
 $ brew install python3
 ```
 
