@@ -147,3 +147,7 @@ python bin/pyside_postinstall.py -install
 backend     : Qt4Agg
 backend.qt4 : PySide
 ```
+
+
+### Building the Python interface on OSX 10.10 (Yosemite)
+* Install [HomeBrew](http://brew.sh).
