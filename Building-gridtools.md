@@ -2,6 +2,8 @@
 1. [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#building-the-backend-on-DAINT/SANTIS-with-CUDA-6.5)
 2. [Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
 3. [Building the Python interface on GREINA with CUDA 7.0](Building-gridtools#building-the-python-interface-on-greina-with-cuda-70)
+4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-10.10-yosemite)
+
 
 
 
@@ -149,7 +151,8 @@ backend.qt4 : PySide
 ```
 
 
-### Building the Python interface on OSX 10.10 (Yosemite)
+
+### Building the Python interface on OSX 10.10 Yosemite
 * Install [HomeBrew](http://brew.sh)
 
 ``
@@ -164,17 +167,18 @@ $ brew install python3
 
 * Clone the [gridtools repository](https://github.com/eth-cscs/gridtools) and switch to the `python` branch:
 
-``
+```
 $ git clone https://github.com/eth-cscs/gridtools.git
 $ cd gridtools
 gridtools $ git checkout --track origin/python
-``
+```
 
 * Create a virtual environment and install all the dependencies:
 
-``
+```
 gridtools $ cd python
 python $ virtualenv --no-site-packages venv
 python $ source venv/bin/activate
-(venv) python $ which python
-``
+(venv) python $ python --version
+Python 3.4.3
+```
