@@ -74,18 +74,21 @@ module use /apps/daint/5.2.UP02/easybuild/modules/all
 module load Python/3.4.3-CrayGNU-5.2.40
 export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
+
+#### Installing dependencies inside a virtual environment
 * Create a virtual environment into which you will install all the dependencies:
 ```
 ~gridtools> cd python
-~gridtools/python> virtualenv --python=$( which python ) venv
+~gridtools/python> virtualenv --python=$( which python3 ) venv
 ~gridtools/python> source venv/bin/activate
-(venv)~/gridtools/python> which python
+(venv)~/gridtools/python> python --version
+Python 3.4.3
 ```
 * Install PySide inside the virtual environment just created:
 ```
 cd venv
 pip install wheel
-wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
+curl https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz -o PySide-1.2.2.tar.gz
 tar -xvzf PySide-1.2.2.tar.gz
 cd PySide-1.2.2
 python setup.py bdist_wheel --qmake=$( which qmake ) --jobs=4
@@ -117,38 +120,7 @@ module load boost/1.56_gcc4.8.4
 export GRIDTOOLS_ROOT=${HOME}/gridtools
 export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
-
-* Create a virtual environment:
-```
-~/gridtools/python> virtualenv --no-site-packages venv
-~/gridtools/python> source venv/bin/activate
-(venv)~/gridtools/python> which python
-~/venv/bin/python
-```
-
-* Install the Python module PySide
-```
-pip install wheel
-cd venv
-wget https://pypi.python.org/packages/source/P/PySide/PySide-1.2.2.tar.gz
-tar -xvzf PySide-1.2.2.tar.gz
-cd PySide-1.2.2
-python setup.py bdist_wheel --qmake=$( which qmake-qt4 ) --jobs=4
-pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
-cd ..
-python bin/pyside_postinstall.py -install
-```
-* Install the rest of the Python dependency modules:
-```
-(venv)~/gridtools/python/venv> cd .. 
-(venv)~/gridtools/python> pip install -r requirements.txt
-```
-* Set up the backend used by 'matplotlib':
-```
-(venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
-backend     : Qt4Agg
-backend.qt4 : PySide
-```
+* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-all-dependencies-inside-a-virtual-environment)
 
 
 
@@ -173,12 +145,4 @@ $ cd gridtools
 gridtools $ git checkout --track origin/python
 ```
 
-* Create a virtual environment and install all the dependencies:
-
-```
-gridtools $ cd python
-python $ virtualenv --no-site-packages --python=$( which python3 ) venv
-python $ source venv/bin/activate
-(venv)python $ python --version
-Python 3.4.3
-```
+* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-all-dependencies-inside-a-virtual-environment)
