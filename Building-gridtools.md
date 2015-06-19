@@ -153,11 +153,28 @@ backend.qt4 : PySide
 * Install [HomeBrew](http://brew.sh)
 
 ``
-$> ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ``
 
 * Install Python 3
 
 ``
-$> brew install python3
+$ brew install python3
+``
+
+* Clone the [gridtools repository](https://github.com/eth-cscs/gridtools) and switch to the `python` branch:
+
+``
+$ git clone https://github.com/eth-cscs/gridtools.git
+$ cd gridtools
+gridtools $ git checkout --track origin/python
+``
+
+* Create a virtual environment and install all the dependencies:
+
+``
+gridtools $ cd python
+python $ virtualenv --no-site-packages venv
+python $ source venv/bin/activate
+(venv) python $ which python
 ``
