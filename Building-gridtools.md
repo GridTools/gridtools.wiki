@@ -76,7 +76,7 @@ module load Python/3.4.3-CrayGNU-5.2.40
 export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
 
-#### Installing dependencies inside a virtual environment
+#### Creating a virtual environment
 * Create a virtual environment into which you will install all the dependencies:
 ```
 ~gridtools> cd python
@@ -85,6 +85,8 @@ export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 (venv)~/gridtools/python> python --version
 Python 3.4.3
 ```
+
+#### Building PySide from source
 * Install PySide inside the virtual environment just created:
 ```
 cd venv
@@ -97,6 +99,8 @@ pip install ./dist/PySide-1.2.2-cp34-cp34m-linux_x86_64.whl
 cd ..
 python bin/pyside_postinstall.py -install
 ```
+
+#### Setup the dependency packages
 * Install the rest of the Python dependency modules:
 ```
 (venv)~VIRTUAL_ENV> cd ..
@@ -132,10 +136,10 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ``
 
-* Install CMake, Qt 4, and Python 3
+* Install Boost, Qt 4, and Python 3
 
 ```
-$ brew install cmake
+$ brew install boost
 $ brew install qt
 $ brew install python3
 ```
