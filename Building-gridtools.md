@@ -1,6 +1,7 @@
 ## Contents
 1. [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#building-the-backend-on-DAINT/SANTIS-with-CUDA-6.5)
 2. [Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
+2.1. [Installing dependencies inside a virtual environment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
 3. [Building the Python interface on GREINA with CUDA 7.0](Building-gridtools#building-the-python-interface-on-greina-with-cuda-70)
 4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-1010-yosemite)
 
@@ -120,7 +121,7 @@ module load boost/1.56_gcc4.8.4
 export GRIDTOOLS_ROOT=${HOME}/gridtools
 export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
-* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-all-dependencies-inside-a-virtual-environment)
+* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
 
 
 
@@ -145,4 +146,4 @@ $ cd gridtools
 gridtools $ git checkout --track origin/python
 ```
 
-* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-all-dependencies-inside-a-virtual-environment)
+* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
