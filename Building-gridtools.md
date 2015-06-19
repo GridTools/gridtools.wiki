@@ -100,7 +100,7 @@ cd ..
 python bin/pyside_postinstall.py -install
 ```
 
-#### Setup the dependency packages
+#### Setup the remaining dependency packages
 * Install the rest of the Python dependency modules:
 ```
 (venv)~VIRTUAL_ENV> cd ..
@@ -152,4 +152,12 @@ $ cd gridtools
 gridtools $ git checkout --track origin/python
 ```
 
-* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
+* Follow the instructions for [creating a virtual enviroment](Building-gridtools#creating-a-virtual-environment)
+* Install `PySide`
+
+```
+(venv)python> pip install -U PySide
+(venv)python> pyside_postinstall.py -install
+```
+
+* Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
