@@ -177,8 +177,8 @@ gridtools $ git checkout --track origin/python
 
 ```
 gridtools $ cd python
-python $ virtualenv --no-site-packages venv
+python $ virtualenv --no-site-packages --python=$( which python3 ) venv
 python $ source venv/bin/activate
-(venv) python $ python --version
+(venv)python $ python --version
 Python 3.4.3
 ```
