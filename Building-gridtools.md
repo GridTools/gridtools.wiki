@@ -137,10 +137,9 @@ $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/maste
 ``
 
 * Using the `Network Installer`, install the CUDA toolkit from [here](https://developer.nvidia.com/cuda-downloads).
-* Install GCC 4.8, Boost, Qt 4, and Python 3:
+* Install Boost, Qt 4, and Python 3:
 
 ```
-$ brew install homebrew/versions/gcc48
 $ brew install boost
 $ brew install qt
 $ brew install python3
