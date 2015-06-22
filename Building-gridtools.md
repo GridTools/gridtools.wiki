@@ -136,7 +136,8 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ``
 
-* Install GCC 4.8, Boost, Qt 4, and Python 3
+* Using the `Network Installer`, install the CUDA toolkit from [here](https://developer.nvidia.com/cuda-downloads).
+* Install GCC 4.8, Boost, Qt 4, and Python 3:
 
 ```
 $ brew install homebrew/versions/gcc48
