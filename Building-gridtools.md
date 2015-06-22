@@ -158,8 +158,8 @@ gridtools $ git checkout --track origin/python
 * Install `PySide`
 
 ```
-(venv)python> pip install -U PySide
-(venv)python> pyside_postinstall.py -install
+(venv)python $ pip install -U PySide
+(venv)python $ pyside_postinstall.py -install
 ```
 
 * Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
