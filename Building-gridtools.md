@@ -75,7 +75,6 @@ module load qt
 module unload ddt
 module use /apps/daint/5.2.UP02/easybuild/modules/all
 module load Python/3.4.3-CrayGNU-5.2.40
-export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
 
 #### Creating a virtual environment
@@ -103,18 +102,23 @@ python bin/pyside_postinstall.py -install
 ```
 
 #### Setup the remaining dependency packages
-* Install the rest of the Python dependency modules:
+* Install the rest of the Python dependency packages:
 ```
 (venv)~VIRTUAL_ENV> cd ..
 (venv)~/gridtools/python> pip install -r requirements.txt
 ```
-* Set up the backend used by 'matplotlib':
+* Change these two lines to configure the backend used by `matplotlib`:
 ```
 (venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
 backend     : Qt4Agg
 backend.qt4 : PySide
 ```
 
+#### Deploy the sample `IPython` notebook
+* Set the values for the environment variables:
+```
+export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
+```
 
 ### Building the Python interface on GREINA with CUDA 7.0
 
@@ -127,9 +131,10 @@ module load boost/1.56_gcc4.8.4
 export GRIDTOOLS_ROOT=${HOME}/gridtools
 export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
-* Follow the instructions for [installing all dependencies inside a virtual enviroment](Building-gridtools#installing-dependencies-inside-a-virtual-environment)
-
-
+* Follow the instructions for [creating a virtual environment](Building-gridtools#creating-a-virtual-environment).
+* Follow the instructions for [building PySide from source](Building-gridtools#building-pyside-from-source).
+* Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
+* Start the sample IPython notebook as explained [here](Building-gridtools#deploy-the-sample-ipython-notebook).
 
 ### Building the Python interface on OSX 10.10 Yosemite
 * Install [HomeBrew](http://brew.sh)
