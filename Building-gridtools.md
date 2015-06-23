@@ -161,20 +161,20 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ### Building the Python interface on OSX 10.10 Yosemite
 * We use [HomeBrew](http://brew.sh) to install the system dependencies, e.g.:
 ```
-$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 * Using the `Network Installer`, install the CUDA toolkit from [this location](https://developer.nvidia.com/cuda-downloads).
 * Install Boost, Qt 4, and Python 3:
 ```
-$ brew install boost
-$ brew install qt
-$ brew install python3
+brew install boost
+brew install qt
+brew install python3
 ```
 * Clone the [gridtools repository](https://github.com/eth-cscs/gridtools) and switch to the `python` branch:
 ```
-$ git clone https://github.com/eth-cscs/gridtools.git
-$ cd gridtools
-gridtools $ git checkout --track origin/python
+git clone https://github.com/eth-cscs/gridtools.git
+cd gridtools
+git checkout --track origin/python
 ```
 * Follow the instructions for [creating a virtual enviroment](Building-gridtools#creating-a-virtual-environment).
 * Install `PySide` using `pip`:
