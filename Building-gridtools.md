@@ -31,13 +31,11 @@ module switch PrgEnv-cray PrgEnv-gnu
 module load cudatoolkit
 module load boost/1.58.0
 module load cmake
-export GTEST_ROOT=/project/csstaff/mbianco/googletest
-export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 ```
 * Configure [CMake] (http://www.cmake.org/), making sure there are no *warning* or *error* messages:
 ```
 ~gridtools/build> cmake ..
-~gridtools/build> ccmake . -DGPU_ENABLED_FUSION=/users/mbianco/fusion/include -DUSE_GPU=ON
+~gridtools/build> ccmake . -DGPU_ENABLED_FUSION=/users/mbianco/fusion/include -DUSE_GPU=ON -DGTEST_ROOT=/project/csstaff/mbianco/googletest
 ```
 * Inside the [CMake] (http://www.cmake.org/) configuration menu, review the values and create the corresponding Makefiles, by pressing [c], [e] and [g].
 * Then, just issue a plain ``make`` or add a specific target, e.g., ``make copy_stencil_cuda``.
