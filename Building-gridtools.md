@@ -3,8 +3,8 @@
 2. [Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
   * [Creating a virtual environment](Building-gridtools#creating-a-virtual-environment)
   * [Building PySide from source](Building-gridtools#building-pyside-from-source)
-  * [Setup the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages)
-  * [Deploy the sample `IPython` notebook](Building-gridtools#deploy-the-sample-ipython-notebook)
+  * [Configuring the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages)
+  * [Deploying the sample `IPython` notebook](Building-gridtools#deploy-the-sample-ipython-notebook)
 3. [Building the Python interface on GREINA with CUDA 7.0](Building-gridtools#building-the-python-interface-on-greina-with-cuda-70)
 4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-1010-yosemite)
 
