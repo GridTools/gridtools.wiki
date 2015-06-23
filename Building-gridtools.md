@@ -149,13 +149,17 @@ module load gcc/4.8.4
 module load cmake/2.8.9
 module load python/3.4.3
 module load boost/1.56_gcc4.8.4
-export GRIDTOOLS_ROOT=${HOME}/gridtools
-export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
 * Follow the instructions for [creating a virtual environment](Building-gridtools#creating-a-virtual-environment).
 * Follow the instructions for [building PySide from source](Building-gridtools#building-pyside-from-source).
 * Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
-* Start the sample IPython notebook as explained [here](Building-gridtools#deploy-the-sample-ipython-notebook).
+* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to the environment variables to these values:
+```
+export CXX=$( which g++ )
+export GRIDTOOLS_ROOT=${HOME}/gridtools
+export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
+```
+
 
 ### Building the Python interface on OSX 10.10 Yosemite
 * Install [HomeBrew](http://brew.sh)
