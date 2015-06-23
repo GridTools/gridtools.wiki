@@ -163,7 +163,7 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
-* Using the `Network Installer`, install the CUDA toolkit from [this location](https://developer.nvidia.com/cuda-downloads).
+* Using the `Network Installer`, install the CUDA toolkit from [this location](https://developer.nvidia.com/cuda-downloads#mac).
 * Install Boost, Qt 4, and Python 3:
 ```
 brew install boost
