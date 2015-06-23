@@ -10,7 +10,6 @@
 
 
 
-
 ### Building the backend on DAINT/SANTIS with CUDA 6.5
 Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on DAINT or SANTIS.
 
@@ -20,7 +19,7 @@ Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) 
 ~> cd gridtools
 ~gridtools> git checkout --track origin/python
 ```
-* Create a ```build``` directory to contain the compiled code:
+* Create a `build` directory to contain the compiled code:
 ```
 ~gridtools> mkdir build
 ~gridtools> cd build 
@@ -38,9 +37,9 @@ module load cmake
 ~gridtools/build> ccmake . -DGPU_ENABLED_FUSION=/users/mbianco/fusion/include -DUSE_GPU=ON -DGTEST_ROOT=/project/csstaff/mbianco/googletest
 ```
 * Inside the [CMake] (http://www.cmake.org/) configuration menu, review the values and create the corresponding Makefiles, by pressing [c], [e] and [g].
-* Then, just issue a plain ``make`` or add a specific target, e.g., ``make copy_stencil_cuda``.
+* Then, just issue a plain `make` or add a specific target, e.g., `make copy_stencil_cuda`.
 
-A list of the available targets may be retrieved with the ``help`` target, e.g.:
+A list of the available targets may be retrieved with the `help` target, e.g.:
 ```
 ~gridtools/build> make help
 The following are some of the valid targets for this Makefile:
@@ -58,7 +57,7 @@ The following are some of the valid targets for this Makefile:
 
 
 ### Building the Python interface on DAINT with CUDA 6.5
-* After cloning the repository as showed above, change to the ``python`` branch:
+* After cloning the repository as showed above, switch to the `python` branch:
 ```
 ~> git clone git@github.com:eth-cscs/gridtools.git
 ~> cd gridtools
@@ -77,7 +76,7 @@ module load Python/3.4.3-CrayGNU-5.2.40
 ```
 
 #### Creating a virtual environment
-* Create a virtual environment into which you will install all the dependencies:
+* Create a virtual environment into which we will install all the dependencies:
 ```
 ~gridtools> cd python
 ~gridtools/python> virtualenv --python=$( which python3 ) venv
@@ -87,7 +86,7 @@ Python 3.4.3
 ```
 
 #### Building PySide from source
-* Install PySide inside the virtual environment just created:
+* Build and install PySide inside the virtual environment just created:
 ```
 cd venv
 pip install wheel
@@ -101,7 +100,7 @@ python bin/pyside_postinstall.py -install
 ```
 
 #### Setup the remaining dependency packages
-* Install the rest of the Python dependency packages:
+* Install the rest of the Python dependency packages inside the virtual environment:
 ```
 (venv)~VIRTUAL_ENV> cd ..
 (venv)~/gridtools/python> pip install -r requirements.txt
@@ -160,11 +159,11 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 
 
 ### Building the Python interface on OSX 10.10 Yosemite
-* Install [HomeBrew](http://brew.sh)
-``
+* We use [HomeBrew](http://brew.sh) to install the system dependencies, e.g.:
+```
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-``
-* Using the `Network Installer`, install the CUDA toolkit from [here](https://developer.nvidia.com/cuda-downloads).
+```
+* Using the `Network Installer`, install the CUDA toolkit from [this location](https://developer.nvidia.com/cuda-downloads).
 * Install Boost, Qt 4, and Python 3:
 ```
 $ brew install boost
@@ -184,7 +183,7 @@ gridtools $ git checkout --track origin/python
 (venv)python $ pyside_postinstall.py -install
 ```
 * Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
-* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to the environment variables to these values:
+* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to set the environment variables to these values:
 ```
 export CXX=$( which clang++ )
 export BOOST_ROOT=/usr/local/Cellar/boost/1.58.0
