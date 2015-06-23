@@ -4,6 +4,7 @@
   * [Creating a virtual environment](Building-gridtools#creating-a-virtual-environment)
   * [Building PySide from source](Building-gridtools#building-pyside-from-source)
   * [Setup the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages)
+  * [Deploy the sample `IPython` notebook](Building-gridtools#deploy-the-sample-ipython-notebook)
 3. [Building the Python interface on GREINA with CUDA 7.0](Building-gridtools#building-the-python-interface-on-greina-with-cuda-70)
 4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-1010-yosemite)
 
@@ -115,9 +116,29 @@ backend.qt4 : PySide
 ```
 
 #### Deploy the sample `IPython` notebook
-* Set the values for the environment variables:
+* Set the correct values for the environment variables, e.g.:
 ```
+export CXX=$( which g++ )
 export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
+export GRIDTOOLS_ROOT=${SCRATCH}/gridtools
+export CUDATOOLKIT_HOME=/apps/daint/...
+```
+* Make sure the sample notebook `Gridtools4Py.ipynb` is in the current directory:
+```
+(venv)~(GRIDTOOLS_ROOT)/python> ls Gridtools4Py.ipynb
+Gridtools4Py.ipynb
+```
+* Start the IPython notebook server, e.g.:
+```
+(venv)~(GRIDTOOLS_ROOT)/python> ipython notebook Gridtools4Py.ipynb
+2015-06-23 09:28:27.672 [NotebookApp] Using existing profile dir: '/Users/gridtools/.ipython/profile_default'
+2015-06-23 09:28:27.677 [NotebookApp] Using MathJax from CDN: https://cdn.mathjax.org/mathjax/latest/MathJax.js
+2015-06-23 09:28:27.693 [NotebookApp] Serving notebooks from local directory: /Users/gridtools/src/gridtools/python
+2015-06-23 09:28:27.693 [NotebookApp] 0 active kernels
+2015-06-23 09:28:27.693 [NotebookApp] The IPython Notebook is running at: http://localhost:8888/
+2015-06-23 09:28:27.693 [NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+2015-06-23 09:28:28.476 [NotebookApp] WARNING | Notebook /Gridtools4Py.ipynb is not trusted
+2015-06-23 09:28:29.382 [NotebookApp] Kernel started: 79dcba14-a1eb-4311-8496-ea2185b7b0fc
 ```
 
 ### Building the Python interface on GREINA with CUDA 7.0
@@ -138,34 +159,33 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 
 ### Building the Python interface on OSX 10.10 Yosemite
 * Install [HomeBrew](http://brew.sh)
-
 ``
 $ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ``
-
 * Using the `Network Installer`, install the CUDA toolkit from [here](https://developer.nvidia.com/cuda-downloads).
 * Install Boost, Qt 4, and Python 3:
-
 ```
 $ brew install boost
 $ brew install qt
 $ brew install python3
 ```
-
 * Clone the [gridtools repository](https://github.com/eth-cscs/gridtools) and switch to the `python` branch:
-
 ```
 $ git clone https://github.com/eth-cscs/gridtools.git
 $ cd gridtools
 gridtools $ git checkout --track origin/python
 ```
-
-* Follow the instructions for [creating a virtual enviroment](Building-gridtools#creating-a-virtual-environment)
-* Install `PySide`
-
+* Follow the instructions for [creating a virtual enviroment](Building-gridtools#creating-a-virtual-environment).
+* Install `PySide` using `pip`:
 ```
 (venv)python $ pip install -U PySide
 (venv)python $ pyside_postinstall.py -install
 ```
-
 * Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
+* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to the environment variables to these values:
+```
+export CXX=$( which clang++ )
+export BOOST_ROOT=/usr/local/Cellar/boost/1.58.0
+export GRIDTOOLS_ROOT=${HOME}/src/gridtools
+export CUDATOOLKIT_HOME=/usr/local/cuda
+```
