@@ -117,7 +117,7 @@ backend.qt4 : PySide
 export CXX=$( which g++ )
 export BOOST_ROOT=/apps/daint/5.2.UP02/boost/1.58.0/gnu_482
 export GRIDTOOLS_ROOT=${SCRATCH}/gridtools
-export CUDATOOLKIT_HOME=/apps/daint/...
+export CUDATOOLKIT_HOME=/opt/nvidia/cudatoolkit6.5/6.5.14-1.0502.9613.6.1
 ```
 * Make sure the sample notebook `Gridtools4Py.ipynb` is in the current directory:
 ```
