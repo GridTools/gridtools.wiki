@@ -186,6 +186,7 @@ git checkout --track origin/python
 ```
 export CXX=$( which clang++ )
 export BOOST_ROOT=/usr/local/Cellar/boost/1.58.0
-export GRIDTOOLS_ROOT=${HOME}/src/gridtools
+export GRIDTOOLS_ROOT=${HOME}/gridtools
 export CUDATOOLKIT_HOME=/usr/local/cuda
+export DYLD_FALLBACK_LIBRARY_PATH=${CUDATOOLKIT_HOME}/lib
 ```
