@@ -104,9 +104,9 @@ python bin/pyside_postinstall.py -install
 ```
 (venv)~/gridtools/python> pip install -r requirements.txt
 ```
-* Change these two lines to configure the backend used by `matplotlib`:
+* Make sure these two configuration settings, i.e., `backend` and `backend.qt4`, are set to the following values inside `${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc`:
 ```
-(venv)~/gridtools/python> vi ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
+(venv)~/gridtools/python> egrep '^backend' ${VIRTUAL_ENV}/lib/python3.4/site-packages/matplotlib/mpl-data/matplotlibrc
 backend     : Qt4Agg
 backend.qt4 : PySide
 ```
