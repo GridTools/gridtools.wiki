@@ -1,4 +1,4 @@
-## ** DO NOT USE SPACES IN ANY OF YOUR PATHS **
+#### ** DO NOT USE SPACES IN ANY OF YOUR PATHS **
 
 ## Contents
 1. [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#building-the-backend-on-DAINT/SANTIS-with-CUDA-6.5)
