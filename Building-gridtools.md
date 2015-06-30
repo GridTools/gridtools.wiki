@@ -1,3 +1,5 @@
+## ** DO NOT USE SPACES IN ANY OF YOUR PATHS **
+
 ## Contents
 1. [Building the backend on DAINT/SANTIS with CUDA 6.5](Building-gridtools#building-the-backend-on-DAINT/SANTIS-with-CUDA-6.5)
 2. [Building the Python interface on DAINT with CUDA 6.5](Building-gridtools#building-the-python-interface-on-daint-with-cuda-65)
@@ -9,7 +11,6 @@
 4. [Building the Python interface on OSX 10.10 Yosemite](Building-gridtools#building-the-python-interface-on-osx-1010-yosemite)
 
 
-** DO NOT USE SPACES IN YOUR PATHS **
 
 ### Building the backend on DAINT/SANTIS with CUDA 6.5
 Follow these steps to build [gridtools] (https://github.com/eth-cscs/gridtools) using [CMake] (http://www.cmake.org/) and [CUDA] (https://developer.nvidia.com/cuda-zone) on DAINT or SANTIS.
