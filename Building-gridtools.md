@@ -158,6 +158,7 @@ export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
 
 
 ### Building the Python interface on OSX 10.10 Yosemite
+* *WARNING* use only ``clang`` version 3.6.0 or older.
 * We use [HomeBrew](http://brew.sh) to install the system dependencies, e.g.:
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
