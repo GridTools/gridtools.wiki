@@ -182,7 +182,7 @@ git checkout --track origin/python
 (venv)python $ pyside_postinstall.py -install
 ```
 * Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
-* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to set the environment variables to these values:
+* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to set the environment variables to your system's values, e.g.:
 ```
 export CXX=$( which clang++ )
 export BOOST_ROOT=/usr/local/Cellar/boost/1.58.0
