@@ -157,14 +157,20 @@ template <typename ValueType,
           typename __ValueType,
           typename Map,
           typename Reduce,
-          typename Rest>
+          typename __Rest>
 on_neighbors_impl<ValueType,
                   Accessor,
                   make_mapreduce<Map, Reduce>,
-                  on_neighbors_impl<__ValueType, __Accessor, __Operation, Rest>
+                  on_neighbors_impl<__ValueType,
+                                    __Accessor,
+                                    __Operation,
+                                    __Rest>
                  >
 on_neighbors(Accessor, Map l, 
-             on_neighbors_impl<__ValueType, __Accessor, __Operation, Rest> nested_guy,
+             on_neighbors_impl<__ValueType,
+                               __Accessor,
+                               __Operation,
+                               __Rest> nested_guy,
              Reduce reduce, ValueType initial);
 ```
 
@@ -218,7 +224,8 @@ static
 on_neighbors_impl<ValueType
                   , this_type
                   , make_mapreduce<Map, Reduce>
-                  , on_neighbors_impl<__ValueType, __Accessor, __Lambda, __Nested> >
+                  , on_neighbors_impl<__ValueType, __Accessor,
+                                      __Lambda, __Nested> >
 accessor<...>::neighbors(Map l,
                          on_neighbors_impl<__ValueType,
                                            __Accessor,
