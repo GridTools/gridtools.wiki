@@ -1,6 +1,12 @@
 The structure of the computation is like the cosmo-like stencil structure. There is a part specifying stencil operators and a part that specify the computation. The computation is specified with the same interface as the cosmo-like stencils (potentially with different performance related keywords if they will not apply, like caches and such). So the stencil operator it the main part that changes from the cosmo-like part.
 
-The stencil operator is made of two parts: 1) the description of the interface and declaration of the names of the accessors, 2) the operator _body_. Here an example. After I will describe the specific interface for the accessor used to iterate in neighbors.
+The stencil operator is made of two parts: 1) the description of the interface and declaration of the names of the accessors, 2) the operator _body_. Here an example. After I will describe the specific interface for the accessor used to iterate on neighbors.
+
+# The necessity of map-reduce
+When iterating on neighbor values, a final result is computed by mean of a (associative and most likely commutative) reduction operation. When iterating on neighbors of neighbors, the computation is slightly different. There will be reductions on value at the bottom, like in the previous case. The results of these reductions are values that are associated to the location type from which the neighbors were accessed. These location types have fields associated with, and a _map_ function is used to combine the result of the reduction with those values.
+
+For example: support we want to iterate, from a cell on field _X_ , to the neighboring edges of field _Y_, and from each of these edges to the corresponding neighboring cells of field _Z_. The first operation is, for each candidate edge in _Y_, access the neighboring cells in _Z_ run a reduction on cell values. Now, for each of those edges in _Y_ we have now a value which is the result of the reduction. Let's call that value _w_. The _map_ function will take the value in the corresponding place in _Z_ and _w_ and produce another value _v_, that will be reduced again to get a single result for the cell in _X_, that was our starting point.
+
 
 ```cpp
     struct stencil_on_edges_cells {
