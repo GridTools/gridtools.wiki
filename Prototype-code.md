@@ -237,6 +237,31 @@ accessor<...>::neighbors(Map l,
                          ValueType initial);
 ```
 
+### An additional interface
+Additionally another interface is possible, which uses `operator()`. this is a shorter version of `accessor::neighbors`.
+
+```cpp
+    template <typename ValueType, typename Lambda>
+    on_neighbors_impl<ValueType, this_type, Lambda>
+    accessor<...>operator()(Lambda l, ValueType initial) const;
+ 
+    template <typename ValueType,
+              typename Map,
+              typename Reduce,
+              typename __ValueType,
+              typename __Accessor,
+              typename __Lambda>
+    on_neighbors_impl<ValueType
+                      , this_type
+                      , make_mapreduce<Map, Reduce>
+                      , on_neighbors_impl<__ValueType, __Accessor, __Lambda>
+                      >
+    accessor<...>::operator()(Map l,
+               on_neighbors_impl<__ValueType, __Accessor, __Lambda> nested_guy,
+               Reduce reduce,
+               ValueType initial) const;
+```
+
 ## Example
 
 ```cpp
