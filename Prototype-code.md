@@ -7,6 +7,7 @@ When iterating on neighbor values, a final result is computed by mean of a (asso
 
 For example: support we want to iterate, from a cell on field _X_ , to the neighboring edges of field _Y_, and from each of these edges to the corresponding neighboring cells of field _Z_. The first operation is, for each candidate edge in _Y_, access the neighboring cells in _Z_ run a reduction on cell values. Now, for each of those edges in _Y_ we have now a value which is the result of the reduction. Let's call that value _w_. The _map_ function will take the value in the corresponding place in _Z_ and _w_ and produce another value _v_, that will be reduced again to get a single result for the cell in _X_, that was our starting point.
 
+## Example
 
 ```cpp
     struct stencil_on_edges_cells {
@@ -36,6 +37,8 @@ For example: support we want to iterate, from a cell on field _X_ , to the neigh
 ```
 
 I'm explaining the `accessor` intreface later, before I'll go into the mechanism to execute reductions on neighbors.
+
+#The interface
 
 ## The evaluator `eval`
 The _evaluator_ passed to the stencil operator body has two main interface, one to access the current value and another to access neighbors and executing reductions on them.
