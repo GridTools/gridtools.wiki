@@ -46,11 +46,14 @@ The interface to access neighbors has two overloads, one for accessing direct ne
 ```cpp
 template <typename ValueType, typename Accessor, typename Accumulator>
 double 
-operator()(on_neighbors_impl<ValueType, Accessor, Accumulator, void> onneighbors) const;
+operator()(on_neighbors_impl<ValueType, Accessor, Accumulator, void> ) const;
 
-template <typename ValueType, typename Accessor, typename Accumulator, typename Next>
+template <typename ValueT,
+          typename Accessor,
+          typename Accumulator,
+          typename Next>
 double
-operator()(on_neighbors_impl<ValueType, Accessor, Accumulator, Next> onneighbors) const;
+operator()(on_neighbors_impl<ValueT, Accessor, Accumulator, Next> ) const;
 ```
 
 ## Evaluator arguments
