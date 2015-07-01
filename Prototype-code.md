@@ -1,3 +1,17 @@
+# Table of contents
+* The necessity of map-reduce
+* * Example
+* The interface
+  * The evaluator `eval`
+  * Evaluator arguments
+  *  Interfaces to create `on_neighbors_impl`
+     * `on_neighbors`
+     * `on_cells` and `on_edges`
+     * `Accessor::neighbors`
+     * An additional interface
+  * Example
+
+
 The structure of the computation is like the cosmo-like stencil structure. There is a part specifying stencil operators and a part that specify the computation. The computation is specified with the same interface as the cosmo-like stencils (potentially with different performance related keywords if they will not apply, like caches and such). So the stencil operator it the main part that changes from the cosmo-like part.
 
 The stencil operator is made of two parts: 1) the description of the interface and declaration of the names of the accessors, 2) the operator _body_. Here an example. After I will describe the specific interface for the accessor used to iterate on neighbors.
