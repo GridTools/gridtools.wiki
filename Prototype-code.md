@@ -44,13 +44,13 @@ value_type& operator()(accessor<Index,LocationType,Radius> const& ) const;
 The interface to access neighbors has two overloads, one for accessing direct neighbors and one for accessing neighbors of neighbors, recursively.
 
 ```cpp
-template <typename ValueType, typename Arg, typename Accumulator>
+template <typename ValueType, typename Accessor, typename Accumulator>
 double 
-operator()(on_neighbors_impl<ValueType, Arg, Accumulator, void> onneighbors) const;
+operator()(on_neighbors_impl<ValueType, Accessor, Accumulator, void> onneighbors) const;
 
-template <typename ValueType, typename Arg, typename Accumulator, typename NextLevel>
+template <typename ValueType, typename Accessor, typename Accumulator, typename Next>
 double
-operator()(on_neighbors_impl<ValueType, Arg, Accumulator, NextLevel> onneighbors) const;
+operator()(on_neighbors_impl<ValueType, Accessor, Accumulator, Next> onneighbors) const;
 ```
 
 ## Evaluator arguments
@@ -58,20 +58,27 @@ The overloads take one argument that is `on_neighbors_impl`. Their interfaces ar
 
 ```cpp
 /**
-    ValueType: the type of elements that will be returned by the reduction operation on neighbors
-    Accessor:  the accessor which is associated to a data field and provide access to data
-    Operation: the binary operation to compute the reduction around neighbors, or a pair 
-               map-reduction if iterating on neighbors of neighbors (i.e., Nested is not void)
-    Nested:    if not void nor unspecified, it specify another on_neighbors_impl to iterate over.
+    ValueType: the type of elements that will be returned by the 
+               reduction operation on neighbors
+    Accessor:  the accessor which is associated to a data field 
+               and provide access to data
+    Operation: the binary operation to compute the reduction 
+               around neighbors, or a pair map-reduction if 
+               iterating on neighbors of neighbors (i.e., Nested
+               is not void)
+    Nested:    if not void nor unspecified, it specify another 
+               on_neighbors_impl to iterate over.
 */
-template <typename ValueType, typename Accessor, typename Operation, typename Nested = void>
+template <typename ValueType, typename Accessor,
+          typename Operation, typename Nested = void>
 struct on_neighbors_impl {
     using accessor = Accessor;
     using function = Operation;
     using location_type = typename accessor::location_type;
     using value_type = ValueType;
     
-    /** Require the reduction function and the initial value to accumulate result from
+    /** Require the reduction function and the initial value
+        to accumulate result from
     */
     on_neighbors_impl(const function l, value_type value);
 };
@@ -84,8 +91,11 @@ struct make_mapreduce {
 
 template <typename ValueType,
           typename Accessor,
-          typename MapReduce, /* This should be of type make_mapreduce */
-          typename __NestedValueType, /* double `_` for indicating this is not used directly here
+          typename MapReduce, /* This should be of 
+                                 type make_mapreduce */
+          typename __NestedValueType, /* double `_` for indicating 
+                                         this is not used directly
+                                         here */
           typename __NestedAccessor,
           typename __NestedOperator
           typename __NestedNext>
@@ -108,11 +118,14 @@ struct on_neighbors_impl<ValueType,
     using location_type = typename accessor::location_type;
     using value_type = ValueType;
     
-    /** Both a map and a reduce functions are needed, as long as an initial value for the reduction
+    /** Both a map and a reduce functions are needed, as long
+        as an initial value for the reduction
     */
-    on_neighbors_impl(map_function m, reduce_function r, next_accessor ng, value_type value);
+    on_neighbors_impl(map_function m, reduce_function r,
+                      next_accessor ng, value_type value);
     
-    /** Returns the next on_neighbors_impl to proceed to the next level of neighbors */
+    /** Returns the next on_neighbors_impl to proceed to the 
+        next level of neighbors */
     next_accessor next() const;
 };
 ```
