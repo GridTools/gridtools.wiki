@@ -286,7 +286,8 @@ struct stencil_on_edges_cells {
            You can mix interfaces!
          */
         eval(out()) = eval(in_edges()(map, 
-                           in::neighbors(nested_reduction, 0.0), top_reduction, 0.0));
+                           in::neighbors(nested_reduction, 0.0),
+                           top_reduction, 0.0));
 
     }
 };
