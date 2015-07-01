@@ -37,82 +37,84 @@ The _evaluator_ passed to the stencil operator body has two main interface, one 
 The interface to access values is quite simple:
 
 ```cpp
-    template <int Index, typename LocationType, typename Radius>
-    value_type& operator()(accessor<Index,LocationType,Radius> const& ) const;
+template <int Index, typename LocationType, typename Radius>
+value_type& operator()(accessor<Index,LocationType,Radius> const& ) const;
 ```
 
 The interface to access neighbors has two overloads, one for accessing direct neighbors and one for accessing neighbors of neighbors, recursively.
 
 ```cpp
-    template <typename ValueType, typename Arg, typename Accumulator>
-    double operator()(on_neighbors_impl<ValueType, Arg, Accumulator, void> onneighbors) const;
-    
-    template <typename ValueType, typename Arg, typename Accumulator, typename NextLevel>
-    double operator()(on_neighbors_impl<ValueType, Arg, Accumulator, NextLevel> onneighbors) const;
+template <typename ValueType, typename Arg, typename Accumulator>
+double 
+operator()(on_neighbors_impl<ValueType, Arg, Accumulator, void> onneighbors) const;
+
+template <typename ValueType, typename Arg, typename Accumulator, typename NextLevel>
+double
+operator()(on_neighbors_impl<ValueType, Arg, Accumulator, NextLevel> onneighbors) const;
 ```
 
 ## Evaluator arguments
 The overloads take one argument that is `on_neighbors_impl`. Their interfaces are as follow. **The user will not construct `on_neighbors_impl` directly. They are instantiated by user level interfaces**
 
 ```cpp
-    /**
-        ValueType: the type of elements that will be returned by the reduction operation on neighbors
-        Accessor:  the accessor which is associated to a data field and provide access to data
-        Operation: the binary operation to compute the reduction around neighbors, or a pair 
-                   map-reduction if iterating on neighbors of neighbors (i.e., Nested is not void)
-        Nested:    if not void nor unspecified, it specify another on_neighbors_impl to iterate over.
-    */
-    template <typename ValueType, typename Accessor, typename Operation, typename Nested = void>
-    struct on_neighbors_impl {
-        using accessor = Accessor;
-        using function = Operation;
-        using location_type = typename accessor::location_type;
-        using value_type = ValueType;
-        
-        /** Require the reduction function and the initial value to accumulate result from
-        */
-        on_neighbors_impl(const function l, value_type value);
-    };
-
-    template <typename F1, typename F2>
-    struct make_mapreduce {
-        using map_type = F1;
-        using reduce_type = F2;
-    };
+/**
+    ValueType: the type of elements that will be returned by the reduction operation on neighbors
+    Accessor:  the accessor which is associated to a data field and provide access to data
+    Operation: the binary operation to compute the reduction around neighbors, or a pair 
+               map-reduction if iterating on neighbors of neighbors (i.e., Nested is not void)
+    Nested:    if not void nor unspecified, it specify another on_neighbors_impl to iterate over.
+*/
+template <typename ValueType, typename Accessor, typename Operation, typename Nested = void>
+struct on_neighbors_impl {
+    using accessor = Accessor;
+    using function = Operation;
+    using location_type = typename accessor::location_type;
+    using value_type = ValueType;
     
-    template <typename ValueType,
-              typename Accessor,
-              typename MapReduce, /* This should be of type make_mapreduce
-              typename __NestedValueType, /* double `_` for indicating this is not used directly here
-              typename __NestedAccessor,
-              typename __NestedOperator
-              typename __NestedNext>
-    struct on_neighbors_impl<ValueType,
-                             Accessor,
-                             MapReduce,
-                             on_neighbors_impl<__NestedValueType,
-                                               __NestedAccessor,
-                                               __NestedLambda,
-                                               __NestedNext> 
-                            >
-    {
-        using accessor = Accessor;
-        using next_accessor = on_neighbors_impl<__NestedValueType,
-                                                __NestedAccessor,
-                                                __NestedLambda,
-                                                __NestedNext>;
-        using map_function = typename MapReduce::map_type;
-        using reduce_function = typename MapReduce::reduce_type;
-        using location_type = typename accessor::location_type;
-        using value_type = ValueType;
-        
-        /** Both a map and a reduce functions are needed, as long as an initial value for the reduction
-        */
-        on_neighbors_impl(map_function m, reduce_function r, next_accessor ng, value_type value);
-        
-        /** Returns the next on_neighbors_impl to proceed to the next level of neighbors */
-        next_accessor next() const;
-    };
+    /** Require the reduction function and the initial value to accumulate result from
+    */
+    on_neighbors_impl(const function l, value_type value);
+};
+
+template <typename F1, typename F2>
+struct make_mapreduce {
+    using map_type = F1;
+    using reduce_type = F2;
+};
+
+template <typename ValueType,
+          typename Accessor,
+          typename MapReduce, /* This should be of type make_mapreduce */
+          typename __NestedValueType, /* double `_` for indicating this is not used directly here
+          typename __NestedAccessor,
+          typename __NestedOperator
+          typename __NestedNext>
+struct on_neighbors_impl<ValueType,
+                         Accessor,
+                         MapReduce,
+                         on_neighbors_impl<__NestedValueType,
+                                           __NestedAccessor,
+                                           __NestedLambda,
+                                           __NestedNext> 
+                        >
+{
+    using accessor = Accessor;
+    using next_accessor = on_neighbors_impl<__NestedValueType,
+                                            __NestedAccessor,
+                                            __NestedLambda,
+                                            __NestedNext>;
+    using map_function = typename MapReduce::map_type;
+    using reduce_function = typename MapReduce::reduce_type;
+    using location_type = typename accessor::location_type;
+    using value_type = ValueType;
+    
+    /** Both a map and a reduce functions are needed, as long as an initial value for the reduction
+    */
+    on_neighbors_impl(map_function m, reduce_function r, next_accessor ng, value_type value);
+    
+    /** Returns the next on_neighbors_impl to proceed to the next level of neighbors */
+    next_accessor next() const;
+};
 ```
 
 ## Interfaces to create `on_neighbors_impl`
@@ -123,32 +125,31 @@ To access neighbors, user can use different interfaces, which can be mixed in a 
 There are two overloads that take accessors or `on_neighbors_impl` instances generated by other calls.
 
 ```cpp
-    /** First option: Iterate over neighbors and a data field in the location type of the Accessor
-    */
-    template <typename Accessor, typename Lambda, typename ValueType>
-    on_neighbors_impl<ValueType, Accessor, Lambda, void>
-    on_neighbors(Accessor, Lambda l, ValueType initial);
-    
-    /** Second option: Iterate ober neighbors of neighbors applying the map function to the result
-                       of the neighbor reduction before applying the reduction on the values
-    */
-    template <typename ValueType,
-              typename Accessor,
-              typename NestedAccessor,
-              typename NestedLambda,
-              typename NestedValueType,
-              typename Map,
-              typename Reduce,
-              typename Rest>
-    on_neighbors_impl<ValueType,
-                      Accessor,
-                      make_mapreduce<Map, Reduce>,
-                      on_neighbors_impl<NestedValueType, NestedAccessor, NestedLambda, Rest>
-                     >
-    on_neighbors(Accessor, Map l, 
-                 on_neighbors_impl<NestedValueType, NestedAccessor, NestedLambda, Rest> nested_guy,
-                 Reduce reduce, ValueType initial);
+/** First option: Iterate over neighbors and a data field in the location type of the Accessor
+*/
+template <typename Accessor, typename Lambda, typename ValueType>
+on_neighbors_impl<ValueType, Accessor, Lambda, void>
+on_neighbors(Accessor, Lambda l, ValueType initial);
 
+/** Second option: Iterate ober neighbors of neighbors applying the map function to the result
+                   of the neighbor reduction before applying the reduction on the values
+*/
+template <typename ValueType,
+          typename Accessor,
+          typename NestedAccessor,
+          typename NestedLambda,
+          typename NestedValueType,
+          typename Map,
+          typename Reduce,
+          typename Rest>
+on_neighbors_impl<ValueType,
+                  Accessor,
+                  make_mapreduce<Map, Reduce>,
+                  on_neighbors_impl<NestedValueType, NestedAccessor, NestedLambda, Rest>
+                 >
+on_neighbors(Accessor, Map l, 
+             on_neighbors_impl<NestedValueType, NestedAccessor, NestedLambda, Rest> nested_guy,
+             Reduce reduce, ValueType initial);
 ```
 
 ### `on_cells` and `on_edges`
@@ -165,14 +166,14 @@ The accessor is defined as a class with three template arguments:
 * a radius, to indicate how many neighbors (recursively) will be accessed on the corresponding data field. This information will be used to determine temporary storage types and halo sizes. _Not implemented yet_.
 
 ```cpp
-    template <int I, typename LocationType, typename Radius>
-    struct accessor {
-        using this_type = accessor<I, LocationType>;
-        using location_type = LocationType;
-        static const int value = I;
-        
-        ...
-    };
+template <int I, typename LocationType, typename Radius>
+struct accessor {
+    using this_type = accessor<I, LocationType>;
+    using location_type = LocationType;
+    static const int value = I;
+    
+    ...
+};
 ```
 
 The `accessor` which is then bound to a data field, have interfaces to specify which values to access. In the cosmo-like stencils, the interface was quite rich, for instance you could have said `eval(accessor(+1, -1, 0))` to access to an offset. In this initial prototype, the accessor can only access directly the value he is over by an interface like `eval(accessor())`.
@@ -180,31 +181,30 @@ The `accessor` which is then bound to a data field, have interfaces to specify w
 On the other hand, accessors can access neighbors and execute reductions (and maps) on neighbors. To access neighbor values the interface is
 
 ```cpp
-    template <typename ValueType, typename Lambda>
-    static
-    accessor<...>::on_neighbors_impl<ValueType, this_type, Lambda>
-    neighbors(Lambda l, ValueType initial) {
-        return on_neighbors_impl<ValueType, this_type, Lambda>(l, initial);
-    }
-
+template <typename ValueType, typename Lambda>
+static
+accessor<...>::on_neighbors_impl<ValueType, this_type, Lambda>
+neighbors(Lambda l, ValueType initial) {
+    return on_neighbors_impl<ValueType, this_type, Lambda>(l, initial);
+}
 ```
 
 The following is the interface to access neighbors of neighbors 
 ```cpp
-    template <typename ValueType,
-              typename Map,
-              typename Reduce,
-              typename __ValueType,
-              typename __Accessor,
-              typename __Lambda
-              typename __Nested>
-    static
-    on_neighbors_impl<ValueType
-                      , this_type
-                      , make_mapreduce<Map, Reduce>
-                      , on_neighbors_impl<__ValueType, __Accessor, __Lambda, __Nested> >
-    accessor<...>::neighbors(Map l,
-                             on_neighbors_impl<__ValueType, __Accessor, __Lambda, __Nested> nested_guy,
-                             Reduce reduce,
-                             ValueType initial);
+template <typename ValueType,
+          typename Map,
+          typename Reduce,
+          typename __ValueType,
+          typename __Accessor,
+          typename __Lambda
+          typename __Nested>
+static
+on_neighbors_impl<ValueType
+                  , this_type
+                  , make_mapreduce<Map, Reduce>
+                  , on_neighbors_impl<__ValueType, __Accessor, __Lambda, __Nested> >
+accessor<...>::neighbors(Map l,
+                         on_neighbors_impl<__ValueType, __Accessor, __Lambda, __Nested> nested_guy,
+                         Reduce reduce,
+                         ValueType initial);
 ```
