@@ -11,14 +11,20 @@ The stencil operator is made of two parts: 1) the description of the interface a
         template <typename GridAccessors>
         void
         operator()(GridAccessors const& eval/*, region*/) const {
-            auto nested_reduction = [](const double _in, const double _res) -> double
-                {std::cout << "#"; return _in+_res;};
-            auto map = [](const double _in, const double _from_neighbors) -> double
-                {std::cout << "."; return _in+_from_neighbors;};
-            auto top_reduction = [](const double _in, const double _res) -> double
-                {std::cout << "+"; return _in+_res;};
+            auto nested_reduction = 
+                [](const double _in, const double _res) -> double
+                  {std::cout << "#"; return _in+_res;};
+            auto map = 
+                [](const double _in, const double _from_neighbors) -> double
+                  {std::cout << "."; return _in+_from_neighbors;};
+            auto top_reduction = 
+                [](const double _in, const double _res) -> double
+                  {std::cout << "+"; return _in+_res;};
 
-            eval(out()) = eval(in_edges::neighbors(map, in::neighbors(nested_reduction, 0.0), top_reduction, 0.0));
+            eval(out()) = eval(in_edges::neighbors
+                            (map,
+                             in::neighbors(nested_reduction, 0.0),
+                            (y) top_reduction, 0.0));
         }
     };
 ```
