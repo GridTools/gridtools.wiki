@@ -147,8 +147,9 @@ template <typename Accessor, typename Lambda, typename ValueType>
 on_neighbors_impl<ValueType, Accessor, Lambda, void>
 on_neighbors(Accessor, Lambda l, ValueType initial);
 
-/** Second option: Iterate ober neighbors of neighbors applying the map function to the result
-                   of the neighbor reduction before applying the reduction on the values
+/** Second option: Iterate ober neighbors of neighbors applying 
+                   the map function to the result of the neighbor 
+                   reduction before applying the reduction on the values
 */
 template <typename ValueType,
           typename Accessor,
