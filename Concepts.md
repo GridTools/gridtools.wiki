@@ -38,7 +38,7 @@
 
 *Note*: The OperatorFunction is executed by calling a `static void void Do(...)` method. This was necessary in pre-C++11 versions, but now we can depart from requiring `static` (even though it may be useful to enforce it to prevent stateful classes), and for instance use `void operator()(...) const` (I think the `const` qualifier is needed to prevent statefulness).
 
-**DataFieldPack**: An sequence of references to DataField, all associated to a same LocationType, which is a compile time parameter.
+**DataFieldPack**: An sequence of references to DataFields.
 
 **BasicComputation**: Invocation of an OperatorFunction on the data field points corresponding to an IterationSpace - according to an execution order: A basic computation takes a DataFieldPack. The IterationSpace is deduced by the LocationType the DataFields are associated with. Has attributes: tagged
 
