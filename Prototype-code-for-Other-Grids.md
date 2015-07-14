@@ -24,30 +24,32 @@ For example: support we want to iterate, from a cell on field _X_ , to the neigh
 ## Example
 
 ```cpp
-    struct stencil_on_edges_cells {
-        typedef accessor<0, trapezoid_2D::cells, radius> out;
-        typedef accessor<1, trapezoid_2D::cells, radius> in;
-        typedef accessor<3, trapezoid_2D::edges, radius> in_edges;
-        
-        template <typename GridAccessors>
-        void
-        operator()(GridAccessors const& eval/*, region*/) const {
-            auto nested_reduction = 
-                [](const double _in, const double _res) -> double
-                  {std::cout << "#"; return _in+_res;};
-            auto map = 
-                [](const double _in, const double _from_neighbors) -> double
-                  {std::cout << "."; return _in+_from_neighbors;};
-            auto top_reduction = 
-                [](const double _in, const double _res) -> double
-                  {std::cout << "+"; return _in+_res;};
+struct nested_stencil {
+    typedef accessor<0, trapezoid_2D::cells> out;
+    typedef accessor<1, trapezoid_2D::cells> in;
+    typedef accessor<2, trapezoid_2D::edges> edges0;
+    typedef accessor<3, trapezoid_2D::edges> edges1;
 
-            eval(out()) = eval(in_edges::neighbors
-                            (map,
-                             in::neighbors(nested_reduction, 0.0),
-                            (y) top_reduction, 0.0));
-        }
-    };
+    template <typename GridAccessors>
+    void
+    operator()(GridAccessors /*const*/& eval/*, region*/) const {
+        auto ff = [](const double _in, const double _res) -> double
+            {
+                return _in+_res+1;
+            };
+        auto gg = [](const double _in, const double _res) -> double
+            {
+                return _in+_res+2;
+            };
+        auto reduction = [](const double _in, const double _res) -> double
+            {
+                return _in+_res+3;
+            };
+
+        eval(out()) = eval(reduce_on_edges(reduction, 0.0, 
+             map(gg, edges0(), edges1::reduce_on_cells(ff, 0.0, in()))));
+    }
+};
 ```
 
 I'm explaining the `accessor` intreface later, before I'll go into the mechanism to execute reductions on neighbors.
