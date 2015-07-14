@@ -66,19 +66,29 @@ template <int Index, typename LocationType, typename Radius>
 value_type& operator()(accessor<Index,LocationType,Radius> const& ) const;
 ```
 
-The interface to access neighbors has two overloads, one for accessing direct neighbors and one for accessing neighbors of neighbors, recursively.
+The interface to access neighbors has two overloads, one for accessing direct neighbors and one for accessing neighbors of neighbors, recursively. The the interface to access a single accessor is needed just as an optimization/syntactic sugar. Here the prototypes:
 
 ```cpp
-template <typename ValueType, typename Accessor, typename Accumulator>
-double 
-operator()(on_neighbors_impl<ValueType, Accessor, Accumulator, void> ) const;
+template <typename ValueType
+          , typename LocationTypeT
+          , typename Reduction
+          , typename MapF
+          , typename ...Arg0
+          >
+double operator()(on_neighbors_impl<ValueType
+                                    , LocationTypeT
+                                    , Reduction
+                                    , map_function<MapF
+                                                   , LocationTypeT
+                                                   , Arg0...>> onneighbors) const {
 
-template <typename ValueT,
-          typename Accessor,
-          typename Accumulator,
-          typename Next>
-double
-operator()(on_neighbors_impl<ValueT, Accessor, Accumulator, Next> ) const;
+    template <typename ValueType
+              , typename LocationTypeT
+              , typename Reduction
+              , int I
+              , typename L
+              >
+    double operator()(on_neighbors_impl<ValueType, LocationTypeT, Reduction, accessor<I,L>> onneighbors) const {
 ```
 
 ## Evaluator arguments
