@@ -82,13 +82,16 @@ double operator()(on_neighbors_impl<ValueType
                                                    , LocationTypeT
                                                    , Arg0...>> onneighbors) const {
 
-    template <typename ValueType
-              , typename LocationTypeT
-              , typename Reduction
-              , int I
-              , typename L
-              >
-    double operator()(on_neighbors_impl<ValueType, LocationTypeT, Reduction, accessor<I,L>> onneighbors) const {
+template <typename ValueType
+          , typename LocationTypeT
+          , typename Reduction
+          , int I
+          , typename L
+          >
+double operator()(on_neighbors_impl<ValueType
+                                   , LocationTypeT
+                                   , Reduction
+                                   , accessor<I,L>> onneighbors) const {
 ```
 
 ## Evaluator arguments
