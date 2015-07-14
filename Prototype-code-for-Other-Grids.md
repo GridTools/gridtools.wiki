@@ -94,8 +94,39 @@ double operator()(on_neighbors_impl<ValueType
                                    , accessor<I,L>> onneighbors) const {
 ```
 
+One argument in the general implementation is a map function, that takes an arbitrary number of arguments. (This is the main reason for this design). A map function is assume to take the arguments and produce a single results. The definition is:
+
+```cpp
+template <typename MapF, typename LocationType, typename ... Arguments>
+struct map_function {
+    using location_type = LocationType;
+    using argument_types = std::tuple<Arguments...>;
+    using function_type = MapF;
+
+private:
+    const function_type m_function;
+    argument_types m_arguments;
+
+public:
+    map_function(function_type f, Arguments... args);
+
+    template <int I>
+    /*type fo the argument*/ const&
+    argument() const;
+
+    location_type location() const;
+
+    function_type function() const;
+};
+
+template <typename MapF, typename ... Args>
+map_function<MapF, typename get_location_type_of<Args...>::type, Args...>
+map(MapF const& f, Args... args);
+```
+
+
 ## Evaluator arguments
-The overloads take one argument that is `on_neighbors_impl`. Their interfaces are as follow. **The user will not construct `on_neighbors_impl` directly. They are instantiated by user level interfaces**
+The overloads take one argument that is `on_neighbors_impl`. Their interface is as follow. **The user will not construct `on_neighbors_impl` directly. They are instantiated by user level interfaces**
 
 ```cpp
 template <typename ValueType
@@ -138,6 +169,8 @@ public:
     }
 };
 ```
+
+
 
 ## Interfaces to create `on_neighbors_impl`
 To access neighbors, user can use different interfaces, which can be mixed in a same operator function and even in a same _stencil expression_ (new term?)
