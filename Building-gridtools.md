@@ -148,7 +148,6 @@ module load cmake/2.8.9
 module load python/3.4.3
 module load boost/1.56_gcc4.8.4
 module load cuda70/toolkit/7.0.28
-
 ```
 * Follow the instructions for [creating a virtual environment](Building-gridtools#creating-a-virtual-environment).
 * Follow the instructions for [building PySide from source](Building-gridtools#building-pyside-from-source).
