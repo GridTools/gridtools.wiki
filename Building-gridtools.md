@@ -147,6 +147,8 @@ module load gcc/4.8.4
 module load cmake/2.8.9
 module load python/3.4.3
 module load boost/1.56_gcc4.8.4
+module load cuda70/toolkit/7.0.28
+
 ```
 * Follow the instructions for [creating a virtual environment](Building-gridtools#creating-a-virtual-environment).
 * Follow the instructions for [building PySide from source](Building-gridtools#building-pyside-from-source).
@@ -155,7 +157,7 @@ module load boost/1.56_gcc4.8.4
 ```
 export CXX=$( which g++ )
 export GRIDTOOLS_ROOT=${HOME}/gridtools
-export CUDATOOLKIT_HOME=/usr/local/cuda-7.0
+export CUDATOOLKIT_HOME=/cm/shared/apps/cuda70
 ```
 
 
