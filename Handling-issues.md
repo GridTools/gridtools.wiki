@@ -66,7 +66,7 @@ After setting the GRIDTOOLS_ROOT and BOOST_ROOT accordingly, you may test the en
 ```
 (venv)~gridtools/python> export GRIDTOOLS_ROOT=${HOME}/gridtools
 (venv)~gridtools/python> export BOOST_ROOT=/usr/lib/boost-1.54
-(venv)~gridtools/python> nosetests -v -s -x
+(venv)~gridtools/python> ./python_run_tests.sh
 ```
 
 ### Start development
