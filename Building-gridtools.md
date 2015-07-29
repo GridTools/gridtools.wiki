@@ -156,7 +156,7 @@ module load cuda70/toolkit/7.0.28
 ```
 export CXX=$( which g++ )
 export GRIDTOOLS_ROOT=${HOME}/gridtools
-export CUDATOOLKIT_HOME=/cm/shared/apps/cuda70
+export CUDATOOLKIT_HOME=/cm/shared/apps/cuda70/toolkit/7.0.28
 ```
 
 
