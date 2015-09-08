@@ -162,12 +162,12 @@ export CUDATOOLKIT_HOME=/cm/shared/apps/cuda70/toolkit/7.0.28
 
 ### Building the Python interface on OSX 10.10 Yosemite
 * *WARNING* make sure you have Python 3 installed. If that is not the case, you can download and install it [here](https://www.python.org/downloads/).
+* Install the CUDA toolkit for Mac OSX from [this location](https://developer.nvidia.com/cuda-downloads#mac).
 * *WARNING* use only the ``clang`` compiler version 3.6.0 or older.
 * In the following steps, we use [HomeBrew](http://brew.sh) to install the system dependencies. You can install it using the following command, e.g.:
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
-* Install the CUDA toolkit for Mac OSX from [this location](https://developer.nvidia.com/cuda-downloads#mac).
 * Install Boost and Qt 4 using ``brew``:
 ```
 brew install boost
