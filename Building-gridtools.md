@@ -161,36 +161,45 @@ export CUDATOOLKIT_HOME=/cm/shared/apps/cuda70/toolkit/7.0.28
 
 
 ### Building the Python interface on OSX 10.10 Yosemite
-* *WARNING* use only ``clang`` version 3.6.0 or older.
-* We use [HomeBrew](http://brew.sh) to install the system dependencies, e.g.:
+* *WARNING* make sure you have Python 3 installed. If that is not the case, you can download and install it [here](https://www.python.org/downloads/).
+* *WARNING* use only the ``clang`` compiler version 3.6.0 or older.
+* In the following steps, we use [HomeBrew](http://brew.sh) to install the system dependencies. You can install it using the following command, e.g.:
 ```
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 ```
 * Install the CUDA toolkit for Mac OSX from [this location](https://developer.nvidia.com/cuda-downloads#mac).
-* Install Boost, Qt 4, and Python 3:
+* Install Boost and Qt 4 using ``brew``:
 ```
 brew install boost
 brew install qt
-brew install python3
 ```
-* Clone the [gridtools repository](https://github.com/eth-cscs/gridtools) and switch to the `python` branch:
+* Double check your Python 3 installation:
 ```
-git clone https://github.com/eth-cscs/gridtools.git
-cd gridtools
-git checkout --track origin/python
+pip3 install -U pip
+pip3 install virtualenv
+``` 
+* Clone the ``python``branch of the [gridtools repository](https://github.com/eth-cscs/gridtools):
 ```
-* Follow the instructions for [creating a virtual enviroment](Building-gridtools#creating-a-virtual-environment).
-* Install `PySide` using `pip`:
+git clone --branch=python https://github.com/eth-cscs/gridtools.git
 ```
-(venv)python $ pip install -U PySide
-(venv)python $ pyside_postinstall.py -install
+* Create a virtual environment to hold the Gridtools4Py:
 ```
-* Follow the instructions for [setting up the remaining dependency packages](Building-gridtools#setup-the-remaining-dependency-packages).
-* Before [deploying the sample IPython notebook](Building-gridtools#deploy-the-sample-ipython-notebook), make sure to set the environment variables to your system's values, e.g.:
+virtualenv --no-site-packages venv
+source venv/bin/activate
+```
+* Install ``Gridtools4Py`` using the packages available in the cloned repository:
+```
+(venv) $ pip install gridtools/python/dist/gridtools4py-0.0.1.tar.gz
+```
+* Set the following environment variables to your system's values, e.g.:
 ```
 export CXX=$( which clang++ )
 export BOOST_ROOT=/usr/local/Cellar/boost/1.58.0
 export GRIDTOOLS_ROOT=${HOME}/gridtools
 export CUDATOOLKIT_HOME=/usr/local/cuda
 export DYLD_FALLBACK_LIBRARY_PATH=${CUDATOOLKIT_HOME}/lib
+```
+* Run the test cases to check the installation went ok, e.g.:
+```
+./gridtools/python/python_run_tests.sh
 ```
