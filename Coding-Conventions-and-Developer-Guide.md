@@ -1,5 +1,8 @@
 # Coding Conventions
 
+## CMake Conventions
+* cmake variable names are always uppercase, separated with '_'
+
 ## Naming Conventions
 
 * The object member names are lowercase, start with 'm_' and each word is split with an underscore (m_class_member)
