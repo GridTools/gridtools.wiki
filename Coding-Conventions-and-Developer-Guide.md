@@ -1,7 +1,8 @@
 # Coding Conventions
 
 ## CMake Conventions
-* cmake variable names are always uppercase, separated with '_'
+* cmake variable names are always uppercase. Multi-word variables separated with '_'. For example 
+```set (ADD_MPI_LIBS "")```
 
 ## Naming Conventions
 
