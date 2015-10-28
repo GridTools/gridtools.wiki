@@ -73,7 +73,6 @@ module load boost/1.58.0
 module load cmake
 module load qt
 module unload ddt
-module use /apps/daint/5.2.UP02/easybuild/modules/all
 module load Python/3.4.3-CrayGNU-5.2.40
 ```
 
