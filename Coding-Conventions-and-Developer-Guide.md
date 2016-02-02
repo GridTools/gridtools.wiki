@@ -88,6 +88,18 @@ static_cast<Base*>(sub)->foo(); //prints base
 > PAOLO: OK as general rule, but not too strict: I find it useful in certain occasions to 
 > override behaviours in the subclasses, see the arg_decorator implementation
 
+### Includes
+* All internal includes in the library are with "".
+* <> are used for user code, like in the examples. 
+* The GridTools is a set of modules, each providing different functionality. The user might want to use only functionality of a module. For each module, i.e. storage, there is a unique header (with the same name as the header) that the user needs to include. For example:
+  * storage -> storage/storage.hpp
+  * stencil-composition/stencil-composition.hpp
+* Paths are always relative, e.g. 
+```C++
+#include "../arg.hpp"
+#include "structured_grids/esf.hpp"
+```
+
 ### Classes
 * When implementing a class the following structure should be used
     * First declare typedefs/using statements
