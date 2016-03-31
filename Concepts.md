@@ -16,7 +16,7 @@
 
 *Note*: The Location concept is not defined explicitly, and in many ways they are never really constructed. A LocationType represents the different entities of grid, for instance an edge, a vertex, and a center of a cell. The Locations are the actual edges, vertices, and centers.
 
-**Grid**: A data structure representing the discretized (geometric) domain. A Grid is made of one or more LocationTypes. The Grid specifies the maps between Locations in one LocationType to Locations in the other Locationtypes, using both Location IDs and iteration space points. (*Note*: Not all the mapping are necessary/needed, it depends on the operations requested by the application). 
+**GridTopology**: A data structure representing the discretized (geometric) domain. A Grid is made of one or more LocationTypes. The Grid specifies the maps between Locations in one LocationType to Locations in the other Locationtypes, using both Location IDs and iteration space points. (*Note*: Not all the mapping are necessary/needed, it depends on the operations requested by the application). 
 
 **Storage**: An array of values corresponding to Locations of a specific LocationType. The values are accessed using the Location IDs.
 
