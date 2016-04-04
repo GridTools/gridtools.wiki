@@ -34,11 +34,15 @@
 
 `AccessorPack`: (from the C++ standard use of "parameter pack") A list of `DataFieldAccessor`s.
 
-`Splitter`: (See [[Splitters]])
+`Splitter`: (See [[Splitters]]) A `Splitter` serves to split cells in two subsets. A splitter has an integer index.
 
-`Level`:
+`Level`: (See [[Splitters]]) A `Level` plus an integer value different than '0' indicating a cell around a `Splitter`.
 
-`OperatorFunction`: A decorated class, also referred to as functor (improperly so), which provides `Do` methods each  accepting two arguments: an template argument matching an `AccessorPack` and an `Interval`.
+`Intereval`: A pair of `Level`s
+
+`Axis`: A `Level` that includes all the `Interval`s in a given computation.
+
+`OperatorFunction`: A decorated class, also referred to as functor (improperly so), which provides `Do` methods each  accepting two arguments: an template argument matching an `AccessorPack` and an `Interval`. The `Interval`s of the different `Do` overloads must define a contiguous and not overlapping `Axis`.
 
 *Note*: The named accessors are not strictly necessary for the `OperatorFunction` to be well defined, they are useful shortcuts and they define mnemonics.
 
