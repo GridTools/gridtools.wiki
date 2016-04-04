@@ -16,7 +16,7 @@
 
 *Note*: The Location concept is not defined explicitly, and in many ways they are never really constructed. A LocationType represents the different entities of grid, for instance an edge, a vertex, and a center of a cell. The Locations are the actual edges, vertices, and centers.
 
-`GridTopology`: A data structure representing the discretized (geometric) domain. A Grid is made of one or more `LocationType`s. The Grid specifies the maps between Locations in one `LocationType` to Locations in the other `Locationtype`s, using both Location IDs and iteration space points. (*Note*: Not all the mapping are necessary/needed, it depends on the operations requested by the application). 
+`GridTopology`: A data structure representing the discretized (geometric) domain. A Grid is made of one or more `LocationType`s. The `GridTopology` specifies the maps between Locations in one `LocationType` to Locations in the other `Locationtype`s, using both Location IDs and iteration space points. (*Note*: Not all the mapping are necessary/needed, it depends on the operations requested by the application). 
 
 `Storage`: An array of values corresponding to Locations of a specific `LocationType`. The values are accessed using the Location IDs.
 
@@ -26,9 +26,7 @@
 
 `DataField`: A fixed length list of `StorageList`s. The elements of the list may be referred to as Components (each component, then, may have several snapshots)
 
-*Note*: To recap, data fields contains `StorageList`s, which contains `Storage`s. In these we need to access values associated to `LocationType`s. A functor will have to take the values and look for corresponding values in other `LocationType`s, such as `on_edges(masspoint, something_to_do)`. This will run something on the neighboring edges, maybe also in some specific snapshot, which we need to be able to specify here ( `on_edges<snapshot>(masspoint, something_to_do)` ?). The computation needs to know the grid and over which `LocationType` the iteration is happening, and then needs to compute the right translation to carry out the computation. 
-
-**Extent**: A class matching the Extent concept is specifying the size and shape of a neighborhood
+`Extent`: A class matching the Extent concept is specifying the size and shape of a neighborhood
 
 `DataFieldAccessor`: An object with an interface to access one element of a data field and its neighbors. A data field may have multiple accessors with different interfaces. Depending on the Grid, the interface may comprise ways to access neighbors in other `LocationType`s.
 
@@ -38,11 +36,11 @@
 
 *Note*: The *tag* is used to discriminate between different operations performed in different regions of the `IterationSpace`.
 
-*Note*: The OperatorFunction is executed by calling a `static void void Do(...)` method. This was necessary in pre-C++11 versions, but now we can depart from requiring `static` (even though it may be useful to enforce it to prevent stateful classes), and for instance use `void operator()(...) const` (I think the `const` qualifier is needed to prevent statefulness).
+*Note*: The OperatorFunction is executed by calling a `static void void Do(...)` method. This was necessary in pre-C++11 versions, but now we can depart from requiring `static` (even though it may be useful to enforce it to prevent stateful classes).
 
 `DataFieldPack`: An sequence of references to `DataField`s.
 
-`BasicComputation`: Invocation of an `OperatorFunction` on the data field points corresponding to an `IterationSpace` - according to an execution order: A basic computation takes a `DataFieldPack`. The `IterationSpace` is deduced by the `LocationType` the `DataFields` are associated with. Has attributes: tagged
+`BasicComputation`: Invocation of an `OperatorFunction` on the data field points on a `LocationType` corresponding to an `IterationSpace` - according to an execution order: A basic computation takes a `DataFieldPack`. The `IterationSpace` is deduced by the `LocationType`.
 
 *Note*: There must be a mechanism to map the field pack elements to the accessor pack needed by the functor, this is done by using placeholders. There is probably not the need to get those as concepts, since there may be other mechanisms to convey the same information.
 
