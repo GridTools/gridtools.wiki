@@ -34,9 +34,13 @@
 
 `AccessorPack`: (from the C++ standard use of "parameter pack") A list of `DataFieldAccessor`s.
 
-`OperatorFunction`: A decorated class, also referred to as functor (improperly so), which provides `Do` methods that accept one or two arguments: an `AccessorPack` and an optional, unique, tag.
+`Splitter`: (See [Splitters])
 
-*Note*: The *tag* is used to discriminate between different operations performed in different regions of the `IterationSpace`.
+`Level`:
+
+`OperatorFunction`: A decorated class, also referred to as functor (improperly so), which provides `Do` methods each  accepting two arguments: an template argument matching an `AccessorPack` and an `Interval`.
+
+*Note*: The named accessors are not strictly necessary for the `OperatorFunction` to be well defined, they are useful shortcuts and they define mnemonics.
 
 *Note*: The OperatorFunction is executed by calling a `static void void Do(...)` method. This was necessary in pre-C++11 versions, but now we can depart from requiring `static` (even though it may be useful to enforce it to prevent stateful classes).
 
