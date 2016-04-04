@@ -38,9 +38,9 @@
 
 `Level`: (See [[Splitters]]) A `Level` plus an integer value different than '0' indicating a cell around a `Splitter`.
 
-`Intereval`: A pair of `Level`s
+`Intereval`: (See [[Splitters]]) A pair of `Level`s
 
-`Axis`: A `Level` that includes all the `Interval`s in a given computation.
+`Axis`: (See [[Splitters]]) A `Level` that includes all the `Interval`s in a given computation.
 
 `OperatorFunction`: A decorated class, also referred to as functor (improperly so), which provides `Do` methods each  accepting two arguments: an template argument matching an `AccessorPack` and an `Interval`. The `Interval`s of the different `Do` overloads must define a contiguous and not overlapping `Axis`.
 
