@@ -34,7 +34,7 @@
 
 `AccessorPack`: (from the C++ standard use of "parameter pack") A list of `DataFieldAccessor`s.
 
-`Splitter`: (See [Splitters])
+`Splitter`: (See [[Splitters]])
 
 `Level`:
 
