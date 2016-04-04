@@ -50,10 +50,12 @@
 
 `DataFieldPack`: An sequence of references to `DataField`s.
 
-`BasicComputation`: Invocation of an `OperatorFunction` on the data field points on a `LocationType` corresponding to an `IterationSpace` - according to an execution order: A basic computation takes a `DataFieldPack`. The `IterationSpace` is deduced by the `LocationType`.
+`Placeholder`: 
 
-*Note*: There must be a mechanism to map the field pack elements to the accessor pack needed by the functor, this is done by using placeholders. There is probably not the need to get those as concepts, since there may be other mechanisms to convey the same information.
+`BoundOperator`: The association of an `OperatorFunction` to placeholders.
 
-`MutliStageComputation`: Given an execution order, a multi-stage computation is a partial order (DAG) on `BasicComputations`. A computation takes a `DataFieldPack` containing all the fields necessary to the user functions to complete the execution. Some data fields in the pack may be *unspecified*, in which case the library will instantiate the proper fields depending on the backend employed in the computation. All the `BasicComputations` in a `MutliStageComputation` must share the same attributes of the `ExecutionOrder`.
+`MutliStageComputation`: A multi-stage computation is a partial order (DAG) on `BoundOperator`s associated with an `ExecutionOrder`.
 
-`Computation`: A sequence of `MutliStageComputations`.
+`Computation`: A sequence of `MutliStageComputations` associated with a `DataFieldAggregator` and a `Grid`.
+
+*Note*: The `Computation` deduces the `IterationSpace` from the `Grid` and the `ExecutionOrder` defined in the `MultiStageCompuptation`. The `Interval`s from the `OperatorFunction`s from which the `MultiStageComputation` is composed are taken into accoun to select the proper overloads of the `Do` member functions. The data is taken from the `DataFieldAggregator` and the `Placeholder`s. This specifies all the information needed to execute the computation.
