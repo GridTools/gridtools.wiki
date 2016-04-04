@@ -59,3 +59,16 @@
 `Computation`: A sequence of `MutliStageComputations` associated with a `DataFieldAggregator` and a `Grid`.
 
 *Note*: The `Computation` deduces the `IterationSpace` from the `Grid` and the `ExecutionOrder` defined in the `MultiStageCompuptation`. The `Interval`s from the `OperatorFunction`s from which the `MultiStageComputation` is composed are taken into accoun to select the proper overloads of the `Do` member functions. The data is taken from the `DataFieldAggregator` and the `Placeholder`s. This specifies all the information needed to execute the computation.
+
+#Refinement
+
+`StructuredGrid`: `Grid`
+
+`IcosahedralGrid`: `Grid`
+
+`StructuredOperator`: `OperatorFuncion`
+
+`StructuredExtent`: `Extent`
+
+`UnstructuredExtent`: `Extent`
+
