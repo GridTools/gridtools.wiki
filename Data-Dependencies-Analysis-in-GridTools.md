@@ -95,3 +95,37 @@ e -> <0,0>
 ```
 
 So, now, to compute `f2` in a point we need to compute `f1` in `<-2,2>` and `f0` in `<-3,4>`. Note that, when `f2` access `a` in `<-1, 2>`, those values have been computed in abundance to allow the computation of `f1`.
+
+## Catching bad dependencies
+Let's consider another variation on the same example. Now `f1` writes into `c`, and `d` becomes an input.
+
+```
+a <- f0(b<-1,1>, c<0,1>)
+c <- f1(b<-2,0>, a<-1,2>)
+e <- f2(a<-1,2>, d<-2,2>, c<-1,1>)
+```
+As before the map after examining `f2` is
+```
+a -> <-1,2>
+b -> <0,0>
+c -> <-1,1>
+d -> <-2,2>
+e -> <0,0>
+```
+When we analyze `f1` we have
+```
+a -> mee(<-1,2>, <-1,1>+<-1,2>) = <-2,3>
+b -> mee(<0,0>, <-1,1>+<-2,0>) = <-3,1>
+c -> <-1,1>
+d -> <-2,2>
+e -> <0,0>
+```
+And then `f0`
+```
+a -> <-2,3>
+b -> mee(<-3,1>, <-2,3>+<-1,1>) = <-3,4>
+c -> mee(<-1,1>, <-2,3>+<0,1>) = <-2,4>
+d -> <-2,2>
+e -> <0,0>
+```
+But now we have a problem, if we apply the previous strateg. `f1` is computed to compute `c` in <-2,4>, the extent associated by the map. A next element of the output would then read the modified values of `c` and this is probably wrong. We need to catch this as a problem. We cannot write into a field that is accessed in an extent different than `<0,0>` in a previous stage. We need a check for this, but it is not yet implemented.
