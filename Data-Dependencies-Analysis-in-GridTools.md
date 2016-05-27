@@ -6,5 +6,28 @@ So, given an ESF we can associate to each placeholder an extent and an intent, s
 
 Consider the last ESF in a multistage computation. This will have one (or more) output accessors in the arg_list of the stencil operator, so one (or more) placeholders in the list. This output will be computed by accessing the inputs within the extents that are specified in the corresponding accessors. Now, let's move to the stage just before that. Some of its inputs may be used by the last stage as inputs. This means that those outputs must be computed in a set of points that will be consumed by the next stage.
 
+Let us consider an example (in 1D for simplicity). Suppose we have the following concatenation of stages, where we write at the left the outputs and on the right, with an associated extent, are the inputs:
+```
+a <- f0(b<-1,2>, c<0,1>)
+d <- f1(b<-2,0>, c<-1,2>)
+e <- f2(a<-1,2>, d<-2,2>, c<-1,1>)
+```
 
+We call the arguments placeholders, to be closer to the gridtools algorithm. We have 5 placeholders and we start with an initial map such as:
+```
+a -> <0,0>
+b -> <0,0>
+c -> <0,0>
+d -> <0,0>
+e -> <0,0>
+```
 
+Now we visit our sequence of stages from the last to the first. The last computes `e` and then needs `a`, `d`, and `c` in different extents. We update the map as follow:
+
+```
+a -> <-1,2>
+b -> <0,0>
+c -> <-1,1>
+d -> <-2,2>
+e -> <0,0>
+```
