@@ -55,3 +55,43 @@ The fields `a` and `d` are written and the read. They are eligible to be tempora
 
 If we compute `f2` in a point, we need to compute `f1` in `<-2,2>`, since this will produce the values needed by `f2`. We then need to compute `f0` in `<-1,2>` to produce the values needed for `a`.
 
+## A more complex example
+
+The next example is very similar to the previous one, but now the second stage uses `a` instead of `c`.
+
+```
+a <- f0(b<-1,1>, c<0,1>)
+d <- f1(b<-2,0>, a<-1,2>)
+e <- f2(a<-1,2>, d<-2,2>, c<-1,1>)
+```
+
+The map, then, after examining `f2` is as before
+
+```
+a -> <-1,2>
+b -> <0,0>
+c -> <-1,1>
+d -> <-2,2>
+e -> <0,0>
+```
+
+When we examine `f1`, however, the extents become:
+
+```
+a -> mee(<-1,2>, <-2,2>+<-1,2>) = <-3,4> 
+b -> mee(<0,0>, <-2,2>+<-2,0>) = <-4,2>
+c -> <-1,1>
+d -> <-2,2>
+e -> <0,0>
+```
+
+When we move to `f0`:
+```
+a -> <-3,4> 
+b -> mee(<-4,2>, <-3,4>+<-1,1>) = <-4,5>
+c -> mee(<-1,1>, <-3,4>+<0,1>) = <-3,5>
+d -> <-2,2>
+e -> <0,0>
+```
+
+So, now, to compute `f2` in a point we need to compute `f1` in `<-2,2>` and `f0` in `<-3,4>`. Note that, when `f2` access `a` in `<-1, 2>`, those values have been computed in abundance to allow the computation of `f1`.
