@@ -8,7 +8,7 @@ Consider the last ESF in a multistage computation. This will have one (or more) 
 
 Let us consider an example (in 1D for simplicity). Suppose we have the following concatenation of stages, where we write at the left the outputs and on the right, with an associated extent, are the inputs:
 ```
-a <- f0(b<-1,2>, c<0,1>)
+a <- f0(b<-1,1>, c<0,1>)
 d <- f1(b<-2,0>, c<-1,2>)
 e <- f2(a<-1,2>, d<-2,2>, c<-1,1>)
 ```
@@ -28,6 +28,24 @@ Now we visit our sequence of stages from the last to the first. The last compute
 a -> <-1,2>
 b -> <0,0>
 c -> <-1,1>
+d -> <-2,2>
+e -> <0,0>
+```
+
+Next we examine `f1`. It writes `d`, and since `d` is needed in an interval <-2,2> by `f2`, we need to update it's inputs that need now to be read at an extent that is `<-2,2> + <x,y>`, where `<x,y>` is the extent of an input and the `+` operation corresponds to the following operation: `<x,y> + <u,v> = <x+u, y+v>`. If the extent needed for the inputs are smaller than the one contained in the map already, we do not update the map, since the needed values are already there. We do it by using the `mee` function that returns the minimum enclosing extent of two extents. So now we update the map as follow:
+```
+a -> <-1,2>
+b -> mee(<0,0>, <-2,2>+<-2,0>) = <-4,2>
+c -> mee(<-1,1>, <-2,2>+<-1,2>) = <-3,4>
+d -> <-2,2>
+e -> <0,0>
+```
+
+Now to the last stage to examine: `f0`. It writes `a` and needs `b<-1,2>` and `c<0,1>`. According the the map, `a` is needed in `<-1,2>` so
+```
+a -> <-1,2>
+b -> mee(<-4,2>, <-1,2>+<-1,1>) = mee(<-4,2>, <-2,3>) = <-4,3>
+c -> mee(<-3,4>, <-1,2>+<0,1>) = mee(<-3,4>, <-1,3>) = <-3,4>
 d -> <-2,2>
 e -> <0,0>
 ```
