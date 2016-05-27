@@ -6,6 +6,7 @@ So, given an ESF we can associate to each placeholder an extent and an intent, s
 
 Consider the last ESF in a multistage computation. This will have one (or more) output accessors in the arg_list of the stencil operator, so one (or more) placeholders in the list. This output will be computed by accessing the inputs within the extents that are specified in the corresponding accessors. Now, let's move to the stage just before that. Some of its inputs may be used by the last stage as inputs. This means that those outputs must be computed in a set of points that will be consumed by the next stage.
 
+## A very simple example
 Let us consider an example (in 1D for simplicity). Suppose we have the following concatenation of stages, where we write at the left the outputs and on the right, with an associated extent, are the inputs:
 ```
 a <- f0(b<-1,1>, c<0,1>)
@@ -49,3 +50,8 @@ c -> mee(<-3,4>, <-1,2>+<0,1>) = mee(<-3,4>, <-1,3>) = <-3,4>
 d -> <-2,2>
 e -> <0,0>
 ```
+
+The fields `a` and `d` are written and the read. They are eligible to be temporary fields. `b` and `c` are inputs, and they are needed in `<-4,3>` and `<-3,4>` respectively. So the number of "halos" around them should be appropriate to avoid access violations. The field `e` is the output and it's written in a single point.
+
+If we compute `f2` in a point, we need to compute `f1` in `<-2,2>`, since this will produce the values needed by `f2`. We then need to compute `f0` in `<-1,2>` to produce the values needed for `a`.
+
