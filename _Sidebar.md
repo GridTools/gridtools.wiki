@@ -3,4 +3,4 @@
 
 [Handling issues] (https://github.com/eth-cscs/gridtools/wiki/Handling-issues)
 
-[Portable development environment] (https://github.com/eth-cscs/gridtools/wiki/Vagrant-environment)
+[Portable development environment] (https://github.com/eth-cscs/gridtools/wiki/Portable-development-envirionment)
