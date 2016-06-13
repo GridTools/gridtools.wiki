@@ -15,4 +15,5 @@ $> source venv/bin/activate
 * You may check the status of the Vagrant VM at any time by executing `vagrant status`.
 
 
-##### WARNING The Vagrant directory `/vagrant` is rsync-ed on every `vagrant up` so you may potentially loose data in case you simultaneously modify its contents from inside the VM and the host.
+##### WARNING 
+###### The Vagrant directory `/vagrant` is rsync-ed on every `vagrant up` so you may potentially loose data in case you simultaneously modify its contents from inside the VM and the host.
