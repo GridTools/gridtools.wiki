@@ -9,6 +9,6 @@
 
 ```
 $> source venv/bin/activate
-$(venv)> cd /vagrant/python
-$(venv)> ipython notebook PASC16.ipynb
+(venv)$> cd /vagrant/python
+(venv)$> ipython notebook PASC16.ipynb
 ```
