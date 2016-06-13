@@ -2,5 +2,5 @@
 
 * Download and install Vagrant for your OS [here](https://www.vagrantup.com/downloads.html).
 * Download and install VirtualBox version 5 or later from [here](https://www.virtualbox.org/wiki/Downloads).
-* Go to the GridTools top directory and make sure the files `Vagrant_bootstrap.sh` and `Vagrantfile`.
+* Go to the GridTools top directory and make sure the files `Vagrant_bootstrap.sh` and `Vagrantfile` exist.
 * From the command line call `vagrant up` in order to bootstrap the Vagrant VM. This step should take some time.
