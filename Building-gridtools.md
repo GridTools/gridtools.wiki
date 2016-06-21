@@ -36,7 +36,7 @@ module load cmake
 * Configure [CMake] (http://www.cmake.org/), making sure there are no *warning* or *error* messages:
 ```
 ~gridtools/build> cmake ..
-~gridtools/build> ccmake . -DGPU_ENABLED_FUSION=/users/mbianco/fusion/include -DUSE_GPU=ON -DGTEST_ROOT=/project/csstaff/mbianco/googletest
+~gridtools/build> ccmake . -DENABLE_CXX11=ON -DUSE_GPU=ON -DGTEST_ROOT=/project/csstaff/mbianco/googletest
 ```
 * Inside the [CMake] (http://www.cmake.org/) configuration menu, review the values and create the corresponding Makefiles, by pressing [c], [e] and [g].
 * Then, just issue a plain `make` or add a specific target, e.g., `make copy_stencil_cuda`.
