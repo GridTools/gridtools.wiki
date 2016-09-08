@@ -12,6 +12,7 @@ First notice that during the  whole process, we rely on the executables generate
 Proceed once both jenkins compilation have finished and all configuration matrix are green (otherwise fix)
 * Log into kesch and execute the following from a working directory of gridtools (no need to have a compiled version since the executables are taken from jenkins scratchpad):
 ```
+cd jenkins
  python run_all_perf_test.py --jplan GridTools_strgrid_PR --gtype strgrid
  python run_all_perf_test.py --jplan GridTools_icgrid_PR --gtype icgrid --std cxx11
 ```
@@ -26,7 +27,12 @@ If you need to change on purpose the reference data read the following section:
 
 ## Modifying Reference Files
 The script run_all_perf_test.py will generate a new reference file ```stencils.json.merge```
-* Before commit, open it with an editor and add your reasons to modify the reference file to the json node "comments" (replacing previous comment, since it will be kept in history).
+* Before commit, open it with an editor and add your reasons to modify the reference file to the json node "comments" (replacing previous comment, since it will be kept in history). For example:
+```
+"comments": [
+        "GPU backend introduced the new caches using shared memory. Some stencils improved performace"
+    ],
+```
 * commit and push the reference: 
 For example, if you are updating the performance of the strgrid only
 ```
