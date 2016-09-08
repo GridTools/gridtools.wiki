@@ -7,7 +7,8 @@ First notice that during the  whole process, we rely on the executables generate
 [GridTools_strgrid_PR](http://jenkins-mch.cscs.ch/view/GridTools/job/GridTools_strgrid_PR/) and [GridTools_icgrid_PR](http://jenkins-mch.cscs.ch/view/GridTools/job/GridTools_icgrid_PR/). If any other user makes use of these plans for testing compilation of another branch while we perform our tests, the results will be bogus. In order to avoid clashes, for testing only compilation & run (but not performance) we should only use the jenkins plans [GridTools_strgrid_PR_comp](http://jenkins-mch.cscs.ch/view/GridTools/job/GridTools_strgrid_PR_comp/) and [GridTools_icgrid_PR_comp](http://jenkins-mch.cscs.ch/view/GridTools/job/GridTools_icgrid_PR_comp/)
 
 * Trigger a jenkins compilation of GridTools_strgrid_PR and GridTools_icgrid_PR plans for your branch 
-[You can either trigger a "Build with parameters" with your branch name from the jenkins plan or write a comment "launch strgrid"/"launch icgrid" into the github issue
+[You can either trigger a "Build with parameters" with your branch name from the jenkins plan or write a comment "launch strgrid"/"launch icgrid" into the github PR.
+
 Proceed once both jenkins compilation have finished and all configuration matrix are green (otherwise fix)
 * Log into kesch and execute the following from a working directory of gridtools (no need to have a compiled version since the executables are taken from jenkins scratchpad):
 ```
