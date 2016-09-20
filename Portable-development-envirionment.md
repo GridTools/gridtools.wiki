@@ -3,6 +3,13 @@
 * Download and install Vagrant for your OS (available [here](https://www.vagrantup.com/downloads.html)).
 * Download and install VirtualBox version 5 or later (available [here](https://www.virtualbox.org/wiki/Downloads)).
 * Install the Vagrant `vbguest` plugin by calling `vagrant plugin install vagrant-vbguest`. This is necessary to enable folder synchronization using VirtualBox shared folders.
+* Clone the `python` branch of the GridTools repository if you haven't done so yet, e.g.:
+```
+~> git clone https://[your_username]@github.com/eth-cscs/gridtools.git
+~> cd gridtools
+~/gridtools> git checkout --track origin/python
+```
+
 * Go to the GridTools top directory and make sure the files `Vagrant_bootstrap.sh` and `Vagrantfile` exist.
 * From the command line call `vagrant up` in order to bootstrap the Debian-based Vagrant VM. This step will take some time to complete, so make sure you don't do this while running on battery.
 * To connect to the newly-created Vagrant VM, use `vagrant ssh`.
