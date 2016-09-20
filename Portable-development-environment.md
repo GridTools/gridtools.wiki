@@ -17,7 +17,7 @@
 ```
 $> source venv/bin/activate
 (venv)> cd /vagrant/python
-(venv)> ipython notebook samples/PASC16.ipynb
+(venv)> ipython notebook DEMO.ipynb
 ```
 * To shutdown Vagrant, logout of the `ssh` session and issue `vagrant halt`.
 * You may check the status of the Vagrant VM at any time by executing `vagrant status`.
