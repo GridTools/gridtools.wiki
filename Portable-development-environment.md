@@ -1,4 +1,4 @@
-##Running on Mac OS
+##Running on Mac OS X
 
 X11 is no longer included with OS X, so be sure to have [XQuartz](https://www.xquartz.org/) installed. When the installation is finished, the setup should notify you to log out and back in to make XQuartz the default X server.
 
