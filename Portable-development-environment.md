@@ -19,10 +19,10 @@ X11 is no longer included with OS X, so be sure to have [XQuartz](https://www.xq
 * Once logged into Vagrant, issue these commands to launch the IPython notebook, e.g.:
 ```
 $> source venv/bin/activate
-(venv)> cd gridtools/python
-(venv)> ipython notebook DEMO.ipynb
+(venv)> cd gridtools/python/samples
+(venv)> ipython notebook PASC16.ipynb
 ```
-* A browser window displaying the DEMO notebook should appear, execute the cells using Shift+Enter.
+* A browser window displaying the PASC16 notebook should appear, execute the cells using Shift+Enter.
 * The GridTools project root directory is automatically synchronized with the `/home/vagrant/gridtools` folder,
   so you can edit the code on your machine and test the changes inside the virtual environment.
 * To shutdown Vagrant, logout of the `ssh` session and issue `vagrant halt`.
