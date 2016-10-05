@@ -1,6 +1,3 @@
-Known limitations
-=================
-
 The Python-based DSL provided by Gridtools4Py has several limitations.
 Some of them are by design, while others are due to features that still have
 to be implemented or improved.
