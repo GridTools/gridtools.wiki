@@ -32,7 +32,7 @@ General limitations
 
         for p in Stencil.get_interior_points(data_field)
 
-    **Note():** This limitation will be removed in a future release.
+    **Note:** This limitation will be removed in a future release.
 
 *   The syntax for defining array index offsets inside for-loops using
     ``get_interior_points()`` must be ``data[p + (tuple)]``. For example:
