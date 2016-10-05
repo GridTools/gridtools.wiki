@@ -260,6 +260,5 @@ operator on different vertical regions:
             self.stage_laplace3 (out_data = out_data3,
                                 in_data = in_data)
 
-.. warning::
-    The definition of vertical regions has a number of limitations and caveats.
-    Please read about them in the dedicated page: `Known Limitations <https://github.com/eth-cscs/gridtools/wiki/GridTools4Py-Tutorial-3:-Known-Limitations>`_.
+**Warning:** The definition of vertical regions has a number of limitations and caveats.
+Please read about them in the dedicated page: `Known Limitations <https://github.com/eth-cscs/gridtools/wiki/GridTools4Py-Tutorial-3:-Known-Limitations>`_.
