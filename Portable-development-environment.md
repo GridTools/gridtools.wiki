@@ -31,3 +31,13 @@ $> source venv/bin/activate
 
 ### WARNING 
 ###### The Vagrant directory `/vagrant` is rsync-ed on every `vagrant up` so you may potentially loose data in case you simultaneously modify its contents from inside the VM and the host.
+
+## Tutorial
+
+You can get started programming with GridTools4Py by reading the tutorial pages in this wiki:
+
+[GridTools4Py Tutorial 1: Basics](https://github.com/eth-cscs/gridtools/wiki/GridTools4Py-Tutorial-1:-Basics)
+
+[GridTools4Py Tutorial 2: Advanced Concepts](https://github.com/eth-cscs/gridtools/wiki/GridTools4Py-Tutorial-2:-Advanced-Concepts)
+
+[GridTools4Py Tutorial 3: Known Limitations](https://github.com/eth-cscs/gridtools/wiki/GridTools4Py-Tutorial-3:-Known-Limitations)
