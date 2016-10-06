@@ -368,3 +368,7 @@ method. Here is the complete Game of Life example with an object-oriented stenci
     for i in range(100):
         stencil.run(out_X = out_X, in_X = in_X)
         in_X = out_X
+
+
+Next: `GridTools4Py Tutorial 2: Advanced Concepts <https://github.com/eth-cscs/gridtools/wiki/GridTools4Py-Tutorial-2:-Advanced-Concepts>`_
+------------------------
