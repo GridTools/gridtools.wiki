@@ -63,7 +63,7 @@ Template for a bug fix technical specification:
 > * second change]
 
 
-Template for a bug fix technical specification:
+Template for a feature technical specification:
 
 > Feature description: Blabla...
 >
