@@ -1,19 +1,19 @@
 # Tools
 
 ### code versioning
-github or gitlab
+github
 
 ### products, features, user story, tasks tracking
-trielo, pivotaltracker, asana,...
+jira
 
 ### meeting, team discussion
-slack, mattermost, flowdock
+slack, appear.in
 
 ### bug/ticket system
-bugzilla?
+github
 
 ### reviews
-github or gitlab pull request reviews
+github pull request reviews
 
 ### release planning
 ???
