@@ -40,15 +40,52 @@ For a member of the development team, developing code will have the following st
 
 ### Technical specification
 
-A technical specification is a text file which explain the committed code. The tech spec is part of the repository where the code resides. A tech specs will have the following information:
+A technical specification is a comment on github explaining the code/PR. The gate keeper will add the technical specification in the merge commit message of the PR (all commits in the PR will be squashed such that only the tech spec will appear in the commit). A tech spec will have the following information:
 
-- metadata: user story/task reference, author, date, product release if applicable
+- metadata: user story/task with reference to jira task and github issue(s) (author, date is managed by git in our workflow)
 
-- design+review
+- summary of design + review (if applicable)
 
-- implementation+review
+- summary of implementation + review
 
 - tests results, new added tests and code coverage
 
 - documentation
 
+Template for a bug fix technical specification:
+
+> Bug description: Blabla...
+>
+> Solution: Blabla...
+>
+> [Additional changes:
+> * first change
+> * second change]
+
+
+Template for a bug fix technical specification:
+
+> Feature description: Blabla...
+>
+> Details:
+> * added this and that
+> * removed something
+> * added a unit test for
+>
+> [Additional changes:
+> * first change
+> * second change]
+
+Important note: In both cases the purpose of "Additional Changes" is not to sneak in unrelated features but to allow for small refactorings, e.g. cleanup code that is touched by the feature/bug fix or to enable a cleaner implementation of the feature/bug fix. If a refactoring is not small a separate pull request should be opened with its own tech spec. The reviewer should point out if the refactoring is too big and the gate keeper should deny the merge in such cases.
+
+### Review process
+
+Once a feature/bug fix is implemented 
+
+1. the developer opens a PR in the main repository and puts the technical specification there
+2. [the developer improves the code if needed]
+2. the developer runs the jenkins tests and runs the performance benchmark (mention on github if performance is ok)
+4. the developer assigns a reviewer in jira and moves the task to the "Needs review" column
+5. the reviewer comments on / approves the PR
+6. the reviewer moves the jira task to "Ready to merge" or "Needs refinement" (goto 2).
+7. the gate keeper ensures that the technical specification is complete, puts the technical specification in the commit message and finally "squash and merge"s the PR
