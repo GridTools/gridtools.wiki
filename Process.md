@@ -58,6 +58,8 @@ Template for a bug fix technical specification:
 >
 > Solution: Blabla...
 >
+> [Performance changes: explain why performance changed]
+>
 > [Additional changes:
 > * first change
 > * second change]
@@ -71,6 +73,8 @@ Template for a feature technical specification:
 > * added this and that
 > * removed something
 > * added a unit test for
+>
+> [Performance changes: explain why performance changed]
 >
 > [Additional changes:
 > * first change
