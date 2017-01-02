@@ -36,7 +36,7 @@ Vagrant_bootstrap.sh  Vagrantfile
 ```
 $> source venv/bin/activate
 (venv)> cd gridtools/python/samples
-(venv)> jupyter notebook --no-browser --ip=192.168.33.10 PASC16.ipynb
+(venv)> jupyter notebook --no-browser --ip=192.168.33.10
 ```
 * Point a browser window to `http://192.168.33.10:8888` and choose the `PASC16` notebook from the list; execute the cells using `Shift+Enter`.
 * The GridTools project root directory is mounted under the `/home/vagrant/gridtools` folder,
