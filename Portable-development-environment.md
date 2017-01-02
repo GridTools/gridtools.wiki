@@ -19,9 +19,19 @@
 ~> cd gridtools
 ~/gridtools> git checkout --track origin/python
 ```
-* Go to the GridTools top directory and make sure the files `Vagrant_bootstrap.sh` and `Vagrantfile` exist.
-* From the command line call `vagrant up` in order to bootstrap the Debian-based Vagrant VM. This step will take some time to complete (usually about an hour), so make sure you don't do this while running on battery.
-* To connect to the newly-created Vagrant VM, use `vagrant ssh`.
+* Make sure the files `Vagrant_bootstrap.sh` and `Vagrantfile` exist in the GridTools top directory.
+```
+~/gridtools> ls Vagrant*
+Vagrant_bootstrap.sh  Vagrantfile
+```
+* Bootstrap the Debian-based Vagrant VM using the command bellow. Since this step will take some time to complete (usually about an hour), make sure you don't do this while running on battery.
+```
+~/gridtools> vagrant up
+```
+* To connect to the newly-created Vagrant VM, use:
+```
+~/gridtools> vagrant ssh
+```
 * Once logged into Vagrant, issue these commands to launch the IPython notebook, e.g.:
 ```
 $> source venv/bin/activate
