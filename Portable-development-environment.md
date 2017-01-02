@@ -10,7 +10,7 @@
 ### Installation steps
 * The Vagrant `vbguest` plugin is necessary to enable folder synchronization using VirtualBox shared folders:
 ```
-# vagrant plugin install vagrant-vbguest
+~> vagrant plugin install vagrant-vbguest
 ```
 
 * Clone the `python` branch of the GridTools repository if you haven't done so yet, e.g.:
