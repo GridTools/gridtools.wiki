@@ -24,7 +24,7 @@
 ~/gridtools> ls Vagrant*
 Vagrant_bootstrap.sh  Vagrantfile
 ```
-* Bootstrap the Debian-based Vagrant VM using the command bellow. Since this step will take some time to complete (usually about an hour), make sure you don't do this while running on battery.
+* Bootstrap the Debian-based Vagrant VM using the command bellow. Since this step will take some time to complete (usually about 30 minutes), make sure you don't do this while running on battery.
 ```
 ~/gridtools> vagrant up
 ```
