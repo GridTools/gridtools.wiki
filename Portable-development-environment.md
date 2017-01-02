@@ -32,21 +32,18 @@ Vagrant_bootstrap.sh  Vagrantfile
 ```
 ~/gridtools> vagrant ssh
 ```
-* Once logged into Vagrant, issue these commands to launch the IPython notebook, e.g.:
+* Once logged into Vagrant, issue these commands to launch the Jupyter notebook, e.g.:
 ```
 $> source venv/bin/activate
 (venv)> cd gridtools/python/samples
 (venv)> jupyter notebook --no-browser --ip=192.168.33.10 PASC16.ipynb
 ```
-* A browser window displaying the PASC16 notebook should appear, execute the cells using Shift+Enter.
-* The GridTools project root directory is automatically synchronized with the `/home/vagrant/gridtools` folder,
+* Point a browser window to `http://192.168.33.10:8888` and choose the `PASC16` notebook from the list; execute the cells using `Shift+Enter`.
+* The GridTools project root directory is mounted under the `/home/vagrant/gridtools` folder,
   so you can edit the code on your machine and test the changes inside the virtual environment.
 * To shutdown Vagrant, logout of the `ssh` session and issue `vagrant halt`.
 * You may check the status of the Vagrant VM at any time by executing `vagrant status`.
 
-
-### WARNING 
-###### The Vagrant directory `/vagrant` is rsync-ed on every `vagrant up` so you may potentially loose data in case you simultaneously modify its contents from inside the VM and the host.
 
 ## Tutorial
 
