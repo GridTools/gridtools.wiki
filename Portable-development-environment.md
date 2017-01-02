@@ -36,7 +36,7 @@ Vagrant_bootstrap.sh  Vagrantfile
 ```
 $> source venv/bin/activate
 (venv)> cd gridtools/python/samples
-(venv)> ipython notebook PASC16.ipynb
+(venv)> jupyter notebook --no-browser --ip=192.168.33.10 PASC16.ipynb
 ```
 * A browser window displaying the PASC16 notebook should appear, execute the cells using Shift+Enter.
 * The GridTools project root directory is automatically synchronized with the `/home/vagrant/gridtools` folder,
