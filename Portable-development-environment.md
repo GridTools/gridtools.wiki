@@ -1,12 +1,18 @@
-##Running on Mac OS X
+# Using Vagrant as a development environment
 
-X11 is no longer included with OS X, so be sure to have [XQuartz](https://www.xquartz.org/) installed. When the installation is finished, the setup should notify you to log out and back in again in order to make XQuartz the default X server.
-
-## Using Vagrant as a development environment
-
+### Requirements
 * Download and install Vagrant for your OS (available [here](https://www.vagrantup.com/downloads.html)).
 * Download and install VirtualBox version 5 or later (available [here](https://www.virtualbox.org/wiki/Downloads)).
-* Install the Vagrant `vbguest` plugin by calling `vagrant plugin install vagrant-vbguest`. This is necessary to enable folder synchronization using VirtualBox shared folders.
+
+### Requirements for Mac OS X *only*
+* X11 is no longer included with OS X, so be sure to have [XQuartz](https://www.xquartz.org/) installed. When the installation is finished, the setup should notify you to log out and back in again in order to make XQuartz the default X server.
+
+### Installation steps
+* The Vagrant `vbguest` plugin is necessary to enable folder synchronization using VirtualBox shared folders:
+```
+# vagrant plugin install vagrant-vbguest
+```
+
 * Clone the `python` branch of the GridTools repository if you haven't done so yet, e.g.:
 ```
 ~> git clone https://github.com/eth-cscs/gridtools.git
