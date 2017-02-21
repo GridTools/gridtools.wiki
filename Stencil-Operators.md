@@ -110,7 +110,9 @@ where `_accessors_` is a comma separated list of all the accessors
 specified before. *Note:* _this is necessary since C++ cannot infer
 what types have been defined as accessors._
 
-### Do method The `Do` methods takes at most two(2) arguments, the
+### Do method 
+
+The `Do` methods takes at most two(2) arguments, the
   type of the first one is the template type and it is usually called
   `Eval`. The second argument of the `Do` is a *vertical region*,
   discussed in [Splitter and Axis]. Multiple versions of the `Do` can
