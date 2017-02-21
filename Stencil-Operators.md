@@ -2,7 +2,7 @@
 
 *Stencil operators* are the equivalent of _functors_ in regular C++
  code, or they may be considered to be the _GridTools functions_. They
- are assumed to have no side-effects. As fuctions they have an
+ are assumed to have no side-effects and no status (this is why they are marked as `static`). As fuctions they have an
  _interface_ and an _implementation_. The interface informs both the caller,
  on the order and types of arguments that have to be passed to it, and
  the implementation, on the names and types of the symbols available
