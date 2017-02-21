@@ -96,9 +96,8 @@ using name = global_accessor<I>;
 
 - `N` identifies the number of dimensions of the [Data Field](data
   field). By default this value is set to 3. *Note:* _See
-  [Advanced Access Specification](Advanced Access Specification) for
-  more techniques to access data into a data field, especially of
-  there are more that 3 dimensions._
+  [Advanced Access Specification] For more techniques to access data
+  into a data field, especially of there are more that 3 dimensions._
 
 ### arg_list
 The `arg_list` is a `using` statement like the following
@@ -111,16 +110,25 @@ where `_accessors_` is a comma separated list of all the accessors
 specified before. *Note:* _this is necessary since C++ cannot infer
 what types have been defined as accessors._
 
-### Do method
-  The `Do` methods takes two(2) arguments, the
+### Do method The `Do` methods takes at most two(2) arguments, the
   type of the first one is the template type and it is usually called
   `Eval`. The second argument of the `Do` is a *vertical region*,
-  discussed in ???. Multiple versions of the `Do` can be defined in
-  the same stencil operator with different vertical region. *Note:*
-  _there cannot be a _gaps_ in the vertical regions of a given stencil
-  operator. If an operator is not defined in a given region, which is
-  in the middle of other regions used, then it must be defined anyway
-  and left empty._
+  discussed in [Splitter and Axis]. Multiple versions of the `Do` can
+  be defined in the same stencil operator with different vertical
+  region. *Note:* _there cannot be a _gaps_ in the vertical regions of
+  a given stencil operator. If an operator is not defined in a given
+  region, which is in the middle of other regions used, then it must
+  be defined anyway and left empty._
+
+  A `Do` method can be defined with a single template argument, so to
+  skip the vertical region. In this case there could be *only one*
+  `Do` method implementation in the stencil operator that will be
+  called for each point of the iteration space.
+
+  The return statement of the `Do` method is usually `void`. In case
+  of reduction a `Do` method should return a value that can be used in
+  the reduction (i.e., the value returned should be convertible to the
+  arguments of the reduction operator).
 
 ## Example
 
@@ -148,12 +156,72 @@ what types have been defined as accessors._
 The implementation is specified in the body of the `Do` methods. The
 stencil operators can have other member functions that can be called
 from the `Do`
-methods. [The interface of the `Do` methods](#do-methods) has been
+methods. [The interface of the `Do` methods](#do-method) has been
 already discussed in the previous section.  In this Section we
-describe [how data can be accessed](#using-eval) and
+describe [how data can be accessed](#using-eval-for-regular-grids) and
 [how other operators can be called](#calling-other-operators) from
 within the `Do`'s body to perform a computation.
 
-## Using eval
+### Using eval For Regular Grids
+Let us assume the `Do` methods has the following signature:
 
-## Calling other operators
+```c++
+template <typename Eval>
+GT_FUNCTION static
+void Do(Eval const& eval, region);
+```
+
+The way to access data corresponding to a certain data field passed to
+it, is to indicate the corresponding accessor as argument to the
+`eval` argument, as follow:
+
+```c++
+eval(accessor_name())
+```
+
+*Note:* _The parentheses after `accessor_name` indicate the default constructor
+of the accessor. This is a technicality necessary to make the
+syntax legal in C++_
+
+The previous syntax is said to *evaluate the accessor at the
+evaluation point*.
+
+For [Regular Grids] values can be accessed at offsets (relative to the
+evaluation point) passing to the constructor
+of the accessor a sequence of integer indices, as follows:
+
+```c++
+eval(accessor_name(1,0,-1))
+```
+
+This means to access an element at an offset of 1 in the first
+dimension (plus direction) of the iteration space, and an offset of 1 in the minus direction
+in the third dimension. A way to think of it is to consider the point
+of evaluation as a triplet `i`, `j` and `k`, and those offsets are
+added to the current index coordinates to identifying the actual value
+to access.
+
+The evaluation returns a reference to the value for accessors with
+`inout` intent, and a value for accessors with `in` intent. See
+[Intent section for more information on the intents](#accessor-type).
+
+The next example takes the difference between two value in the first
+dimension and assign it to the output field:
+
+```c++
+eval(out()) = eval(in()) - eval(in(1,0,0));
+```
+
+When using expressions, the previous example can be simplified to
+read:
+
+```c++
+eval(out()) = eval( in() -in(1,0,0) );
+```
+
+To use expressions and other more advanced techniques to access data
+and specifying offsets refer to [Advanced Access Specification].
+
+### Using eval For Irregular Grids
+
+### Calling other operators
