@@ -98,6 +98,7 @@ where `_accessors_` is a comma separated list of all the accessors
 specified before. *Note:* _this is necessary since C++ cannot infer
 what types have been defined as accessors._
 
+
 ### Do method
   The `Do` methods takes two(2) arguments, the
   type of the first one is the template type and it is usually called
@@ -107,4 +108,25 @@ what types have been defined as accessors._
   _there cannot be a _gaps_ in the vertical regions of a given stencil
   operator. If an operator is not defined in a given region, which is
   in the middle of other regions used, then it must be defined anyway
-  and left empty.
+  and left empty._
+
+##E Example
+
+```c++
+    struct flx_function {
+
+        typedef accessor< 0, enumtype::inout > out;
+        typedef accessor< 1, enumtype::in, extent< 0, 1, 0, 0 > > in;
+        typedef accessor< 2, enumtype::in, extent< 0, 1, 0, 0 > > lap;
+
+        using arg_list = accessor_list< out, in, lap > arg_list;
+
+        template < typename Evaluation >
+        GT_FUNCTION static void Do(Evaluation const &eval, x_flx) {
+            eval(out()) = eval(lap(1, 0, 0)) - eval(lap(0, 0, 0));
+            if (eval(out()) * (eval(in(1, 0, 0)) - eval(in(0, 0, 0))) > 0) {
+                eval(out()) = 0.;
+            }
+        }
+    };
+```
