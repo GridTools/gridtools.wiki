@@ -9,7 +9,7 @@
  to it.
 
 The stencil operator specifies the computation to be performed in each
-point in the [Iteration Space](iteration space) of the stencil
+point of the [Iteration Space](iteration space) of the stencil
 computation (see [stencil composition documentation]). In the
 implementation, a point of the [Iteration Space](iteration space) at
 which the stencil operator is called is referred to as *point of
