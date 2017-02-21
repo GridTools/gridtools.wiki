@@ -17,8 +17,9 @@ as *point of evaluation*.
 A stencil operator is a `class`, or a `struct`, with the following
 properties:
 
-- A list of *accessors types* that are associated to the data fields
-  the stencil operator will access in its implementation.
+- A list of *accessors types* that are associated to the
+  [Data Field](data field)s the stencil operator will access in its
+  implementation.
 - An `arg_list` listing all the accessors types defined above
 - A set of *static template member functions* named `Do`, also
   referred to as _`Do` methods_. To run on GPUs the function should
@@ -32,7 +33,7 @@ See the end of this Section for an example.
 
 There are two kind of accessors: regular and _global_. Regular
 accessors, or simply *accessors*, indicate an access to a
-regular data field of a grid. *global accessors* indicates that the
+regular [Data Field](data field) of a grid. *global accessors* indicates that the
 data to be referred does not participate in the iteration and always
 _point_ to a same *read only* datum to be used in the operator.
 
@@ -91,6 +92,12 @@ using name = global_accessor<I>;
   runtime error, while extents bigger that the one actually accessed
   by the implementation will result in performance loss._
 
+- `N` identifies the number of dimensions of the [Data Field](data
+  field). By default this value is set to 3. *Note:* _See
+  [Advanced Access Specification](Advanced Access Specification) for
+  more techniques to access data into a data field, especially of
+  there are more that 3 dimensions._
+
 ### arg_list
 The `arg_list` is a `using` statement like the following
 
@@ -113,7 +120,7 @@ what types have been defined as accessors._
   in the middle of other regions used, then it must be defined anyway
   and left empty._
 
-##E Example
+##Example
 
 ```c++
     struct flx_function {
