@@ -9,13 +9,14 @@
  to it.
 
 The stencil operator specifies the computation to be performed in each
-point in the [Iteration Space](iteration space) of the stencil computation (see [stencil
-composition documentation]). In the implementation, a point of the
-[Iteration Space](iteration space) at which the stencil operator is called is referred to
-as *point of evaluation*.
+point in the [Iteration Space](iteration space) of the stencil
+computation (see [stencil composition documentation]). In the
+implementation, a point of the [Iteration Space](iteration space) at
+which the stencil operator is called is referred to as *point of
+evaluation*.
 
 A stencil operator is a `class`, or a `struct`, with the following
-properties:
+public properties:
 
 - A list of *accessors types* that are associated to the
   [Data Field](data field)s the stencil operator will access in its
@@ -25,7 +26,7 @@ properties:
   referred to as _`Do` methods_. To run on GPUs the function should
   also be a [GT_FUNCTION](`GT_FUNCTION`).
 
-See the end of this Section for an example.
+See the [Stencil Operators#Example](end of this Section for an example).
 
 ## Stencil Operator Interface
 
@@ -68,8 +69,9 @@ using name = global_accessor<I>;
 
 - `location_type` indicate in which location the accessor is assumed
   to access data. This is only needed when using *irregular grids* and
-  cannot be specified for regular grids. Reference to [irregular grids
-  documentation] for further details.
+  cannot be specified for regular grids. Reference to
+  [Irregular Grids](irregular grids documentation) for further
+  details.
 
 - `extent` defines the maximum offsets at which the implementation
   will access data around the point of evaluation. Extents are
@@ -120,14 +122,14 @@ what types have been defined as accessors._
   in the middle of other regions used, then it must be defined anyway
   and left empty._
 
-##Example
+## Example
 
 ```c++
     struct flx_function {
 
-        typedef accessor< 0, enumtype::inout > out;
-        typedef accessor< 1, enumtype::in, extent< 0, 1, 0, 0 > > in;
-        typedef accessor< 2, enumtype::in, extent< 0, 1, 0, 0 > > lap;
+        using out = accessor< 0, enumtype::inout >;
+        using in  = accessor< 1, enumtype::in, extent< 0, 1, 0, 0 > >;
+        using lap = accessor< 2, enumtype::in, extent< 0, 1, 0, 0 > >;
 
         using arg_list = accessor_list< out, in, lap > arg_list;
 
@@ -140,3 +142,18 @@ what types have been defined as accessors._
         }
     };
 ```
+
+## Implementation
+
+The implementation is specified in the body of the `Do` methods. The
+stencil operators can have other member functions that can be called
+from the `Do` methods. [Stencil-Operators#do-methods](The interface of
+the `Do` methods) has been already discussed in the previous section.
+In this Section we describe [Stencil-Operators#Using-eval](how data
+can be accessed) and [Stencil-Operators#Calling-other-operators](how
+other operators) can be called from within the `Do`'s body to perform
+a computation.
+
+## Using eval
+
+## Calling other operators
