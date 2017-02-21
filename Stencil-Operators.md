@@ -26,7 +26,7 @@ public properties:
   referred to as _`Do` methods_. To run on GPUs the function should
   also be a [GT_FUNCTION](`GT_FUNCTION`).
 
-See the [end of this Section for an example](#example).
+See the [end of this Section for an example](#exmple).
 
 ## Stencil Operator Interface
 
@@ -147,10 +147,11 @@ what types have been defined as accessors._
 
 The implementation is specified in the body of the `Do` methods. The
 stencil operators can have other member functions that can be called
-from the `Do` methods. [The interface of the `Do` methods](#do
-methods) has been already discussed in the previous section.  In this
-Section we describe [how data can be accessed](#Using eval) and
-[how other operators can be called](#Calling other operators) from
+from the `Do`
+methods. [The interface of the `Do` methods](#do-methods) has been
+already discussed in the previous section.  In this Section we
+describe [how data can be accessed](#using-eval) and
+[how other operators can be called](#calling-other-operators) from
 within the `Do`'s body to perform a computation.
 
 ## Using eval
