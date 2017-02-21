@@ -147,12 +147,11 @@ what types have been defined as accessors._
 
 The implementation is specified in the body of the `Do` methods. The
 stencil operators can have other member functions that can be called
-from the `Do` methods. [do methods](The interface of
-the `Do` methods) has been already discussed in the previous section.
-In this Section we describe [Using eval](how data
-can be accessed) and [Calling other operators](how
-other operators) can be called from within the `Do`'s body to perform
-a computation.
+from the `Do` methods. [The interface of the `Do` methods](#do
+methods) has been already discussed in the previous section.  In this
+Section we describe [how data can be accessed](#Using eval) and
+[how other operators can be called](#Calling other operators) from
+within the `Do`'s body to perform a computation.
 
 ## Using eval
 
