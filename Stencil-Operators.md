@@ -26,7 +26,7 @@ public properties:
   referred to as _`Do` methods_. To run on GPUs the function should
   also be a [GT_FUNCTION](`GT_FUNCTION`).
 
-See the [end of this Section for an example](#exmple).
+See the [end of this Section for an example](#example).
 
 ## Stencil Operator Interface
 
