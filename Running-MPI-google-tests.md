@@ -29,4 +29,4 @@ Here a step by step guide on how to write a tests that uses google test to run M
     add_custom_mpi_gpu_test(cuda_halo_exchange_3D_all ${CMAKE_CURRENT_SOURCE_DIR}/../../examples/communication/test_halo_exchange_3D_all.cu ${ccflags} ${ldflags})
     ```
 
-6. The linking options take care of getting the right version of `googletest` (`-libmpi_gtest_main`) which will collect the results on all the MPI tasks and report a single output value. Each task write the outputs in separate files, and `task0` redirect also to `stdout`.
+The linking options take care of getting the right version of `googletest` (`-libmpi_gtest_main`) which will collect the results on all the MPI tasks and report a single output value. Each task write the outputs in separate files, and `task0` redirect also to `stdout`.
