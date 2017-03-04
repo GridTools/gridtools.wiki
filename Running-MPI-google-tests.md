@@ -1,7 +1,7 @@
 Here a step by step guide on how to write a tests that uses google test to run MPI tests. This is base on the code in [test_halo_exchanbge_ed_all.cpp](https://github.com/eth-cscs/gridtools/blob/master/examples/communication/test_halo_exchange_3D_all.cpp).
 
 1. Include [`../../unit_tests/communication/check_flags.hpp`](https://github.com/eth-cscs/gridtools/blob/master/unit_tests/communication/check_flags.hpp)
-2. Include [`gtest/gtest.h`]
+2. Include `gtest/gtest.h` regularly
 3. Include `../../unit_tests/communication/device_binding.hpp`(https://github.com/eth-cscs/gridtools/blob/master/unit_tests/communication/device_binding.hpp)
 4. Prepare a test as a regular gtest, for instance ([code](https://github.com/eth-cscs/gridtools/blob/master/examples/communication/test_halo_exchange_3D_all.cpp#L683) )
 ```c++
