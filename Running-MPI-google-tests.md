@@ -18,7 +18,7 @@ Here a step by step guide on how to write a tests that uses google test to run M
     ```
     set(ccflags " ${HOST_SPECIFIC_OPTIONS}" )
     set(ldflags " ")
-    add_custom_mpi_host_test(all_to_all_halo_3D ${CMAKE_CURRENT_SOURCE_DIR}/../../examples/communication/test_all_to_all_halo_3D.cpp ${ccflags} ${ldflags})```
+    add_custom_mpi_host_test(all_to_all_halo_3D ${CMAKE_CURRENT_SOURCE_DIR}/../../examples/communication/test_all_to_all_halo_3D.cpp ${ccflags} ${ldflags})
     ```
 
 * For device tests
