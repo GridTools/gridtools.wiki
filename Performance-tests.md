@@ -20,12 +20,12 @@ In the gridtools build environment the perf. testing is done with a set of scrip
 
 * **Step 6:** Yeah! Setup is done. So lets fire up the perftest script that offers following config parameters
     ```
-run_all_perf_test.py [-h] [--jplan JPLAN] [--gtype GTYPE] [--std STD]
-# jplan is the jenkins type (either GridTools_strgrid_PR or GridTools_icgrid_PR)
-# gtype is the gridtype (either strgrid or icgrid)
-# std is the c++ standard (either cxx03 or cxx11)
+    run_all_perf_test.py [-h] [--jplan JPLAN] [--gtype GTYPE] [--std STD]
+    * jplan is the jenkins type (either GridTools_strgrid_PR or GridTools_icgrid_PR)
+    * gtype is the gridtype (either strgrid or icgrid)
+    * std is the c++ standard (either cxx03 or cxx11)
     ```
-    We want to test the performance of both, so we call:
+We want to test the performance of both, so we call:
     ```
 [user@kesch jenkins]$ python run_all_perf_test.py --jplan GridTools_strgrid_PR --gtype strgrid
     ```
