@@ -8,13 +8,15 @@
 
 `ExecutionOrder`: A partial order on an iteration space. This will be specified with keywords, like `forward`, `backward`, `parallel` that represent the *attributes* of the `ExecutionOrder` according to GridTools execution model (2 Dims are always parallel and the third may be sequential).
 
-`LocationType`: A set of points called Locations. Locations are associated with unique integer IDs, not necessarily contiguous. `LocationTypes` specifies the interfaces to refer to `Locations`, usually using `LocationID operator()(...)`, which takes iteration space points (defined later) and returns Location identifiers. Not all Location identifiers returned refer to existing Locations, but the map between IDs and iteration space points is bijective. A predicate, also provided by the LocationType helps in determining if an ID is valid, thought the use of `bool is_valid(...)` which accept an ID or a iteration space points and returns `true` if the referred Location exists.
+`LocationType`: A set of points called Locations (see the note below). Locations are associated with `IterationPoints` and unique integer IDs (*Note*: usually through affine isomorphism), not necessarily contiguous. `LocationTypes` specifies the interfaces to refer to `Locations`, usually using `LocationID operator()(...)`, which takes `IterationPoints` and returns Location IDs. The map between IDs and `IterationPoints` is bijective. 
 
 *Note*: The Location concept is not defined explicitly, and in many ways they are never really constructed. A LocationType represents the different entities of grid, for instance an edge, a vertex, and a center of a cell. The Locations are the actual edges, vertices, and centers.
 
-`GridTopology`: A data structure representing the discretized (geometric) domain. A Grid is made of one or more `LocationType`s. The `GridTopology` specifies the maps between Locations in one `LocationType` to Locations in the other `Locationtype`s, using both Location IDs and iteration space points. (*Note*: Not all the mapping are necessary/needed, it depends on the operations requested by the application).
+`GridTopology`: A data structure representing the discretized (geometric) domain. A Grid is made of one or more `LocationType`s. The `GridTopology` specifies the maps between Locations in one `LocationType` to Locations in the other `Locationtype`s, using both Location IDs and `IterationPints`. (*Note*: Not all the mapping are necessary/needed, it depends on the operations requested by the application).
 
-`Grid`: Given size information and `GridTopology`, a `Grid` provides the loop bounds for the executing a computation.
+`Grid`: Given size information and `GridTopology`, a `Grid` provides the loop bounds for the executing a computation on specific `LocationTypes`.
+
+*Note*: For example an iteration on the `LocationType` `edges` has different bounds than one on `vertices`.
 
 `Storage`: An array of values corresponding to Locations of a specific `LocationType`. The values are accessed using the Location IDs.
 
