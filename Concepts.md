@@ -22,19 +22,14 @@
 
 `StorageInfo`: This concept describes the dimensions, alignment and layout of a multidimensional array (the layout is assumed to be affine).
 
-`DataStore`: An multidimensional array of values corresponding to Locations of a specific `LocationType`. The values are accessed using the Location IDs.
+`DataStore`: An multidimensional array of values (*Note*: The values will be associated to locations of a specific location type `data_store` is created for). A `DataStore` is associated to a `StorageInfo` that describe the multidimensional structure, alignment, and layout. A `DataStore` class manages the storage and it's consistency across multiple address spaces (for instance keeping the state of a GPU storage), thus allowing the user to avoid common pitfalls when dealing with synchronization issues and the GridTools library to manage automatically the storage consistency.
 
-`DataStoreField`
+`DataStoreList`: A fixed length cyclic list of `DataStore`s with the same `StorageInfo`. Each element of the list may be referred to as Snapshot. A `StorageList` supports random access to the elements and shift_fwd and shift_bwd operations. A `DataStore` can be seen as a trivial `DataStoreList` with a single element. An element of a `DataStoreList` is also called *Snapshot*, since the concept is often used to keep solution of stencil applications in different time-steps.
+*Note*: `DataStoreList`s are never directly handled by the user. This is an intermediate concept to introduce the `DataStoreField`.
 
-`StorageView`
+`DataStoreField`: A fixed length sequence of `DataStoreList`s or `DataStore`s, all associated to the same `StorageInfo`. Each element of the sequence is also called *component*
 
-`StorageFieldView`
-
-*Note*: The storage does not have to be multidimensional. The offset computation can be delegated to the grid.
-
-`StorageList`: A fixed length cyclic list of storages associated to the same `LocationType`. Each element of the list may be referred to as Snapshot. A `StorageList` supports random access to the elements and shift_fwd and shift_bwd operations
-
-`DataField`: A fixed length list of `StorageList`s. The elements of the list may be referred to as Components (each component, then, may have several snapshots)
+`StorageView`: A `storage_view` class allows to access and modify the elements of a `DataStore` through tuple of indices. A `storage_view` can access the data in a specific address space managed by a `DataStore`. For instance, for a GPU enabled `DataStore`, a `storage_view` can be constructed to access data on the host, and another one to access data from the GPU, but not both simultaneously.
 
 `Extent`: A class matching the Extent concept is specifying the size and shape of a neighborhood
 
