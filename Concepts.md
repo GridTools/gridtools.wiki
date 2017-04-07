@@ -18,7 +18,17 @@
 
 *Note*: For example an iteration on the `LocationType` `edges` has different bounds than one on `vertices`.
 
-`Storage`: An array of values corresponding to Locations of a specific `LocationType`. The values are accessed using the Location IDs.
+`LayoutMap`: A (compile time) sequence of `N` integer values from `-1` to `k <= N-1`. It is used to indicate the order of the dimensions in a affine-layout multidimensional array. A value `j` in position `i` indicates that dimension `i` has the `j`th stride (all ordinals and indices are 0-based) when strides are listed in descending order. A value of `-1` indicates that the dimension has been _killed_. A multidimensional array with a killed dimension is such that the index in the killed dimension is ignored, the stride in the killed dimension is `0`, and the dimension in the killed dimension is undefined ( *Note*: for convenience a value can be set or assumed for ease the algorithm development of abstraction, for instance the dimension can be set to infinity to describe a constant value in the killed dimension).
+
+`StorageInfo`: This concept describes the dimensions, alignment and layout of a multidimensional array (the layout is assumed to be affine).
+
+`DataStore`: An multidimensional array of values corresponding to Locations of a specific `LocationType`. The values are accessed using the Location IDs.
+
+`DataStoreField`
+
+`StorageView`
+
+`StorageFieldView`
 
 *Note*: The storage does not have to be multidimensional. The offset computation can be delegated to the grid.
 
