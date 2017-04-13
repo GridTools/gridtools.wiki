@@ -18,7 +18,9 @@
 
 *Note*: For example an iteration on the `LocationType` `edges` has different bounds than one on `vertices`.
 
-`LayoutMap`: A (compile time) sequence of `N` integer values from `-1` to `k <= N-1`. It is used to indicate the order of the dimensions in a affine-layout multidimensional array. A value `j` in position `i` indicates that dimension `i` has the `j`th stride (all ordinals and indices are 0-based) when strides are listed in descending order. A value of `-1` indicates that the dimension has been _killed_. A multidimensional array with a killed dimension is such that the index in the killed dimension is ignored, the stride in the killed dimension is `0`, and the dimension in the killed dimension is undefined ( *Note*: for convenience a value can be set or assumed for ease the algorithm development of abstraction, for instance the dimension can be set to infinity to describe a constant value in the killed dimension).
+`LayoutMap`: A (compile time) sequence of `N` integer values from `-1` to `k <= N-1`. It is used to indicate the order of the dimensions in a affine-layout multidimensional array. A value `j` in position `i` indicates that dimension `i` has the `j`th stride (all ordinals and indices are 0-based) when strides are listed in descending order. A value of `-1` indicates that the dimension has a special treatment: any index used to access an element in that dimension and any size associated to it is ignored, and the associated stride is `0`. 
+
+*Note* : This can be used to implement logical fields that are constant along certain directions, or to implement lower dimensional arrays that have to be _oriented_ with respect to a coordinate systems. A dimension with `-1` is called either _killed_, _masked_ or _ghost_.
 
 `StorageInfo`: This concept describes the dimensions, alignment and layout of a multidimensional array (the layout is assumed to be affine).
 
