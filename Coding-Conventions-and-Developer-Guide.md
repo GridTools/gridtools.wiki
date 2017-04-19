@@ -139,6 +139,15 @@ public:
 * Pass primitive types (int, double, etc.) by value, unless it is an output parameter of the function.
 * Other input only arguments are passed by const reference, except the argument can be NULL, then a const pointer is used. 
 
+### Error checking and report: Exceptions, Static Asserts and Asserts
+In general, exceptions are used to inform the user/caller that a function cannot be completed for some reason. Assertions are used to check if an invariant, a precondition, or a postcondition is satisfied. Also, exceptions are error conditions that the user may fix. An assert cannot be fixed.
+
+An exception is thrown when an allocation fails, since it signifies the operation cannot be completed, but the user may be able to fix it. An assert is triggered when the internal state of an object is invalid, and from that moment the computation cannot be trusted, the user does no longer control what's going on.
+
+Another difference between asserts and exceptions is that asserts are not active in release mode. So, the errors that are caught with assertions must be ones that can be fixed in the development phase, but they should not occur in production phase, since this would lead to pretty nasty situations.
+
+So, for checking that the data fields are big enough to contain the iteration space an exception is perfect: maybe the user can adjust the sizes somehow. To check that a stencil composition is valid static_asserts is the way to go, but for checking that the pointers in iterate_domain are not null, asserts should be used. Also because, an exceptions would be really of not use for the user who does not know what the internal state of that class should be.
+
 ### Variadic Pack overloads
 * Always constraint the type of the variadic packs (using the is_pack_of SFINAE) passed to an overloaded method:
 ```C++
