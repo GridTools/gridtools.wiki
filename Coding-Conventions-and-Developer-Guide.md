@@ -146,7 +146,7 @@ An exception is thrown when an allocation fails, since it signifies the operatio
 
 Another difference between asserts and exceptions is that asserts are not active in release mode. So, the errors that are caught with assertions must be ones that can be fixed in the development phase, but they should not occur in production phase, since this would lead to pretty nasty situations.
 
-So, for checking that the data fields are big enough to contain the iteration space an exception is perfect: maybe the user can adjust the sizes somehow. To check that a stencil composition is valid static_asserts is the way to go, but for checking that the pointers in iterate_domain are not null, asserts should be used. Also because, an exceptions would be really of not use for the user who does not know what the internal state of that class should be.
+So, for checking that the data fields are big enough to contain the iteration space an exception is perfect: maybe the user can adjust the sizes somehow. To check that a stencil composition is valid `static_asserts` is the way to go, but for checking that the pointers in `iterate_domain` are not null, asserts should be used. Also because, an exceptions would be really of not use for the user who does not know what the internal state of that class should be.
 
 ### Variadic Pack overloads
 * Always constraint the type of the variadic packs (using the is_pack_of SFINAE) passed to an overloaded method:
