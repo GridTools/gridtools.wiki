@@ -139,6 +139,9 @@ public:
 * Pass primitive types (int, double, etc.) by value, unless it is an output parameter of the function.
 * Other input only arguments are passed by const reference, except the argument can be NULL, then a const pointer is used. 
 
+### Move semantics
+Using && and std::forward is only for when the semantics requires it, not for performance reasons. This depends on the width of the application of the functions accepting the values in question. If a function is never called with a non POD there is no need to specify rvalue-references (unless the state of the object include a validity flag that need to reflect that a move operation happened). If a function accepts objects that allocate on the heap, then the move operations can really be beneficial.
+
 ### Error checking and report: Exceptions, Static Asserts and Asserts
 In general, exceptions are used to inform the user/caller that a function cannot be completed for some reason. Assertions are used to check if an invariant, a precondition, or a postcondition is satisfied. Also, exceptions are error conditions that the user may fix. An assert cannot be fixed.
 
