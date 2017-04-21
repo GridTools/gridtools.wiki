@@ -32,9 +32,11 @@ See the [end of this Section for an example](#example).
 
 ### Accessor type
 
-There are two kind of accessors: regular and _global_. Regular
+There are three kinds of accessor: regular, _vector_ and _global_. Regular
 accessors, or simply *accessors*, indicate an access to a
-regular [Data Field](data field) of a grid. *global accessors* indicates that the
+regular [Data Field](data field) of a grid. Vector accessors are used when accessing
+an [Expandable Parameters](expandable parameters data field),
+ *global accessors* indicates that the
 data to be referred does not participate in the iteration and always
 _point_ to a same *read only* datum to be used in the operator.
 
@@ -98,6 +100,7 @@ using name = global_accessor<I>;
   field). By default this value is set to 3. *Note:* _See
   [Advanced Access Specification] For more techniques to access data
   into a data field, especially of there are more that 3 dimensions._
+
 
 ### arg_list
 The `arg_list` is a `using` statement like the following
