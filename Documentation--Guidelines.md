@@ -11,6 +11,7 @@ Each contributor to the documentation should follow the rules listed below
 - When modifying an existing paragraph, the paragraph should *not* be re-indented or re-justified. It may look horrible and nasty, but the diffs would show up much better if the other lines of the paragraph are untouched.
 - The changes should be submitted as PRs to the branch `Documentation` on the main `eth-cscs` GridTools repositories.
 - The editing should follow the rules listed here and the _macros_ listed in the file `defines.md` should be used whenever it is possible.
+- Remember to put a new line at the end of a file (C++-like)
 
 Each Editor should follow the tules listed below
 
