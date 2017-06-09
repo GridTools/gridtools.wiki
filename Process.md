@@ -16,7 +16,7 @@ A sprint is a development phase. It may last between 2 to 4 weeks. During the fi
 A user story is well defined set of development. They are independent among themselves and their development effort should not last more than 1-2 sprints. A product is a set of feature, features are broke down into user stories and user stories are broke down into tasks.
 
 #### working time
-A developer should not be assigned 100% of his working time to develop and review code. A certain percent of working time is needed for administration purpose (including training and holidays), and another percent is granted for him to develop his own ideas and projects related to the CSCS strategy. A 50-60% of development time per sprint is reasonable.
+A developer should not be assigned 100% of his working time to develop and review code. A certain percent of working time is needed for administration purpose (including training and holidays), and another percent is granted for him to develop his own ideas and projects related to the CSCS strategy. A 50-60% of development time per sprint is reasonable. **Bigger review task should be scheduled with a time estimate in the sprint planning.**
 
 #### bug planing
 During a spring few days should be planned for bug fixing activities.
@@ -37,6 +37,9 @@ For a member of the development team, developing code will have the following st
 - ask for reviews and update the implementation accordingly.
 - send the tech spec to the gate keeper and ask permission to commit the code.
 - commit the code when permission is granted.
+
+### API/algorithm/design choice for developer documentation
+Some concepts/implementation choices of the library are difficult to explain in code. Before the implementation is done the developer should write a documentation of the API/algorithm/design choice illustrating the idea (often with pictures). During the implementation the developer might find flaws in his original design, then he should update the documentation to have a clear view if this updated design still fits well in the whole picture. The idea is to prevent accidentally implementing hacks in the design. A good example is the documentation of the splitters. [TODO: The developer documentation should be created.]
 
 ### Technical specification
 
@@ -86,10 +89,11 @@ Important note: In both cases the purpose of "Additional Changes" is not to snea
 
 Once a feature/bug fix is implemented 
 
-1. the developer opens a PR in the main repository and puts the technical specification there
+1. a) the developer **opens a PR** in the main repository, b) puts the **technical specification** there, c) does a **first review** of the changes himself to spot trivial problems (typos, formatting) and d) finally **signs in a comment** that he did his self-review. (This last point is to train us to do this step and not bother the reviewer with two many *stupid* issues.)
 2. [the developer improves the code if needed]
 2. the developer runs the jenkins tests and runs the performance benchmark (mention on github if performance is ok)
 4. the developer assigns a reviewer in jira and moves the task to the "Needs review" column
-5. the reviewer comments on / approves the PR
+5. a) the reviewer comments on / approves the PR
+   b) very small fixes should be addressed by the reviewer (e.g. typos, update of a comment)
 6. the reviewer moves the jira task to "Ready to merge" or "Needs refinement" (goto 2).
-7. the gate keeper ensures that the technical specification is complete, puts the technical specification in the commit message and finally "squash and merge"s the PR
+7. the gate keeper ensures that the technical specification is complete, puts the technical specification in the commit message and finally "squash and merge"s the PR. The gate keeper will inform the developer when his branch will be merged and should be updated to the master. 
