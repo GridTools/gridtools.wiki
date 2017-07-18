@@ -53,10 +53,10 @@ We want to test the performance of both, so we call:
 * **Step 1:** Mount the kesch directory on tmp or any other folder on your local machine. This can be done with following shell script (replace the <USER> placeholder with your username):
 
     ```
-#!/bin/bash
-mkdir /tmp/kesch_fs
-ssh -f <USER>@ela.cscs.ch -L 2223:kesch:22 -N
-sshfs -p 2223 <USER>@localhost:/users/<USER>/ /tmp/kesch_fs/
+    #!/bin/bash
+    mkdir /tmp/kesch_fs
+    ssh -f <USER>@ela.cscs.ch -L 2223:kesch:22 -N
+    sshfs -p 2223 <USER>@localhost:/users/<USER>/ /tmp/kesch_fs/
     ```
 
 * **Step 2:** Go to your gridtools/jenkins directory under `/tmp/kesch_fs/.../gridtools/jenkins`.
