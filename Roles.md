@@ -11,13 +11,13 @@ For GridTools the Product Owner is part of the core team, but has deep knowledge
 The gatekeeper is responsible of the quality of the product. For that reason he grants or denied pull requests made by the developer team. This requires to be enforced, the system should prevent any member of the development team to commit a code unless the gatekeeper had granted access.
 He ensures that the unit and regression tests are running correctly together.
 
-Many of the activities of the Gatekeeper can be automatize, for instance by using comment-triggered automated tests on GitHub and obtaining a green flag from the system.
+Many of the activities of the Gatekeeper can be automatized, for instance by using comment-triggered automated tests on GitHub and obtaining a green flag from the system.
 
 Checklist for the gatekeeper:
 
 1. Is the Technical Specification there and complete? (should already be checked by the reviewer)
 2. Do we need a performance test? This decision should be evaluated already by the reviewer.
-3. When the PR is next in the merge queue: merge with the master and re-run jenkins tests if needed. In case of a merge conflict which is non-trivial to resolve hand it back to the developer.
+3. When the PR is next in the _Ready to Merge_ queue: merge with the master and re-run jenkins tests if needed. In case of a merge conflict which is non-trivial to resolve hand it back to the developer.
 4. Before merging check for some patterns which are easily missed by the reviewers
    - Is the license up-to-date? (Old PRs have a high probability that they have and old license somewhere. Just run the license checker...)
    - Does the PR use the new GT_INTERNAL_ERROR pattern in static asserts?
