@@ -73,6 +73,16 @@ We want to test the performance of both, so we call:
 * **Step 4:** Check each of the svg plots and make sure that the `gridtools` bar is lower or equal than the `reference` bar. If this is not true for one or more of the plots this means that your branch destroyed the performance.
 * **Location of the jenkins launched reference.** If you run the tests via via jenkins you will find the generated plots in `/scratch/jenkins/workspace/GridTools_perftest_PR/gtype/`. There you have to go down the directory tree until you end up in the `gridtools/jenkins` directory where you will find the plots. (Check directories for all combinations of icgrid/strgrid, float/double.)
 
+## Modifying Reference Files
+The script run_all_perf_test.py will generate a new reference file `stencils_strgrid.json` and `stencils_icgrid.json`.
+* Before commit, open it with an editor and add your reasons to modify the reference file to the json node "comments" (replacing previous comment, since it will be kept in history). For example:
+```
+"comments": [
+        "GPU backend introduced the new caches using shared memory. Some stencils improved performace"
+    ],
+```
+* commit and push the reference.
+
 ## Troubleshooting
 If you get strange numbers perform following checks:
 * Make sure CUDA_AUTO_BOOST and the GCLOCK environment vars are set. (CUDA_AUTO_BOOST=0 and GCLOCK=875). Should normally be set by the `env_perftest_kesch.sh` script. So did you execute the script with `./` or `sh ` instead of `source `?
