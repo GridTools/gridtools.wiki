@@ -1,24 +1,37 @@
 # Performance testing
-Before one can merge a pull request the performance has to be validated. **Please don't assume that your changes did not affect the performance (neither negative nor positive).** 
 
-In the gridtools build environment the perf. testing is done with a set of scripts that are executed on kesch. greina is potentially available but the scripts and reference numbers are not up-to-date and it is satisfactory to execute the tests on kesch.
+In the gridtools build environment the performance testing is done with a set of scripts that are executed on kesch.
 
 ## How to test
-* **Step 1:** Go to jenkins and run the following jenkins plans:
+* **Step 1: Reserve the performance test.** As we are relying on different jenkins plans for building and executing you cannot do performance tests in parallel. Therefore you should announce that you reserve the performance test in the slack channel.
+
+* **Step 2: Build the exectuables.** 
+You have 2 options:
+
+    a) Go to your github PR and comment with `perf strgrid` and `perf icgrid`. The jenkins build will be triggered automatically.
+
+    b) Go to jenkins and run the following jenkins plans manually:
     - GridTools_strgrid_PR (http://jenkins-mch.cscs.ch/view/GridTools/job/GridTools_strgrid_PR/)
     - GridTools_icgrid_PR (http://jenkins-mch.cscs.ch/view/GridTools/job/GridTools_icgrid_PR/)
 
-    In order to run the tests just select the "Build with parameters" option from the menu on the left hand side and enter either the name of your branch or the commit hash.
+    In order to run the tests just "Build with parameters" from the menu on the left hand side and enter either the name of your branch or the commit hash.
 
-* **Step 2:** Wait until both of the plans are green. If the compilation or the tests fail don't continue and fix your code first. Otherwise you'll might waste your time because you have to check it again later on. 
+* **Step 3: Wait until both of the plans are green.** If the compilation or the tests fail don't continue and fix your code first. Otherwise you'll might waste your time because you have to check it again later on.
 
-* **Step 3:** SSH to kesch and checkout a clean gridtools build or use a gridtools repo that is up-to-date and has NO modifications in the `jenkins` subdirectory. Go to the `jenkins` subdirectory.
+* **Step 4: Launch the performance test.** Got to github and comment with `launch perftest`. This will trigger the benchmark execution. Wait until finished.
 
-* **Step 4:** In kesch you have to call `module unload Python` first. This is because the perf. test script is loading a different python module that conflicts with the default one.
+* **Step 5: Manually inspect the generated plots.** If you are lucky, your browser will display the plots on jenkins. If not, you need to access the files locally. For more information see [how to check the results](#how-to-check-the-results).
 
-* **Step 5:** Call `source machine_env.sh` and `source env_perftest_kesch.sh`. It might tells you that the machine_env is not found. But no problem since we executed it just before.
+## How to test manually
+* **See Step 1 to Step 3 above**
 
-* **Step 6:** Yeah! Setup is done. So lets fire up the perftest script that offers following config parameters
+* **Step 4:** SSH to kesch and checkout a clean gridtools build or use a gridtools repo that is up-to-date and has NO modifications in the `jenkins` subdirectory. Go to the `jenkins` subdirectory.
+
+* **Step 5:** In kesch you have to call `module unload Python` first. This is because the perf. test script is loading a different python module that conflicts with the default one.
+
+* **Step 6:** Call `source machine_env.sh` and `source env_perftest_kesch.sh`. It might tells you that the machine_env is not found. But no problem since we executed it just before.
+
+* **Step 7:** Yeah! Setup is done. So lets fire up the perftest script that offers following config parameters
     ```
     run_all_perf_test.py [-h] [--jplan JPLAN] [--gtype GTYPE] [--std STD]
     * jplan is the jenkins type (either GridTools_strgrid_PR or GridTools_icgrid_PR)
@@ -31,17 +44,13 @@ We want to test the performance of both, so we call:
     ```
     and after this is done
     ```
-[user@kesch jenkins]$ python run_all_perf_test.py --jplan GridTools_icgrid_PR --gtype icgrid --std cxx11
+[user@kesch jenkins]$ python run_all_perf_test.py --jplan GridTools_icgrid_PR --gtype icgrid
     ```
-* **Step 7:** In Jenkins you have now a few more files and folders. What has to be there is:
+* **Step 8:** In Jenkins you have now a few more files and folders. What has to be there is:
     * strgrid_cpu_double_cxx11/    
     * strgrid_cpu_float_cxx11/     
     * strgrid_gpu_double_cxx11/    
     * strgrid_gpu_float_cxx11/     
-    * strgrid_gpu_float_cxx03/
-    * strgrid_cpu_double_cxx03/
-    * strgrid_cpu_float_cxx03/
-    * strgrid_gpu_double_cxx03/
     * icgrid_gpu_float_cxx11/
     * icgrid_gpu_double_cxx11/
     * icgrid_cpu_float_cxx11/
@@ -62,6 +71,7 @@ We want to test the performance of both, so we call:
 * **Step 2:** Go to your gridtools/jenkins directory under `/tmp/kesch_fs/.../gridtools/jenkins`.
 * **Step 3:** Go to each of the previously listed subdirectories and go to the `perf_vs_reference` folder.
 * **Step 4:** Check each of the svg plots and make sure that the `gridtools` bar is lower or equal than the `reference` bar. If this is not true for one or more of the plots this means that your branch destroyed the performance.
+* **Location of the jenkins launched reference.** If you run the tests via via jenkins you will find the generated plots in `/scratch/jenkins/workspace/GridTools_perftest_PR/gtype/`. There you have to go down the directory tree until you end up in the `gridtools/jenkins` directory where you will find the plots. (Check directories for all combinations of icgrid/strgrid, float/double.)
 
 ## Troubleshooting
 If you get strange numbers perform following checks:
