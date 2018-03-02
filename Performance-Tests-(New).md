@@ -4,6 +4,8 @@ This page is about the new work-in-progress performance test scripts.
 
 ## Prerequisites (Building)
 
+**If you only want to test the script, you can also directly go to the section _Running_, as some executables should be in place alreay.**
+
 * **Step 1: Reserve the performance test.**
 _This requirement is (hopefully) a temporary one until the new jenkins plans are set up._
 As we are relying on different jenkins plans for building and executing you cannot do performance tests in parallel. Therefore you should announce that you reserve the performance test in the slack channel. 
