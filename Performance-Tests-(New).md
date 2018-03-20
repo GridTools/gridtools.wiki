@@ -33,7 +33,7 @@ You have 2 options:
 
 * **Step 3:** Go to the _jenkins_ directory inside any GridTools repository.
 * **Step 4:** Run `./perfdriver.py run -h`, and read the help message:
-```bash
+```
 usage: perfdriver.py run [-h] --runtime {stella,gridtools} --backend
                          {cuda,host} --grid {strgrid,icgrid} --precision
                          {float,double} --domain ISIZE JSIZE KSIZE
@@ -59,7 +59,7 @@ optional arguments:
                         config name, default is machine config
 ```
 * **Step 5:** Run _perfdriver.py_ with the desired arguments, e.g.:
-```bash
+```
 ./perfdriver.py run -r gridtools -b cuda -g strgrid -p double -d 128 128 80 -o perf.json
 ```
 
@@ -123,13 +123,13 @@ optional arguments:
 ### Compare Results
 
 * **Step 1:** run some commands to get some result files, for example if we want to compare GridTools to STELLA:
-```bash
+```
 ./perfdriver.py run -r gridtools -b cuda -g strgrid -p double -d 128 128 80 -o gridtools.json
 ./perfdriver.py run -r stella -b cuda -g strgrid -p double -d 128 128 80 -o stella.json
 ```
 
 * **Step 2:** plot a comparison, run (note that you can add as many input files as you want):
-```bash
+```
 ./perfdriver.py plot compare -i gridtools.json stella.json -o gridtools_vs_stella.svg
 ```
 
