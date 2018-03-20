@@ -33,7 +33,7 @@ You have 2 options:
 
 * **Step 3:** Go to the _jenkins_ directory inside any GridTools repository.
 * **Step 4:** Run `./perfdriver.py run -h`, and read the help message:
-```
+```bash
 usage: perfdriver.py run [-h] --runtime {stella,gridtools} --backend
                          {cuda,host} --grid {strgrid,icgrid} --precision
                          {float,double} --domain ISIZE JSIZE KSIZE
@@ -53,17 +53,18 @@ optional arguments:
                         domain size (excluding halo)
   --runs RUNS           number of runs to do for each stencil
   --output OUTPUT, -o OUTPUT
-                        output file, should be .json
+                        output file path, extension .json is added if not
+                        given
   --config CONFIG, -c CONFIG
                         config name, default is machine config
 ```
 * **Step 5:** Run _perfdriver.py_ with the desired arguments, e.g.:
-```
+```bash
 ./perfdriver.py run -r gridtools -b cuda -g strgrid -p double -d 128 128 80 -o perf.json
 ```
 
 * **Step 6:** Check the result file, `cat perf.json`, should look similar to:
-```
+```json
 {
     "config": {
         "configname": "kesch",
@@ -122,14 +123,14 @@ optional arguments:
 ### Compare Results
 
 * **Step 1:** run some commands to get some result files, for example if we want to compare GridTools to STELLA:
-```
+```bash
 ./perfdriver.py run -r gridtools -b cuda -g strgrid -p double -d 128 128 80 -o gridtools.json
 ./perfdriver.py run -r stella -b cuda -g strgrid -p double -d 128 128 80 -o stella.json
 ```
 
 * **Step 2:** plot a comparison, run (note that you can add as many input files as you want):
-```
-./perfdriver.py plot -m compare -i gridtools.json stella.json -o gridtools_vs_stella.svg
+```bash
+./perfdriver.py plot compare -i gridtools.json stella.json -o gridtools_vs_stella.svg
 ```
 
 ## Tips & Tricks
@@ -137,7 +138,7 @@ optional arguments:
 * **Verbose output:** use the `-v` flag to increase verbosity. I.e., use`./perfdriver.py -v [...]` to activate some info messages, `./perfdriver.py -vv [...]` to get quite verbose debugging output. The verbose output includes config information, generated SLURM sbatch files, job polling output returned from sacct, full job output etc.
 
 * **Inspect results in Python interpreter:** you can just start a python interpreter (just type `python` in your console) and inspect a result file interactively. For example creating a pandas dataframe:
-```
+```python
 >>> from perftest import result
 >>> r_gt = result.load('gridtools.json')
 >>> r_st = result.load('stella.json')
@@ -158,7 +159,7 @@ advection pd bott                 stella
 dtype: object
 ```
 * **Run whatever you want:** you can also run your own executable or any commands using the perftest scripts. E.g. in the Python interpreter:
-```
+```python
 >>> from perftest import runtools
 >>> runtools.run(['echo Hello this world!', 'echo Hello the other world'])
 ['Hello this world!\n', 'Hello the other world\n']
