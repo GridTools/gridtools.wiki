@@ -244,7 +244,7 @@ will be placed in interval_metafunctions.h
 
 ## Documentation
 
-We document code using Doxygen. The documentation is organized by groups. A group will result in the final documentation as a `Module` or a `Sub-Module`. Let's look at an example. The file selected for this example is `stencil-composition/expressions/expressions.hpp`. This file will define a sub-group of the `stencil-composition` group, so after having said that the content is part of the stencil composition group, we can define (we can use `\ingroup` if the group is defined somewhere else) the group for expressions and declare that the whole thing belong there. Notice the double `@}` at the end since we need to say that we need to close the documentation for both groups.
+We document code using Doxygen. The documentation is organized by groups. In Doxygen, groups can be arbitrarily nested, so a group can be defined inside another one. A top-level group will result in the final documentation as a `Module`, while the nested groups as sub-modules (the itemized list will be indented consequently). Let's look at an example. The file selected for this example is `stencil-composition/expressions/expressions.hpp`. 
 
 ```C++
 namespace gridtools {
@@ -265,6 +265,7 @@ namespace gridtools {
     /** @} */
 } // namespace gridtools
 ```
+This file will define a sub-group of the `stencil-composition` group, so after having said that the content is part of the stencil composition group, we can define (we can use `\ingroup` if the group is defined somewhere else) the group for expressions and declare that the whole thing belong there. Notice the double `@}` at the end since we need to say that we need to close the documentation for both groups.
 
 Remember to put enclose the documentation of your classes in the right group. Usually this is done by using the `\ingroup` command followed by `@{` at the beginning of the file after the `gridtools` namespace declaration, and by using the `@}` command at the end before closing the `gristools` namespace declaration.
 
