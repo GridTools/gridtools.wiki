@@ -265,9 +265,12 @@ namespace gridtools {
     /** @} */
 } // namespace gridtools
 ```
+
 Remember to put enclose the documentation of your classes in the right group. Usually this is done by using the `\ingroup` command followed by `@{` at the beginning of the file after the `gridtools` namespace declaration, and by using the `@}` command at the end before closing the `gristools` namespace declaration.
 
-Remember to use `\param` and `\tparam` to document the arguments of a function. When the argument name is unnamed, it may be tricky to get Doxygen to not complain about it. I found out that sometime a `*` in place of the argument name works, but other times a generic `x` works.
+For the `common` folder the situation is slightly different, since it contains different utilities needed by the rest of the code. There we will have a `Common` group, in which each utility is a `\section`. Generic metafunctions are a sub-group, in which each facility is a section.
+
+Remember to use `\param` for regular parameter, `\tparam` for template parameters, and `\return` for the returned value if not `void`, to document the arguments of a function. When the argument name is unnamed, it may be tricky to get Doxygen to not complain about it. I found out that sometime a `*` in place of the argument name works, but other times a generic `x` works.
 
 Below is an example 
 ```C++
@@ -294,6 +297,8 @@ Below is an example
         static int do_smething(MssLocalDomainArray& local_domain_lists, const Coords& coords, const int block_idx, const int block_idy) :
              {...}
 ```
+
+We are not enforcing the use of `\` or `@` for the commands. Some commands requires `@`, like `@{` and `@}`, but others can use both. While the `\` because is less dense, code readability is not impacted by this choice and could be left to the personal taste of the developer.
 
 ## Git & Code Review
 
