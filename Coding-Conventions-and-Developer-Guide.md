@@ -300,6 +300,9 @@ Below is an example
 
 We are not enforcing the use of `\` or `@` for the commands. Some commands requires `@`, like `@{` and `@}`, but others can use both. While the `\` because is less dense, code readability is not impacted by this choice and could be left to the personal taste of the developer.
 
+### Code comments
+For other comments that are not meant to be parsed by Doxygen, it is important to document non-obvious statements and algorithms. For instance, when calling a meta-function fo iterate over a sequence of types, it would be useful to document why that iteration happen, since the documentation of the meta-function is usually too generic to be applied to the particular use. The programmer should then describe the objective of the function (this should be done at the Doxygen level), plus any intermediate step that may help a future reader to understand the code.
+
 ## Git & Code Review
 
 * Create one branch per functionality. Avoid personal branches that mix multiple functionality and keep growing. 
