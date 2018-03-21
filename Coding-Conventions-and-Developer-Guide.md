@@ -268,7 +268,7 @@ namespace gridtools {
 
 Remember to put enclose the documentation of your classes in the right group. Usually this is done by using the `\ingroup` command followed by `@{` at the beginning of the file after the `gridtools` namespace declaration, and by using the `@}` command at the end before closing the `gristools` namespace declaration.
 
-For the `common` folder the situation is slightly different, since it contains different utilities needed by the rest of the code. There we will have a `Common` group, in which each utility is a `\section`. Generic metafunctions are a sub-group, in which each facility is a section.
+For the `common` folder the situation is slightly different, since it contains different utilities needed by the rest of the code. There we will have a `Common` group, in which each utility is put in a separate `\defgroup`.
 
 Remember to use `\param` for regular parameter, `\tparam` for template parameters, and `\return` for the returned value if not `void`, to document the arguments of a function. When the argument name is unnamed, it may be tricky to get Doxygen to not complain about it. I found out that sometime a `*` in place of the argument name works, but other times a generic `x` works.
 
