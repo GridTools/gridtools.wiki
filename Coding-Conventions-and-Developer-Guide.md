@@ -303,6 +303,14 @@ Below is an example
 
 We are not enforcing the use of `\` or `@` for the commands. Some commands requires `@`, like `@{` and `@}`, but others can use both. While the `\` because is less dense, code readability is not impacted by this choice and could be left to the personal taste of the developer.
 
+If there are several specializations of a template, for instance in a recursive template pattern, a specialization with obvious role can be left out of Doxygen documentation by putting the following
+
+```C++
+/// \private
+```
+
+In place of the usual Doxygen documentation.
+
 To make the Doxygen documentation you need `doxygen` and `dot` available and you need to run `make doc` from the `build` folder. 
 
 ### Code comments
