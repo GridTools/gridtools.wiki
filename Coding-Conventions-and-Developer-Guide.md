@@ -244,7 +244,7 @@ will be placed in interval_metafunctions.h
 
 ## Documentation
 
-We document code using Doxygen. The documentation is organized by groups. In Doxygen, groups can be arbitrarily nested, so a group can be defined inside another one. A top-level group will result in the final documentation as a `Module`, while the nested groups as sub-modules (the itemized list will be indented consequently). Let's look at an example. The file selected for this example is `stencil-composition/expressions/expressions.hpp`. 
+We document code using Doxygen. The documentation is organized by groups. In Doxygen, groups can be arbitrarily nested, so a group can be defined inside another one. A top-level group will result in the final documentation as a `Module`, while the nested groups as sub-modules (the itemized list will be indented consequently). Let's look at an example. The file selected for this example is `stencil-composition/expressions/expressions.hpp`.
 
 ```C++
 namespace gridtools {
@@ -271,7 +271,7 @@ Remember to put enclose the documentation of your classes in the right group. Us
 
 For the `common` folder the situation is slightly different, since it contains different utilities needed by the rest of the code. There we will have a `Common` group, in which each utility is put in a separate `\defgroup`.
 
-``
+As a rule, if you are developing a new module, you should do the proper sectioning. If you are modifying a file that does not have a section, you are not supposed to add sectioning. The rule is to not make the documentation worse than what it is.
 
 Remember to use `\param` for regular parameter, `\tparam` for template parameters, and `\return` for the returned value if not `void`, to document the arguments of a function. When the argument name is unnamed, it may be tricky to get Doxygen to not complain about it. I found out that sometime a `*` in place of the argument name works, but other times a generic `x` works.
 
