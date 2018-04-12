@@ -1,6 +1,4 @@
-# Performance Testing (New, WIP)
-
-This page is about the new work-in-progress performance test scripts.
+# Performance Testing
 
 ## Automatic Performance Tests (On Jenkins)
 
