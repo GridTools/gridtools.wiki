@@ -7,7 +7,7 @@ He does not plan user stories to be developed, the team knows better its capacit
 
 For GridTools the Product Owner is part of the core team, but has deep knowledge of the domain and is in close contact with the users of the libraries.
 
-### Gatekeeper / Test manager
+### Gatekeeper
 See [[Gatekeeper]]
 
 ### Scrum master
