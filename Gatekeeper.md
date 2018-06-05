@@ -5,7 +5,7 @@ The gatekeeper is responsible for the quality of the product. For that reason he
 ### Summary
 1. technical specification?
 2. branch up-to-date with master?
-3. all tests passed? perftest needed?
+3. strgrid + icgrid passed? perftest needed?
 4. check for violations of some patterns: clang-format, License up-to-date
 5. "Squash merge" with TS as commit message
 
