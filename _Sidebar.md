@@ -5,6 +5,8 @@
 
 [[Performance tests]]
 
+[[Running MPI google tests]]
+
 [[Git Hooks]]
 
 
