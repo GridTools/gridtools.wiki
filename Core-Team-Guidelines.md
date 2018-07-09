@@ -3,5 +3,3 @@ We divide the guidelines in [[Roles]] and [[Process]]. Tools are mentioned in th
 - [[Roles]]
 
 - [[Process]]
-
-- [[Tools]]
