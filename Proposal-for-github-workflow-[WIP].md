@@ -23,3 +23,20 @@ We add a second project "Backlog" to manage the backlog. As a starting point for
 
 ## How to manage story points:
 Labels are created with `SP: X` where X = 1 to 8 (tasks with more story points can be considered too big). These labels show up in the project board.
+
+# Managing issues
+Hannes' opinion: I recently saw some github repositories which use a nice set of orthogonal sets of labels and grouping each set by using the color + category label. (Unfortunately I cannot find a good one atm.) 
+
+New issues should be triaged by one of the developers by labeling them with `category: bug`, `category: feature request` or `category: question`.
+
+(numbers are just examples)
+
+All new `bug`s should be discussed on the next sprint planning and moved in the sprint as soon as possible and moved to the backlog. If the bugs are there for more than 4 sprints (without going in the backlog) they should probably be closed or archived.
+
+`feature request`s should be discussed when appropriate. They should be considered for closed (denied) or archived after 2 sprints if they don't manage to go into the backlog.
+
+`questions` should be answered and closed after maximum one sprint (as part of the sprint closing).
+
+(optional: An additional set of labels could be introduced to classify severity `severity: high`, `severity: normal`, `severity: low`)
+
+Additionally I would propose to add labels for the modules which are affected by the issue: `module: stencil-composition`, etc.
