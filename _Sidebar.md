@@ -1,7 +1,12 @@
 ### Developer's guide
+[Coding Conventions](Coding-Conventions-and-Developer-Guide)
+
+[[Documentation Guidelines]]
+
 [[Performance tests]]
 
-[Coding-Conventions](Coding-Conventions-and-Developer-Guide)
+[[Git Hooks]]
+
 
 ### SCRUM workflow
 [[Core Team Guidelines]]
