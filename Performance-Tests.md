@@ -1,5 +1,7 @@
 # Performance Testing
 
+github trigger phrase: **do perftest**
+
 ## Automatic Performance Tests (On Jenkins)
 
 **If you only want to test the script, you can also directly go to the section _Running_, as some executables should be in place alreay.**
