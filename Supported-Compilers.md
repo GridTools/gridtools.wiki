@@ -14,3 +14,5 @@
 | Compiler | Target | Date and Tester | Comments
 | --- | --- | --- | --- |
 | NVCC 9.2 and 10.0 with GNU 7.3.0 | cuda | 2018-10-16 | structured grids working with [PR #1050](https://github.com/eth-cscs/gridtools/pull/1050)
+| GCC 8.2.1 | x86 | 2018-10-16 (lm) | structured grids working with [d2edb9fd0]
+
