@@ -1,0 +1,16 @@
+## Officially supported (CI tested, as of 2018-10-16)
+
+| Compiler | Target | Tested on |
+| --- | --- | --- |
+| NVCC 9.1 with GNU 5.3 | cuda | Piz Daint |
+| NVCC 9.1 with Clang 3.8.1 | cuda | Piz Daint |
+| GNU 7.1.0 | x86, mc | Piz Daint |
+| Clang 5.0.0 | x86, mc | Piz Daint |
+| NVCC 8.0 with GNU 5.4.0 | cuda | Piz Kesch |
+| Intel 18.0.2 | x86, mc | Grand Tave |
+
+## Manually tested
+
+| Compiler | Target | Date and Tester | Comments
+| --- | --- | --- | --- |
+| NVCC 9.2 and 10.0 with GNU 7.3.0 | cuda | 2018-10-16 | structured grids working with [PR #1050](https://github.com/eth-cscs/gridtools/pull/1050)
