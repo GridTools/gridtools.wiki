@@ -13,6 +13,11 @@
 
 | Compiler | Target | Date and Tester | Comments
 | --- | --- | --- | --- |
-| NVCC 9.2 and 10.0 with GNU 7.3.0 | cuda | 2018-10-16 | structured grids working with [PR #1050](https://github.com/eth-cscs/gridtools/pull/1050)
+| NVCC 9.2 and 10.0 with GNU 7.3.0 | cuda | 2018-10-16 (havogt) | structured grids working with [PR #1050](https://github.com/eth-cscs/gridtools/pull/1050)
 | GCC 8.2.1 | x86 | 2018-10-16 (lm) | structured grids working with [d2edb9fd0]
 
+## Buggy compilers (no workarounds implemented)
+
+| Compiler | Target | Date and Tester | Comments
+| --- | --- | --- | --- |
+| NVCC <= 9.1 with GNU 6.x | cuda | 2018-10-16 (Hannes) | similar to [this tuple bug](https://devtalk.nvidia.com/default/topic/1028112/cuda-setup-and-installation/nvcc-bug-related-to-gcc-6-lt-tuple-gt-header-/)
