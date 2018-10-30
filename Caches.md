@@ -120,7 +120,7 @@ backward execution policy.
 domain of the EP flush cache is at least as large as the extent towards the inner domain
 of the BP fill cache. Let's assume forward execution policy for EP flush and backward
 execution policy for BP fill. Let the extent in the forward stage be
-`extent<0, 0, 0, 0, FL, FU>` and in the backward stage be `extent<0, 0, 0, 0, BL, BU>`.
+`extent<0, 0, 0, 0, -FL, FU>` and in the backward stage be `extent<0, 0, 0, 0, -BL, BU>`.
 In this case you must make sure that `FL >= BL`, otherwise the BP fill may not be fed
 with enough data. Note that this restriction only holds towards the inner domain; no
 restrictions are needed for `FU` and `BU`. **weird**
