@@ -114,7 +114,17 @@ traversing in the opposit direction.
 Example: Use EP flush with forward execution policy, and reload with BP fill backward
 execution policy.
 
-**This is weird! Probably the user should give us the level (not interval!).
+*Caution*: In the use case above, you *must* make sure that the extent towards the inner
+domain of the EP flush cache is at least as large as the extent towards the inner domain
+of the BP fill cache. Let's assume forward execution policy for EP flush and backward
+execution policy for BP fill. Let the extent in the forward stage be
+`extent<0, 0, 0, 0, FL, FU>` and in the backward stage be `extent<0, 0, 0, 0, BL, BU>`.
+In this case you must make sure that `FL >= BL`, otherwise the BP fill may not be fed
+with enough data. Note that this restriction only holds towards the inner domain; no
+restrictions are needed for `FU` and `BU`.
+
+**This is weird! Probably the user should give us the level (not interval!) or the 
+flush/fill interval.
 Elsewise we should specify that the user *must* use a storage that is large enough to
 hold... what? Probably at least the lowest level should be in domain? Then the lower
 part of the ring buffer is uninitalized. But then again, the user must check all
