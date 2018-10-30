@@ -3,8 +3,8 @@
 A k-Cache is a ring buffer that keeps the vertical neighbors of a grid point
 in registers. K-Caches can only be created for temporaries (`tmp_arg`).
 
-A k-Cache is described by its policy (`local`, `fill`, `flush`, `bpfill` or
-`epflush`) and its attached placeholder which must be a `tmp_arg`.
+A k-Cache is described by its policy (`local`, `fill`, `flush`, `fill_and_flush`,
+`bpfill`, `epflush`) and its attached placeholder.
 
 K-Caches *must not* be used with parallel execution policy. All the following
 is written with respect to `forward` execution policy, but behaves accordingly
@@ -20,16 +20,16 @@ temporary!
 The buffer is *uninitialized*, results are *discarded*.
 
 This cache should be used for temporary results that are only relevant during
-one multistage.
+one multistage. It doesn't make sense to use a non-temporary for this.
 
 Note that a placeholder can only be attached to a k-cache with local policy
 if it has a strict vertial access pattern (`extent<0, 0, 0, 0, KMinus, KPlus>`).
 
 ### Fill policy
 
-Temporaries attached to a k-cache with fill policy use a ring buffer to cache
-read-accesses to a temporary during one multistage. In each k-iteration, the
-buffer is filled with the corresponding data from the attached temporary.
+Storages attached to a k-cache with fill policy use a ring buffer to cache
+read-accesses from a storage during one multistage. In each k-iteration, the
+buffer is filled with the corresponding data from the attached storage.
 You *must not* write to the buffers.
 
 This policy cache should be used to cache read accesses with vertical extent.
@@ -66,9 +66,9 @@ are guaranteed for such errors (you may want to disable k-caches to check this).
 
 ### Flush policy
 
-Temporaries attached to a k-cache with flush policy use a ring buffer to avoid
+Storages attached to a k-cache with flush policy use a ring buffer to avoid
 writes to memory during one multistage. The buffer is *uninitialized*, but data
-is kept in cache as long as data is within the extent of the temporary. Data is
+is kept in cache as long as data is within the extent of the storage. Data is
 written back and can be reused in the next multistage.
 
 You are not allowed to read or write data with horizontal offsets (you must only
@@ -97,7 +97,7 @@ struct A {
 };
 ```
 
-If `tmp` is a temporary attached to a k-cache, you must make sure that the accesses
+If `tmp` is a storage attached to a k-cache, you must make sure that the accesses
 to `tmp(k - 2)` and `tmp(k - 1)` are not out of bounds for the highest level. Be
 aware that no diagnostics are guaranteed for such errors (you may want to disable
 k-caches to check this).
@@ -125,17 +125,17 @@ In this case you must make sure that `FL >= BL`, otherwise the BP fill may not b
 with enough data. Note that this restriction only holds towards the inner domain; no
 restrictions are needed for `FU` and `BU`. **weird**
 
-**Addressing two weird things**: Probably the user should give us the
-* fill/flush level (e.g., `KMaximumCenter`): When k-iteration is at `KMaximumCenter`, we
-  flush the whole extent (if `extent<0, 0, 0, 0, -2, 2>`, we flush `<KMaximumMinus2,
+**Addressing two weird things**: Probably the user should give us
+* the fill/flush level (e.g., `KMaximumCenter`): When k-iteration is at `KMaximumCenter`,
+  we flush the whole extent (if `extent<0, 0, 0, 0, -2, 2>`, we flush `<KMaximumMinus2,
   KMaximumPlus2>`), or
 * the fill/flush interval (e.g., `Interval<KMaximumMinus4, KMaximumPlus2>`): If
   `extent<0, 0, 0, 0, -2, 2>`, we flush `KMaximumMinus4` when k-iteration is at
   `KMaximumMinus2`, we flush `KMaximumMinus3`, when k-iteration is at `KMaximumMinus1`,
   and we flush `<KMaximumMinus2, KMaximumPlus2>` when k-iteration is at `KMaximumCenter`,
   or
-* the level where fill/flush starts (e.g., `KMaximumMinus4`): Same outcome as above, except
-  that we fill/flush until either the end of storage, or until the end of the k-loop.
+* the level where fill/flush starts/ends (e.g., `KMaximumMinus4`): Same outcome as above,
+  except that we flush until either the end of storage, or until the end of the k-loop.
 
 Actually, we probably don't even need fill *and* BP fill, because "fill" could be the
 default behavior of BP fill.
@@ -150,3 +150,15 @@ k-cache, only parts (or even none) of the ring buffer is flushed **weird**.
 A usecase is described in BP fill policy.
 
 **This is weird! Probably the user should give us the level. See above.**
+
+### Fill and flush policy
+
+The fill and flush policy is a combination of the fill policy and the flush policy. The
+ring buffer is *initialized* with data from the attached storage and data is written
+back when they are written back to the storage. Data can be reused in the next multistage.
+
+You are not allowed to read or write with horizontal offsets (you must only access
+`tmp(0, 0, koffset)`.
+
+You must take care that the storage attached to the cache is large enough to
+hold all "reads" and "writes" in your code (see flush policy).
