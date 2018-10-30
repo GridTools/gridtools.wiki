@@ -123,14 +123,10 @@ In this case you must make sure that `FL >= BL`, otherwise the BP fill may not b
 with enough data. Note that this restriction only holds towards the inner domain; no
 restrictions are needed for `FU` and `BU`.
 
-**This is weird! Probably the user should give us the level (not interval!) or the 
-flush/fill interval.
-Elsewise we should specify that the user *must* use a storage that is large enough to
-hold... what? Probably at least the lowest level should be in domain? Then the lower
-part of the ring buffer is uninitalized. But then again, the user must check all
-stages in the multistage and he must verify that the lower bound of the lowest
-Do-Method is within his storage, and even worse, he must also check that outcomes
-correspond to the EP flush cache, which becomes a mess when checking fused/non-fused...**
+**This is weird! Probably the user should give us the fill/flush-level or the fill/flush
+interval (e.g., Interval<KMaximumMinus2, KMaximumPlus2>). In the latter case this
+would also solve the problem mentioned in the previous section because bpfill/epflush would
+not consider the extents, but an interval which should be the same in epflush/bpfill.**
 
 ### EP flush policy (End-Point flush)
 
