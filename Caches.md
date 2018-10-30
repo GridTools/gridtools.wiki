@@ -38,7 +38,7 @@ to cache the read from `tmp(k)` and reuse it in the next iteration as
 `tmp(k - 1`).
 
 Note that you may also access data with horizontal offsets (e.g, `tmp(i - 1)`),
-but you must take into account performance degredation. **We could also forbid
+but you must take into account performance degradation. **We could also forbid
 this.**
 
 You must take care that the storage attached to the cache is large enough to
