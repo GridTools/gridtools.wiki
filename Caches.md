@@ -137,6 +137,9 @@ restrictions are needed for `FU` and `BU`. **weird**
 * the level where fill/flush starts (e.g., `KMaximumMinus4`): Same outcome as above, except
   that we fill/flush until either the end of storage, or until the end of the k-loop.
 
+Actually, we probably don't even need fill *and* BP fill, because "fill" could be the
+default behavior of BP fill.
+
 ### EP flush policy (End-Point flush)
 
 The EP flush policy behaves similarly as the flush policy, but the ring buffer is
