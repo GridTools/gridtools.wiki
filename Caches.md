@@ -162,3 +162,42 @@ You are not allowed to read or write with horizontal offsets (you must only acce
 
 You must take care that the storage attached to the cache is large enough to
 hold all "reads" and "writes" in your code (see flush policy).
+
+
+### Proposal
+
+```
+define_caches(
+    cache<K, Fill>(p0()),
+    cache<K, Fill, Flush>(p1()),
+    cache<K, Fill_<KMaximumMinus2, KMaximumPlus2>>(p2()),
+    cache<K, Fill_<KMiminumCenter, KMinimumPlus2>,
+             Flush_<KMaximumMinus2, KMaximumPlus2>>(p3()),
+    cache<K, Fill, Flush_<KMaximumMinus2, KMaximumCenter>(p4()));
+```
+
+This does not work because levels are limited by OffsetLimit. So probably we should use
+center + offsets. Note that this definition is completely different and supports a
+different set of fills and flushes.
+
+```
+define_caches(
+    cache<K, Fill>(p0()),
+    cache<K, Fill, Flush>(p1()),
+    cache<K, Fill_<KMaximumCenter, -2, 2>>(p2()),
+    cache<K, Fill_<KMinimumCenter, 0, 2>, Flush_<KMaximumCenter, -2, 2>>(p3()),
+    cache<K, Fill, Flush_<KMaximumCenter, -2, 2>(p4()));
+```
+
+`Fill`  respectively `flush` correspond to todays fill and flush policies: Everything in
+the extents is filled and flushed. Fill and Flush can also be used together, which
+corresponds to fill and flush policy.
+
+You can create a EP flush policy by passing the interval that needs to be flushed to
+`Flush_`. Flushing will start as soon as the first element of the ring buffer leaves the
+buffer. Similarly you can define an EP fill policy by using `Fill_` by defining the
+interval that needs to be filled.
+
+You *must not* use more than one `Fill_` (or `Fill`) and not more than one `Flush_` (or
+`Flush`) policy in one cache. Otherwise they can be mixed arbitrarly (e.g., one `Fill`
+and one `Flush_`, or one `Fill` and one `Flush`).
