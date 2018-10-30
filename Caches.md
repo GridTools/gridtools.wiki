@@ -1,7 +1,7 @@
 ## K-Caches
 
 A k-Cache is a ring buffer that keeps the vertical neighbors of a grid point
-in memory. K-Caches can only be created for temporaries (`tmp_arg`).
+in registers. K-Caches can only be created for temporaries (`tmp_arg`).
 
 A k-Cache is described by its policy (`local`, `fill`, `flush`, `bpfill` or
 `epflush`) and its attached placeholder which must be a `tmp_arg`.
@@ -35,7 +35,7 @@ You *must not* write to the buffers.
 This policy cache should be used to cache read accesses with vertical extent.
 Say each layer reads data from `tmp(k - 1)` and `tmp(k)`, a k-cache allows us
 to cache the read from `tmp(k)` and reuse it in the next iteration as
-`tmp(k - 1`).
+`tmp(k - 1)`.
 
 Note that you may also access data with horizontal offsets (e.g, `tmp(i - 1)`),
 but you must take into account performance degradation. **We could also forbid
