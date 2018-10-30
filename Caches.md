@@ -125,8 +125,7 @@ In this case you must make sure that `FL >= BL`, otherwise the BP fill may not b
 with enough data. Note that this restriction only holds towards the inner domain; no
 restrictions are needed for `FU` and `BU`. **weird**
 
-**
-Addressing two weird things: Probably the user should give us the 
+**Addressing two weird things**: Probably the user should give us the
 * fill/flush level (e.g., `KMaximumCenter`): When k-iteration is at `KMaximumCenter`, we
   flush the whole extent (if `extent<0, 0, 0, 0, -2, 2>`, we flush `<KMaximumMinus2,
   KMaximumPlus2>`), or
@@ -137,7 +136,6 @@ Addressing two weird things: Probably the user should give us the
   or
 * the level where fill/flush starts (e.g., `KMaximumMinus4`): Same outcome as above, except
   that we fill/flush until either the end of storage, or until the end of the k-loop.
-**
 
 ### EP flush policy (End-Point flush)
 
