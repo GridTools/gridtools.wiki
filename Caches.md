@@ -10,6 +10,8 @@ K-Caches *must not* be used with parallel execution policy. All the following
 is written with respect to `forward` execution policy, but behaves accordingly
 for `backward` execution policy.
 
+Within all k-caches you must not use horizontal extents (e.g., `tmp(i - 1)`).
+
 ### Local policy
 
 Temporaries attached to a k-cache with local policy are completely replaced
@@ -36,10 +38,6 @@ This policy cache should be used to cache read accesses with vertical extent.
 Say each layer reads data from `tmp(k - 1)` and `tmp(k)`, a k-cache allows us
 to cache the read from `tmp(k)` and reuse it in the next iteration as
 `tmp(k - 1)`.
-
-Note that you may also access data with horizontal offsets (e.g, `tmp(i - 1)`),
-but you must take into account performance degradation. **We could also forbid
-this.**
 
 You must take care that the storage attached to the cache is large enough to
 serve all "reads" in your code:
@@ -70,9 +68,6 @@ Storages attached to a k-cache with flush policy use a ring buffer to avoid
 writes to memory during one multistage. The buffer is *uninitialized*, but data
 is kept in cache as long as data is within the extent of the storage. Data is
 written back and can be reused in the next multistage.
-
-You are not allowed to read or write data with horizontal offsets (you must only
-access `tmp(0, 0, koffset)`).
 
 This cache policy should be used to cache write accesses with vertical extent.
 Say each layer writes data to `tmp(k)` and reads data from `tmp(k - 1)`, then a
@@ -157,9 +152,6 @@ The fill and flush policy is a combination of the fill policy and the flush poli
 ring buffer is *initialized* with data from the attached storage and data is written
 back when they are written back to the storage. Data can be reused in the next multistage.
 
-You are not allowed to read or write with horizontal offsets (you must only access
-`tmp(0, 0, koffset)`.
-
 You must take care that the storage attached to the cache is large enough to
 hold all "reads" and "writes" in your code (see flush policy).
 
@@ -201,3 +193,6 @@ interval that needs to be filled.
 You *must not* use more than one `Fill_` (or `Fill`) and not more than one `Flush_` (or
 `Flush`) policy in one cache. Otherwise they can be mixed arbitrarly (e.g., one `Fill`
 and one `Flush_`, or one `Fill` and one `Flush`).
+
+I think that `Fill_` must always come before `Flush_` (the level must be lower) and there
+is at most one `Fill_` and at most one `Flush_` per placeholder per multistage.
