@@ -11,6 +11,8 @@
 
 [[Git Hooks]]
 
+[[CTest]]
+
 
 ### SCRUM workflow
 [[Core Team Guidelines]]
