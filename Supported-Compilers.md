@@ -21,3 +21,4 @@
 | Compiler | Target | Date and Tester | Comments
 | --- | --- | --- | --- |
 | NVCC <= 9.1 with GNU 6.x | cuda | 2018-10-16 (Hannes) | similar to [this tuple bug](https://devtalk.nvidia.com/default/topic/1028112/cuda-setup-and-installation/nvcc-bug-related-to-gcc-6-lt-tuple-gt-header-/)
+| PGI 18.5 | x86 | 2018-12-06 (havogt) | on daint, no effort to fix compilation
