@@ -14,7 +14,7 @@
 | Compiler | Target | Date and Tester | Comments
 | --- | --- | --- | --- |
 | NVCC 9.2 and 10.0 with GNU 7.3.0 | cuda | 2018-12-06 (havogt) | 
-| GCC 8.2.1 | x86 | 2018-10-16 (lm) | structured grids working with [d2edb9fd0]
+| GCC 8.2.1 | x86, mc | 2018-10-16 (lm) | structured grids working with [d3a5dda]
 | Clang 7.0.1 | x86, mc | 2019-02-11 (havogt) | 
 
 ## Buggy compilers (no workarounds implemented)
