@@ -1,8 +1,6 @@
-GridTools doesn't have a fixed release cycle, but will release important patches and new features as they become available.
+GridTools doesn't have a fixed release cycle, but will release important patches and new features as they become available. GridTools uses [semantic versioning](https://semver.org/). TODO define public API.
 
-We use the following version scheme: X.Y.Z, where X=major, Y=minor and Z=patch as usual. Patch versions are backward-compatible while minor versions might break public API, i.e. this is not semantic versioning. Bug fixes might be ported back to a older minor release versions, if simple, but there is not guarantee.
-
-## Minor releases
+## Release
 
 The following describes the steps for making a GridTools major or minor release, patch releases are described afterwards.
 
@@ -15,7 +13,7 @@ The following describes the steps for making a GridTools major or minor release,
 7. Update the CMake version number in the `master` branch to the next minor release.
 
 
-## Patch releases
+## Patch release
 
 The following describes the steps for making a patch release.
 1. Cherry-pick a bugfix to the branch `branch_vX.Y` from which a patch release should be made.
