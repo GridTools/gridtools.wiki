@@ -1,4 +1,4 @@
-# The grid tools library
+# GridTools
 
 For a reference on the concepts page: [Concepts](wiki/Concepts)
 
