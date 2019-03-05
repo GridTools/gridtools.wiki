@@ -7,14 +7,8 @@
 
 [[Performance tests]]
 
-[[Running MPI google tests]]
-
 [[Git Hooks]]
 
 [[CTest]]
-
-
-### SCRUM workflow
-[[Core Team Guidelines]]
 
 [[Gatekeeper]]
