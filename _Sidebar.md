@@ -12,3 +12,5 @@
 [[CTest]]
 
 [[Gatekeeper]]
+
+[[Release process]]
