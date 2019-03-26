@@ -8,7 +8,7 @@
 * Object names are lowercase and each word is split with an underscore (`class_name`)
 * Template arguments have the first letter of each word capitalized (ProperCase), no underscores (`TemplateArgument`)
 * Local variables are lowercase and the words are separated by underscores
-* Alias names/typdefs are lowercase, words separated by underscores, and they end with _t (`some_def_t`), except the case in which a value of that type is never used (apart from default constructing unnamed objects). 
+* Alias names/typedefs are lowercase, words separated by underscores, and they end with _t (`some_def_t`), except the case in which a value of that type is never used (apart from default constructing unnamed objects). 
 * The class methods and all the functions follow the same convention: lowercase, words separated by underscores
 * Getters are the member variables without the `m_` prefix (`class_member()`)
 * Enum types follow the convention of the object names and should be scoped enums.
