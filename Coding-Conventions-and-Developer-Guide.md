@@ -34,30 +34,28 @@ Is defined by the clang-format file in the repository, see [[Git Hooks]].
 * Do not use nested classes, except for metafunctions or classes without non-static data members and non-static  member functions
 * Place a function's variables in the narrowest scope possible, and initialize at the declaration.
 ```C++
-//not ok
-int a,b,c,d; //only definition, not initialization
+// not ok
+int a, b, c, d; // only definition, not initialization
 b = 10; 
 d = 10;
-for(a=0; a<b; ++a)
-{
+for (a=0; a < b; ++a) {
     c=3; //define c in the scope where you use it
 }
 ```
 ```C++
-int b=10; 
-int d=10;
-for(int a=0; a<b; ++a)
-{
-    int c=3;
+int b = 10; 
+int d = 10;
+for(int a=0; a < b; ++a) {
+    int c = 3;
 }
 ```
 ### Inheritance
 * Make sure inheritance models a "is a" relationship, otherwise use composition.
 ```C++
-//not ok 
+// not ok 
 class Bus : public Ship 
 ...
-//ok
+// ok
 class Bus: public Vehicle
 ...
 ```
@@ -69,7 +67,7 @@ class Base
 }
 class Subclass : public Base
 {
-    void foo() { printf("sub\n"}; //redefinition of foo
+    void foo() { printf("sub\n"); } //redefinition of foo
 }
 Subclass* sub = new Subclass();
 sub->foo(); //prints sub
@@ -81,11 +79,12 @@ static_cast<Base*>(sub)->foo(); //prints base
 * In examples and tests <> are used with paths relative to `include`, e.g. `#include <gridtools/stencil_composition/stencil_composition.hpp>`. 
 * The GridTools is a set of modules, each providing different functionality. The user might want to use only functionality of a module. For each module, i.e. storage, there is a unique header (with the same name as the header) that the user needs to include. For example:
   * storage -> storage/storage.hpp
-  * stencil-composition/stencil-composition.hpp
+  * stencil_composition/stencil_composition.hpp
+* filenames should use underscore
 
 ### Classes
 * When implementing a class the following structure should be used
-    * First declare typedefs/using statements
+    * First declare typedefs / using statements
     * Then declare static data members
     * Followed by data members
     * Then constructors
@@ -122,26 +121,21 @@ std::shared_ptr<MyClass> ptr = std::make_shared<MyClass>();
 where one metafunction computes multiple output. It decreases readability. For example in the following example, 
 run_functor_traits is a blob anti-pattern
 ```C++
-template<typename run_functor_derived>
+template <typename run_functor_derived>
 class run_functor
 {
-   typedef typename run_functor_traits<run_functor_derived>::
-       execute_policy execute_policy_t;
-   typedef typename run_functor_traits<run_functor_derived>::
-       arguments arguments_t;
-   typedef typename run_functor_traits<run_functor_derived>::
-       local_domain local_domain_t;
+   using execute_policy_t = typename run_functor_traits<run_functor_derived>::execute_policy;
+   using arguments_t = typename run_functor_traits<run_functor_derived>::arguments;
+   using local_domain_t = typename run_functor_traits<run_functor_derived>::local_domain;
 }
 ```
 Replace it by single output type patterns:
 ```C++
-template<typename run_functor_derived>
+template <typename run_functor_derived>
 class run_functor
 {
-   typedef typename run_functor_arguments<run_functor_derived>::type 
-      arguments_t;
-   typedef typename run_functor_local_domain<run_functor_derived>::type 
-      local_domain_t;
+   using arguments_t = typename run_functor_arguments<run_functor_derived>::type;
+   using local_domain_t = typename run_functor_local_domain<run_functor_derived>::type 
 }
 ```
 # Developer's Guide
@@ -152,22 +146,22 @@ class run_functor
 * Name of header files is after name of the class. For example local_domain.h contains the local_domain class
 * Put metafunctions associated to, or act on a type either in the same file (if only a few) or in a \<type\>_metafunctions.hpp file. For example the metafunction
 ```C++
-template<...> struct make_interval{...};
+template <...> struct make_interval{...};
 ``` 
 will be placed in interval_metafunctions.h
 
 ## Tests
 
 * Everything is tested: runtime functions, methods, functors but as well metafunctions. If you write new classes or method, provide the corresponding metafunctions before creating a pull request.
-* Write all tests of a class or functionality from  `<type>.hpp` into a file in the unit_tests folder, named `test_type.cc`
+* Write all tests of a class or functionality from  `<type>.hpp` into a file in the unit_tests folder, named `test_type.cpp`
 
 ## Documentation
 
-We document code using Doxygen. The documentation is organized by groups. In Doxygen, groups can be arbitrarily nested, so a group can be defined inside another one. A top-level group will result in the final documentation as a `Module`, while the nested groups as sub-modules (the itemized list will be indented consequently). Let's look at an example. The file selected for this example is `stencil-composition/expressions/expressions.hpp`.
+We document code using Doxygen. The documentation is organized by groups. In Doxygen, groups can be arbitrarily nested, so a group can be defined inside another one. A top-level group will result in the final documentation as a `Module`, while the nested groups as sub-modules (the itemized list will be indented consequently). Let's look at an example. The file selected for this example is `stencil_composition/expressions/expressions.hpp`.
 
 ```C++
 namespace gridtools {
-    /** \ingroup stencil-composition
+    /** \ingroup stencil_composition
         @{
     */
 
@@ -175,7 +169,7 @@ namespace gridtools {
         @{
     */
 
-    /** Namespace containing all the compomnents to enable using expressions in stencil operators
+    /** Namespace containing all the components to enable using expressions in stencil operators
      */
     namespace expressions {
     } // namespace expressions
@@ -184,9 +178,9 @@ namespace gridtools {
     /** @} */
 } // namespace gridtools
 ```
-This file will define a sub-group of the `stencil-composition` group, so after having said that the content is part of the stencil composition group, we can define (we can use `\ingroup` if the group is defined somewhere else) the group for expressions and declare that the whole thing belong there. Notice the double `@}` at the end since we need to say that we need to close the documentation for both groups.
+This file will define a sub-group of the `stencil_composition` group, so after having said that the content is part of the stencil composition group, we can define (we can use `\ingroup` if the group is defined somewhere else) the group for expressions and declare that the whole thing belong there. Notice the double `@}` at the end since we need to say that we need to close the documentation for both groups.
 
-Remember to put enclose the documentation of your classes in the right group. Usually this is done by using the `\ingroup` command followed by `@{` at the beginning of the file after the `gridtools` namespace declaration, and by using the `@}` command at the end before closing the `gristools` namespace declaration.
+Remember to put enclose the documentation of your classes in the right group. Usually this is done by using the `\ingroup` command followed by `@{` at the beginning of the file after the `gridtools` namespace declaration, and by using the `@}` command at the end before closing the `gridtools` namespace declaration.
 
 For the `common` folder the situation is slightly different, since it contains different utilities needed by the rest of the code. There we will have a `Common` group, in which each utility is put in a separate `\defgroup`.
 
@@ -198,13 +192,16 @@ Below is an example
 ```C++
     /**
      * @brief functor that executes all the functors contained within the mss
-     * @tparam MssArray meta array containing all the mss descriptors
-     * @tparam Coords coordinates
-     * @tparam MssLocalDomainArray sequence of mss local domain (each contains the local domain list of a mss)
+     * @tparam MssComponentsArray meta array containing all the mss descriptors
+     * @tparam Grid grid where the mss functor will be applied
      * @tparam BackendId id of backend
-     * @tparam StrategyId id of strategy
+     * @tparam ExecutionInfo information about the execution, e.g. block sizes
      */
-    template<typename MssArray, typename Coords, typename MssLocalDomainArray, enumtype::backend BackendId, enumtype::strategy StrategyId>
+     template <typename MssComponentsArray, 
+         typename Grid,
+         typename LocalDomains,
+         typename BackendIds,
+         typename ExecutionInfo>
     struct mss_functor
     {
 
@@ -216,7 +213,7 @@ Below is an example
          * @param block_idy this is a param
          * @return this is the return value
          */
-        static int do_smething(MssLocalDomainArray& local_domain_lists, const Coords& coords, const int block_idx, const int block_idy) :
+        static int do_something(MssLocalDomainArray& local_domain_lists, const Coords& coords, const int block_idx, const int block_idy) :
              {...}
 ```
 
