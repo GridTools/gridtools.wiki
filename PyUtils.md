@@ -20,13 +20,17 @@ Build with predefined environment for CSCS machines (here for Piz Daint + NVCC +
 ./pyutils/driver.py build -p float -g structured -b release -o /path/to/build --environment ./jenkins/envs/daint_nvcc_gcc.sh
 ```
 
+> If you pass an environment file using `--environment`, the path to this file is saved in the configured build and the environment will be automatically re-used when executing tests using the utilities described below.
+
 Use `./pyutils/driver.py build --help` for more command line options.
 
 ### Running Tests with PyUtils
 
 Use `./pyutils/driver.py test`. This only works inside the build directory and requires GridTools built with PyUtils (using the GT_ENABLE_PYUTILS CMake variable).
 
-MPI tests must be explicitly enabled with the `--run-mpi-tests` flag if desired. Further, building of the GridTools examples can also be enabled using `--build-examples` (check `./pyutils/driver.py test --help` for all options).
+> MPI tests must be explicitly enabled with the `--run-mpi-tests` flag if desired. Further, building of the GridTools examples can also be enabled using `--build-examples`.
+
+Check `./pyutils/driver.py test --help` for all options.
 
 ### Running Performance Tests with PyUtils
 
@@ -67,3 +71,5 @@ export GTCMAKE_GT_ENABLE_BACKEND_CUDA=ON  # force compilation of CUDA backend
 export GTRUN_SBATCH_PARTITION=debug       # run sbatch jobs on debug partition
 export GTRUNMPI_SBATCH_PARTITION=normal   # override partition for MPI tests
 ```
+
+See the predefined CSCS machine environments in `./jenkins/envs` for more examples.
