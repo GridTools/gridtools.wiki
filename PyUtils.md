@@ -43,11 +43,27 @@ For details, see `./pyutils/driver.py perftest plot compare --help` and `./pyuti
 Instead of calling PyUtils manually, it is also possible to use the Jenkins execution scripts directly. They allow for less flexibility and run building and execution steps (and possibly plotting) in one go.
 
 If you want to run Jenkins-equivalent tests on a CSCS machine, run the following (with adapted parameters):
-```
+```bash
 label=daint real_type=float env=nvcc_gcc grid_type=structured build_type=release ./jenkins/run_tests.sh
 ```
 
 If you want to run Jenkins-equivalent performance tests on a CSCS machine, run the following (with adapted parameters):
 ```
 label=tave real_type=double env=gcc ./jenkins/run_perftests_PR.sh
+```
+
+## PyUtils Environment Variables
+
+To work around limitations of environment-based options in CMake and SLURM, PyUtils understands specially prefixed environment variables and will forward their values properly to CMake or SLURM.
+
+- All environment variables starting with `GTCMAKE_VAR=value` will be forwarded to CMake with `-DVAR=value`.
+- All environment variables starting with `GTRUN_SBATCH_VAR=value` will be forwarded to sbatch as `--var=value`.
+- All environment variables starting with `GTRUNMPI_SBATCH_VAR=value` will override variables declared with `GTRUN_SBATCH_VAR=value` when running MPI tests.
+- The command defined using `GTRUN_BUILD_COMMAND=command` will be called instead of `make` if set (for example to build on compute nodes).
+
+Example:
+```bash
+export GTCMAKE_GT_ENABLE_BACKEND_CUDA=ON  # force compilation of CUDA backend
+export GTRUN_SBATCH_PARTITION=debug       # run sbatch jobs on debug partition
+export GTRUNMPI_SBATCH_PARTITION=normal   # override partition for MPI tests
 ```
