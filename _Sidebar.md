@@ -3,7 +3,7 @@
 
 [[Documentation Guidelines]]
 
-[[Performance tests]]
+[[PyUtils]]
 
 [[Git Hooks]]
 
