@@ -1,5 +1,3 @@
-# PyUtils
-
 PyUtils is a small Python library of command line utilities for building GridTools on the CSCS machines (and elsewhere) and running tests. The main entrypoint is `./pyutils/driver.py`. For help use `./pyutils/driver.py --help`.
 
 If you want to have console output, use `./pyutils/driver.py -v` for basic info messages or `./pyutils/driver.py -vv` for full verbose output. `./pyutils/driver.py --logfile /path/to/logfile` enables full verbose logging to a file.
