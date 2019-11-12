@@ -71,3 +71,15 @@ export GTRUNMPI_SBATCH_PARTITION=normal   # override partition for MPI tests
 ```
 
 See the predefined CSCS machine environments in `./jenkins/envs` for more examples.
+
+## Python Virtual Environments for Testing on CSCS Machines
+
+The Python virtual environments are located at `/project/c14/jenkins/python-venvs`. To update the virtual environment, first delete the directory of the machine (e.g. for Daint `/project/c14/jenkins/python-venvs/daint`). Then use:
+```bash
+python3 -m venv --copies /project/c14/jenkins/python-venvs/daint
+```
+To install the required packages in the venv, use:
+```bash
+source /project/c14/jenkins/python-venvs/daint/bin/activate
+pip install -r pyutils/requirements.txt
+```
