@@ -28,3 +28,25 @@ The following describes the steps for making a patch release.
 3. Write short release notes.
 4. Create the release on Github targeting the current branch.
 5. (until implemented in CI) Release the python package on PyPI from the release branch. Same steps as above.
+
+## Pre-release (Python package only)
+
+It's possible to pre-release a current development version on PyPI (for example to test with downstream projects).
+1. generate the missing files:
+   ```bash
+   cd .python_package
+   pip install nox
+   nox -s clean prepare
+   ```
+2. change the `version = x.y.z` line in `setup.cfg` to `version = X.Y.Za1`, where X.Y.Z is the version you want to pre-release and the number after "a" is one higher than the last pre-release for that version.
+3. build and release on test-pypi (use gridtools creds for [test.pypi.org]()):
+   ```bash
+   nox -s build
+   pip install twine
+   twine upload --repository-url=test.pypi.org/simple dist/*
+   ```
+4. Check that the release works as desired.
+5. release on PyPI (use gridtools creds for [pypi.org]()):
+   ```bash
+   twine upload dist/*
+   ```
