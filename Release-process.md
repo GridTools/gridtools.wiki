@@ -43,7 +43,7 @@ It's possible to pre-release a current development version on PyPI (for example 
    ```bash
    pip install build, twine
    python -m build
-   twine upload --repository-url=test.pypi.org/simple dist/*
+   twine upload --repository-url=https://test.pypi.org/simple/ dist/*
    ```
 4. Check that the release works as desired.
 5. release on PyPI (use gridtools creds for [pypi.org]()):
