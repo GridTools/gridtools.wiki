@@ -41,8 +41,8 @@ It's possible to pre-release a current development version on PyPI (for example 
 2. change the `version = x.y.z` line in `setup.cfg` to `version = X.Y.Za1`, where X.Y.Z is the version you want to pre-release and the number after "a" is one higher than the last pre-release for that version.
 3. build and release on test-pypi (use gridtools creds for [test.pypi.org]()):
    ```bash
-   nox -s build
-   pip install twine
+   pip install build, twine
+   python -m build
    twine upload --repository-url=test.pypi.org/simple dist/*
    ```
 4. Check that the release works as desired.
