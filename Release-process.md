@@ -9,25 +9,19 @@ The following describes the steps for making a GridTools major or minor release,
 3. Check if the CMake version number matches the planned release version and update if necessary.
 4. Compile the documentation and update the github-pages with the new documentation.
 5. Create the release on Github targeting the current master.
-6. Branch from the current master and push a branch `release_vX.Y` from which patch versions can be released.
-7. (until implemented in CI) Release the python package on PyPI from the release branch.
-   ```bash
-   cd .python_package
-   pip install nox twine
-   nox -s clean build
-   twine upload dist/*  # use the gridtools user credentials for PyPI
-   ```
+6. Test the test.pypi.org release which was created in the previous step with GT4Py or other useful test cases. If ok, to deploy to release pypi, go to _Actions_ and run the _Python Package Tests and Deploy_ workflow, targeting the release tag.
+7. Branch from the current master and push a branch `release_vX.Y` from which patch versions can be released.
 8. Update the CMake version number in the `master` branch to the next minor release.
 
 
 ## Patch release
 
 The following describes the steps for making a patch release.
-1. Cherry-pick a bugfix to the branch `branch_vX.Y` from which a patch release should be made.
+1. Cherry-pick a bugfix to the branch `release_vX.Y` from which a patch release should be made.
 2. Update CMake version number in the branch.
 3. Write short release notes.
-4. Create the release on Github targeting the current branch.
-5. (until implemented in CI) Release the python package on PyPI from the release branch. Same steps as above.
+4. Create the release on Github targeting the release branch branch.
+5. Release the python package on PyPI. Same steps as above.
 
 ## Pre-release (Python package only)
 
