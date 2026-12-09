@@ -26,21 +26,31 @@ The following describes the steps for making a patch release.
 ## Pre-release (Python package only)
 
 It's possible to pre-release a current development version on PyPI (for example to test with downstream projects).
-1. generate the missing files:
-   ```bash
-   cd .python_package
-   pip install nox
-   nox -s clean prepare
+The version in `version.txt` is already the upcoming release `X.Y.Z`. CMake needs it to stay numeric, so the
+pre-release suffix is added in `pyproject.toml` only, as a local change that is not committed.
+
+1. In `pyproject.toml`, add a `result` line to `[tool.scikit-build.metadata.version]`. The number after `a` is one
+   higher than the last pre-release of that version on PyPI:
+   ```toml
+   [tool.scikit-build.metadata.version]
+   provider = "scikit_build_core.metadata.regex"
+   input = "version.txt"
+   regex = "(?P<value>.+)"
+   result = "{value}a1"
    ```
-2. change the `version = x.y.z` line in `setup.cfg` to `version = X.Y.Za1`, where X.Y.Z is the version you want to pre-release and the number after "a" is one higher than the last pre-release for that version.
-3. build and release on test-pypi (use gridtools creds for [test.pypi.org]()):
+2. Build the wheel from the repository root and revert the change:
    ```bash
-   pip install build, twine
-   python -m build
-   twine upload --repository testpypi dist/*
+   uv build --wheel -o dist .
+   git checkout -- pyproject.toml
    ```
-4. Check that the release works as desired.
-5. release on PyPI (use gridtools creds for [pypi.org]()):
+   Check that the file is `dist/gridtools_cpp-X.Y.Za1-py3-none-any.whl`. Never upload a wheel without the suffix:
+   a version can be uploaded only once, so it would block the real release on (Test)PyPI.
+3. Upload to TestPyPI (API token of the gridtools account on [test.pypi.org](https://test.pypi.org)) and check
+   that it works as desired:
    ```bash
-   twine upload dist/*
+   uvx twine upload --repository testpypi dist/*
+   ```
+4. Upload to PyPI (API token of the gridtools account on [pypi.org](https://pypi.org)):
+   ```bash
+   uvx twine upload dist/*
    ```
